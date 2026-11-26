@@ -1,0 +1,6 @@
+{
+  "name": "magnet-dos-research-reports",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"build": "python scripts/build.py", "serve": "python -m http.server 8080 --directory .."}
+}

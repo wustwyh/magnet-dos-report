@@ -1,0 +1,277 @@
+[
+  {
+    "id": "dostransformer-27344",
+    "title": "Materials Project 同磁态 DOS 数据库",
+    "group": "数据集",
+    "sections": [
+      "content/mp-same-order-final/database.html"
+    ]
+  },
+  {
+    "id": "model1-early",
+    "title": "v1 → v2：整条回归与逐点回归",
+    "group": "模型 1",
+    "sections": [
+      "content/dostransformer-27344/early.html"
+    ]
+  },
+  {
+    "id": "model1-v35",
+    "title": "v3、v5：结构与输入样例",
+    "group": "模型 1",
+    "source": "content/history/模型1_v3与v5.html",
+    "legacy": true,
+    "original": "模型1_v3与v5.html"
+  },
+  {
+    "id": "model1-v4",
+    "title": "v3 → v4 → v5：结构化位点与文本",
+    "group": "模型 1",
+    "sections": [
+      "content/dostransformer-27344/v4.html",
+      "content/dostransformer-27344/v4-cases.html"
+    ]
+  },
+  {
+    "id": "model1-v6",
+    "title": "v6 与 EqDOS：结构与结果",
+    "group": "模型 1",
+    "source": "content/history/模型1_v6_DOS预测报告.html",
+    "legacy": true,
+    "original": "模型1_v6_DOS预测报告.html"
+  },
+  {
+    "id": "model1-v78-history",
+    "title": "v7、v8 与 v6 的历史对照",
+    "group": "模型 1",
+    "source": "content/history/模型1_v7与v8训练对照.html",
+    "legacy": true,
+    "original": "模型1_v7与v8训练对照.html"
+  },
+  {
+    "id": "model1-v789",
+    "title": "v7、v8、v9：架构与实验对比",
+    "group": "模型 1",
+    "sections": [
+      "content/model1-v789/overview.html",
+      "content/model1-v789/architecture.html",
+      "content/model1-v789/preprocessing.html",
+      "content/model1-v789/training.html",
+      "content/methods/gga-random.html",
+      "content/model1-v789/losses.html",
+      "content/model1-v789/results.html",
+      "content/model1-v789/curves.html",
+      "content/model1-v789/cases.html",
+      "content/model1-v789/conclusions.html"
+    ]
+  },
+  {
+    "id": "model1-v8-gaussian",
+    "title": "v8：高斯参数训练对照",
+    "group": "模型 1",
+    "sections": [
+      "content/research-20261118/gaussian.html"
+    ]
+  },
+  {
+    "id": "model1-v10",
+    "title": "v10：纯磁性损失从头训练",
+    "group": "模型 1",
+    "sections": [
+      "content/research-20261118/v10-method.html",
+      "content/methods/gga-random.html",
+      "content/research-20261118/v10.html",
+      "content/research-20261118/v10-cases.html"
+    ]
+  },
+  {
+    "id": "model1-v11",
+    "title": "v11：DOSTransformer 预测与误差诊断",
+    "group": "模型 1",
+    "sections": [
+      "content/dostransformer-27344/model1.html",
+      "content/dostransformer-27344/dataset.html",
+      "content/dostransformer-27344/loss.html",
+      "content/dostransformer-27344/examples.html",
+      "content/dostransformer-27344/m1-results.html",
+      "content/dostransformer-27344/metric-method.html",
+      "content/dostransformer-27344/compare-v6.html",
+      "content/dostransformer-27344/diagnosis.html",
+      "content/dostransformer-27344/cases.html"
+    ]
+  },
+  {
+    "id": "model1-v12",
+    "title": "v12：磁性微调前后对照",
+    "group": "模型 1",
+    "sections": [
+      "content/dostransformer-27344/v12-results.html",
+      "content/dostransformer-27344/v12-cases.html"
+    ]
+  },
+  {
+    "id": "model1-v14-v15",
+    "title": "v14 与 v15：DOS 拟合与磁性微调",
+    "group": "模型 1",
+    "sections": [
+      "content/mp-same-order-final/model1-v14-v15.html"
+    ]
+  },
+  {
+    "id": "model2",
+    "title": "Transformer 结构、训练与结果",
+    "group": "模型 2",
+    "source": "content/history/模型2重构.html",
+    "legacy": true,
+    "original": "模型2重构.html"
+  },
+  {
+    "id": "model2-input-ablation",
+    "title": "v2、v4、v5：三种输入对照",
+    "group": "模型 2",
+    "sections": [
+      "content/research-20261118/model2-method.html",
+      "content/methods/gga-random.html",
+      "content/research-20261118/model2.html"
+    ]
+  },
+  {
+    "id": "model2-v67",
+    "title": "v5 → v6 → v7：201 点 DOS 与联合评估",
+    "group": "模型 2",
+    "sections": [
+      "content/dostransformer-27344/model2.html",
+      "content/dostransformer-27344/dataset.html",
+      "content/dostransformer-27344/examples.html",
+      "content/dostransformer-27344/status.html",
+      "content/dostransformer-27344/m2-results.html"
+    ]
+  },
+  {
+    "id": "model2-predicted-dos-ablation",
+    "title": "预测 DOS 消融：保留与移除支路",
+    "group": "模型 2",
+    "sections": [
+      "content/dostransformer-27344/dos-ablation.html"
+    ]
+  },
+  {
+    "id": "model2-v8",
+    "title": "v8：参考与预测 DOS 对照",
+    "group": "模型 2",
+    "sections": [
+      "content/mp-same-order-final/model2-v8.html"
+    ]
+  },
+  {
+    "id": "gaussian-2d",
+    "title": "窗内、窗外高斯二维扫描",
+    "group": "DOS 预处理与能区",
+    "source": "content/history/DOS平滑_窗内外高斯二维扫描.html",
+    "legacy": true,
+    "original": "DOS平滑_窗内外高斯二维扫描.html"
+  },
+  {
+    "id": "fermi-window",
+    "title": "近费米能窗口选择实验",
+    "group": "DOS 预处理与能区",
+    "source": "content/history/近费米能区间扫描.html",
+    "legacy": true,
+    "original": "近费米能区间扫描.html"
+  },
+  {
+    "id": "energy-smoothing",
+    "title": "能区与平滑对照",
+    "group": "DOS 预处理与能区",
+    "source": "content/history/DOS能区与平滑对照.html",
+    "legacy": true,
+    "original": "DOS能区与平滑对照.html"
+  },
+  {
+    "id": "outer-smoothing",
+    "title": "窗外高斯平滑方法",
+    "group": "DOS 预处理与能区",
+    "source": "content/history/DOS窗外平滑方式.html",
+    "legacy": true,
+    "original": "DOS窗外平滑方式.html"
+  },
+  {
+    "id": "research-20261118",
+    "title": "旧实验队列：v8 高斯参数",
+    "group": "历史方法",
+    "sections": [
+      "content/research-20261118/overview.html"
+    ]
+  },
+  {
+    "id": "sg-gaussian",
+    "title": "高斯与 SG 历史对照",
+    "group": "历史方法",
+    "source": "content/history/DOS平滑_SG与高斯对照.html",
+    "legacy": true,
+    "original": "DOS平滑_SG与高斯对照.html"
+  },
+  {
+    "id": "sg-source",
+    "title": "分区 SG 原始报告",
+    "group": "历史方法",
+    "source": "content/history/dos_trend_report.html",
+    "legacy": true,
+    "original": "dos_trend_report.html"
+  },
+  {
+    "id": "model3-conditions",
+    "title": "v1 · 64 对、512 对与全量适配器",
+    "group": "模型 3",
+    "sections": [
+      "content/dostransformer-27344/model3.html",
+      "content/dostransformer-27344/model3-cases.html"
+    ]
+  },
+  {
+    "id": "model3-v2",
+    "title": "v2 · 生成实验与 DFT 候选",
+    "group": "模型 3",
+    "sections": [
+      "content/mp-same-order-final/model3-v2.html"
+    ]
+  },
+  {
+    "id": "stage3-target-dos-v1",
+    "title": "v1 · 在真实 DOS 附近联合寻优",
+    "group": "第一部分 · 目标 DOS",
+    "sections": [
+      "content/stage3/stage3-target-dos-v1.html"
+    ]
+  },
+  {
+    "id": "stage3-target-dos-v2",
+    "title": "v2 · 按元素组初始化的遗传搜索",
+    "group": "第一部分 · 目标 DOS",
+    "sections": [
+      "content/stage3/stage3-target-dos-v2.html"
+    ]
+  },
+  {
+    "id": "stage3-screening-v2",
+    "title": "v2 · 测试集筛选与评分",
+    "group": "第二部分 · 筛选与评分",
+    "sections": [
+      "content/stage3/stage3-screening-v2.html"
+    ]
+  },
+  {
+    "id": "stage3-screening-v1",
+    "title": "v1 · 结构直推磁性",
+    "group": "第二部分 · 筛选与评分",
+    "sections": [
+      "content/stage3/stage3-screening-v1.html"
+    ]
+  },
+  {
+    "id": "collaboration",
+    "title": "GitHub 协作教程",
+    "group": "课题组协作",
+    "sections": ["content/collaboration.html"]
+  }
+]

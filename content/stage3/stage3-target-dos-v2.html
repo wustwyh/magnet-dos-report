@@ -1,0 +1,36 @@
+<h1>目标 DOS v2 · 按元素组初始化的遗传搜索</h1>
+<p class="lead">在每个元素组内选取磁矩较高、谱形有差异的真实铁磁 DOS。围绕每条初始曲线做多代交叉和变异，用冻结的模型 2 v8 比较子代的铁磁概率和预测体积磁矩，得到一批可输入 MatterGen 的目标 DOS。</p>
+<p class="note">方案阶段，待实现和实验验证。</p>
+<div class="report-flow" role="group" aria-label="目标 DOS v2 的流程">
+  <div class="report-box">按元素集合分组<br>在组内选择实算铁磁 DOS</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">固定参考晶体<br>局部参数交叉与变异</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">模型 2 评分<br>P(FM) 与体积磁矩</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">多目标选择<br>保留父代与最终目标 DOS</div>
+</div>
+<h2>按元素组构建初始种群</h2>
+<p>从固定训练集的铁磁样本中，按材料包含的元素集合分组。例如 FeCo 和 Fe₃Co 都属于 Fe–Co 组，Fe₂CoSi 属于 Fe–Co–Si 组。各组先按真实体积磁矩选出一批候选，再挑出谱形有差异的参考曲线，分配相近的搜索预算。每条实算 DOS <var>y₀</var> 和对应晶体 <var>X₀</var> 启动一条独立进化线。</p>
+<p>模型 2 v8 同时读取结构和 DOS。每条进化线先给参考对 (<var>X₀</var>, <var>y₀</var>) 打基准分，后续固定 <var>X₀</var>，只用子代 DOS 替换 <var>y₀</var>。分组用于选取参考材料和约束搜索范围。MatterGen 生成后另外统计晶体的元素集合是否与参考组一致。</p>
+<h2>子代 DOS 怎样产生</h2>
+<p>首版固定三个局部能区。优先考虑模型 2 对 DOS 变化敏感、且参考曲线确实有峰的区域。每个能区用两个参数，六个数全为零时对应初始曲线。</p>
+<div class="formula" aria-label="三个能区的遗传参数">(δ₁, a₁, δ₂, a₂, δ₃, a₃)</div>
+<div class="scroll" tabindex="0" role="region" aria-label="遗传参数与作用"><table><thead><tr><th>参数</th><th>作用</th><th>如何生成新曲线</th></tr></thead><tbody>
+  <tr><th scope="row">δ<sub>k</sub>（eV）</th><td>第 k 个能区的峰位偏移</td><td>在窗口内移动局部曲线，靠近窗口边界时逐渐减小偏移，再插值回 201 点网格。</td></tr>
+  <tr><th scope="row">a<sub>k</sub>（无量纲）</th><td>第 k 个能区的相对幅度变化</td><td>例如 +0.05 表示窗口中心的 DOS 抬高 5%，改变量向窗口两端平滑减至零。</td></tr>
+</tbody></table></div>
+<ol class="report-fields">
+  <li><strong>初始化。</strong>保留零参数的原始曲线，再从同一参考曲线构造多条小幅扰动的起始个体。</li>
+  <li><strong>交叉。</strong>从同一进化线的两个父代按能区继承参数，例如第 1 区来自父代 A，第 2、3 区来自父代 B。</li>
+  <li><strong>变异。</strong>微调一个或少数参数。例如将第 2 区的峰位再右移一个网格点。每条子代都把新参数重新作用于同一条 <var>y₀</var>。</li>
+  <li><strong>检查曲线后评分。</strong>检查非负、201 点网格及输入尺度，限制与初始 DOS 的偏离，并记录它与同元素组真实谱的距离。保存参数、谱形距离及相对于初始 DOS 的 ΔP(FM) 和 ΔM。</li>
+</ol>
+<h2>每代保留哪几类曲线</h2>
+<p>将通过检查的父代和子代一起排序。若有另一条曲线在两项指标上均至少一样好，且至少一项更高，原曲线就排到后面。每代优先保留以下三种代表，并从其余前沿候选中保留谱形差异较大的曲线。</p>
+<dl class="report-fields">
+  <dt>偏高铁磁概率</dt><dd>保留铁磁概率最高的曲线。</dd>
+  <dt>偏高磁矩</dt><dd>在达到铁磁概率门槛的曲线中，保留体积磁矩最高的曲线。</dd>
+  <dt>两者兼顾</dt><dd>把两项指标换算到同一尺度，优先保留两项中较弱的一项也比较高的曲线。</dd>
+</dl>
+<p>保留的候选进入下一代交叉和变异。搜索结束后，按铁磁概率门槛和谱形多样性选出目标 DOS，逐条输入 MatterGen。</p>
+<h2>怎样验证搜索收益</h2>
+<p>用同一批参考材料对比三种方式：直接取真实 DOS、沿用 v1 的局部搜索、做多代遗传搜索。两种搜索使用统一的 201 点 DOS 口径、模型 2 权重、扰动范围和打分次数。各组使用相同的生成预算，比较生成结构复核 DOS 与目标的误差，以及通过统一筛选、可送 DFT 的候选产出率。</p>
+<nav class="section-nav" aria-label="关联章节"><a href="#stage3-target-dos-v1">目标 DOS v1 · 局部寻优实测</a><a href="#stage3-screening-v1">筛选评分 v1</a></nav>

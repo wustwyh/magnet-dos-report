@@ -1,0 +1,8 @@
+<h2 id="data-split">数据怎样分给训练、验证和测试</h2>
+<p>使用 Materials Project 中 23,333 条采用广义梯度近似（GGA）、且 DOS 计算磁序与样本磁序标签一致的材料记录。先检查每个 MP 材料 ID 只有一条记录，按 ID 排序，再用 NumPy 的 <code>default_rng(42).permutation</code> 把所有材料打乱。按打乱后的顺序切成三份，保存材料 ID 和行号，各模型直接读取这份固定名单。随机种子 42 用来复现名单；划分单位是单条材料，同一化学体系的不同材料可以出现在不同集合。</p>
+<div class="report-flow" aria-label="固定随机数据划分">
+  <div class="report-box">23,333 条材料<br>一条记录对应一个 MP 材料 ID</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">先按材料 ID 排序<br>再用随机种子 42 打乱</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">18,531 训练<br>2,395 验证<br>2,407 测试</div>
+</div>
+<p>训练集更新权重、计算归一化统计量；验证集选择保存哪轮权重，模型 2 还在此拟合概率校准温度；测试集只在权重和配置确定后做评估。这个划分测的是对随机留出材料的表现，不能用来说明对全新化学体系的外推能力。</p>

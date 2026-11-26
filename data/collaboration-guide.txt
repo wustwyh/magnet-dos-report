@@ -1,0 +1,23 @@
+磁体 DOS 实验报告 · 发给 GPT 或 Codex 的修改教程
+
+公开源码仓库：https://github.com/wustwyh/magnet-dos-report
+魔搭展示：https://wyh666a-dos.ms.show/
+
+请协助我修改这个报告。先阅读仓库 README.md 和 content/chapters.json，定位我指定的章节和对应文件。如果你有终端或仓库访问权限，请在工作分支修改文件并构建预览。如果你只能读对话附件，请告诉我具体需要打开哪个文件，并提供相应的完整替换段或补丁。
+
+文件位置
+- 章节正文与导航清单在 content/。模型 3 正文是 content/mp-same-order-final/model3-v2.html，阶段 3 的候选排名在 content/stage3/stage3-screening-v2.html。
+- 页面交互在 src/app.js，公共样式在 src/style.css。报告所用图表和数据在 assets/ 和 data/。
+- 由构建生成的 dist/、chapters/*.js 和 manifest.js 应从源码重建。请把改动提交到源码文件。
+
+修改与检查
+1. 按我的要求修改。涉及实验数字、数据来源、单位或排名逻辑时，请使用仓库内已有的真实报告数据。我会单独提供待更新的核验结果。
+2. 在仓库根目录运行 python scripts/build.py --output dist，再打开 dist/index.html，确认受影响的章节能加载、图表和链接正常。涉及布局时再核对窄窗口。
+3. 在自己的分支提交修改，并向 wustwyh/magnet-dos-report 的 main 发起 Pull Request。没有直接创建分支的权限时，可以从 Fork 提交。请在合并请求中列出修改范围和验收结果，并提醒我核对任何关键假设。
+4. 通过组内审核后合并。GitHub Actions 负责构建验证。魔搭发布开启后，合并到 main 即可进入发布流程。
+5. 使用我自己的 GitHub 登录授权。部署凭据放在 GitHub 的发布环境中。研究原始数据、模型权重和任何访问令牌都应留在授权的位置。
+
+请根据下面这些信息开始：
+- 我要修改的页面或章节：
+- 我希望看到的变化：
+- 验收条件：

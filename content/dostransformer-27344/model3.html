@@ -1,0 +1,9 @@
+<h1>模型 3 v1 · 64 对、512 对与全量 MatterGen 适配器</h1>
+<p class="lead">模型 3 从目标总 DOS 采样晶体。v1 的三个训练阶段沿用同一套扩散框架和 DOS 条件入口，主要比较配对数据从 64、512 增加到 13,019 条后，生成是否更贴近目标。<a href="#model3-v2">查看 v2 生成实验与 DFT 候选</a></p>
+<div class="report-flow" aria-label="MatterGen 条件生成"><div class="report-box">目标总 DOS<br>−5 到 +3 eV，401 点</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">按训练集标准化<br>线性投影为属性向量</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">MatterGen 去噪器<br>同时读取当前含噪晶体和时间</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">输出晶体结构<br>独立模型复核 DOS</div></div>
+<h2>各输入的作用及损失</h2>
+<p>训练时用已知晶体与它的同磁态总 DOS 配对。DOS 以该材料费米能为零，间隔 0.02 eV；再用训练样本逐点均值、尺度做标准化。用 401 维输入的线性层得到 MatterGen 的属性嵌入，区别于模型 1 v11 的 201 点带边对齐、逐材料归一与平滑。晶格、周期坐标和元素类型是被加噪的结构内容；时间说明当前噪声程度；目标 DOS 说明这条去噪路径要满足的属性。无条件采样改用模型的可学习无条件嵌入。</p>
+<p>微调从 MatterGen 预训练去噪器出发，只更新该适配器配置指定的可训练参数。使用 MatterGen 的联合去噪损失：晶格和原子坐标走连续去噪目标，元素类型走离散去噪目标，由原训练实现汇总。验证先对比正确配对和打乱配对是否影响去噪损失；这个损失不是目标 DOS 与生成结构的 DOS 之间的 MAE。生成时用同种子、1,000 步比较正确条件（引导系数 2）、换目标（同为 2）及无条件（0）。</p>
+<h2>相邻训练阶段与结果</h2>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>更改</th><th>已证实的范围</th></tr></thead><tbody><tr><th scope="row">64 对</th><td>验证线性条件入口能训练、能采样</td><td>没有稳定的条件优势</td></tr><tr><th scope="row">512 对</th><td>同一入口，增加训练配对</td><td>串联流程跑通；正确与无条件的代理误差优势随目标变化</td></tr><tr><th scope="row">全量 GGA</th><td>13,019 对训练，1,750 对验证，保留测试集；后续比较用第 43 轮权重</td><td>正式 12 目标×3 条件，36 条完成前筛判定，三组均无新 CIF</td></tr></tbody></table></div>
+<p>几何与 DOS 分开评价：先检查晶胞有序、非空、体积为正、周期最短原子距离不小于 0.7 Å。两条都通过后，再按同一真实目标计算 401 点平均绝对误差以及 ±0.5 eV 的局部误差。这里的曲线来自历史 DOS 复核模型，不能替代 DFT 回算，也不能与本轮模型 1 v11 的归一化 DOS 指标比较。</p>

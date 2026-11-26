@@ -1,0 +1,26 @@
+<h2 id="training">同一套架构，三种训练路径</h2>
+<p>每个样本由晶体结构和同磁态参考 DOS 组成。结构输入包括元素、晶格和分数坐标；程序由此构造跨晶胞边界的周期邻接图、键角及逐原子位点字段。位点字段按原子索引并到对应图节点，例如第 3 个原子的配位类别只并到第 3 个节点。每个能量点各自读取原子表示，得到对应能量上的预测条件。</p>
+<h3>v7：从零训练，分别监督窗内和窗外</h3>
+<div class="report-flow">
+  <div class="report-box">随机初始化<br>读取晶体结构</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">窗外由回归头输出<br>窗内由局部卷积生成器输出</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">窗外比较高斯及过渡混合目标<br>局部生成的 99 点比较原始 DOS</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">两项 Smooth L1<br>更新模型 1</div>
+</div>
+<p>窗内核心区为 [−0.60, +1.16] eV，共 89 点；局部生成器另外覆盖两侧各 0.10 eV 的过渡区，总计 99 点。训练时每条材料随机选一个噪声水平，让局部网络从掺噪的 DOS 估计干净 DOS；推理时从纯噪声开始迭代 20 步，最后拼合窗外回归结果。20 步是同一条曲线的逐步更新，不是独立预测 20 条曲线后平均。</p>
+<h3>v8：保持架构，从零训练并增加峰形监督</h3>
+<div class="report-flow">
+  <div class="report-box">与 v7 同样的输入和网络<br>沿用 DOS 预处理 (0, 0.32) eV</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">保留 v7 两项<br>基本曲线误差</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">对比窗内累积分布<br>并计算实际峰附近的高度误差</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">四项加权<br>更新模型 1</div>
+</div>
+<p>相邻的尖峰若发生横向偏移，逐点误差不能说明峰移了多远；累积分布距离用来衡量态密度沿能量轴搬动的程度。幅值约束集中在参考 DOS 的真实峰邻域，避免只拟合整体趋势。v7 和 v8 都按验证集窗内 DOS MAE 选权重，因此二者用于比较峰形监督对 DOS 的作用。</p>
+<h3>v9：从 v8 微调，改用磁性监督</h3>
+<div class="report-flow">
+  <div class="report-box">载入 v8 第 7 轮<br>晶体结构进入模型 1</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">执行 20 步生成<br>得到完整的预测 DOS</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">同一结构＋预测 DOS<br>交给冻结的模型 2 v2</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">比较 FM 标签和参考磁矩<br>梯度只更新模型 1</div>
+</div>
+<p>本版从已经学过 DOS 的权重开始，移除真实 DOS 曲线、累积分布和峰高损失。验证时改为用 FM AP 选择权重，同时继续记录预测 DOS 的误差，检验磁性收益是否伴随曲线偏离。<a href="#model1-v10">另见 v10：从随机权重开始使用同一个磁性目标</a>。</p>

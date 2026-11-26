@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近费米最佳窗口扫描</title><style>body{max-width:960px;margin:2rem auto;padding:0 1rem;font:16px/1.65 system-ui,sans-serif;color:#182431}
+section{margin:2rem 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccd3d9;padding:.45rem;text-align:left}
+thead{background:#eef4f7}.formula{background:#eef4f7;padding:.55rem .85rem}
+.flow{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.flow span{border:1px solid #a6b4bf;padding:.4rem .55rem}
+</style></head><body>
+<h1>近费米最佳窗口扫描</h1>
+<p>我们要回答的是：<b>如果能把预测 DOS 的某一段做准，铁磁排序和磁矩预测会改善多少？</b>
+实验固定模型 2，逐段把预测 DOS 换成同一晶体的真实 DOS。扫描后，项目选定
+<b>[-0.60, +1.16] eV</b> 作为后续结构到 DOS 模型优先学习的区间。</p>
+<section><h2>用什么数据和模型</h2>
+<p>使用 2,395 条 Materials Project 同磁态总 DOS 的 GGA 验证样本。每条样本有实际 DOS、磁序标签和体积磁矩。
+将费米能设为 0 eV，整条 DOS 在 −5 至 +3 eV 上以 0.02 eV 间距表示，共 401 点，单位为态/(eV·原子)。</p>
+<p>每个晶体有两条现成的结构预测 DOS，分别来自 v1（Mat2Spec）和 v6（逐能量点读取原子的模型）。两条曲线分别做实验。
+模型 2 使用同一个已训练的一维卷积网络（种子 42，第 39 轮），输入归一化也固定。它给出铁磁排序分数和体积磁矩。
+所有窗口都用这批验证材料评估，模型权重保持固定。</p>
+</section>
+<section><h2>一个窗口是怎样测出来的</h2>
+<div class="flow"><span>同一晶体的预测 DOS 与参考 DOS</span> → <span>窗内替换成参考 DOS</span>
+→ <span>两端各过渡 0.10 eV</span> → <span>整条曲线输入模型 2，计算磁性指标</span></div>
+<p>设窗口是 [L, R]，能量 E 已减去费米能。窗口内参考 DOS 的权重为 1，离窗口超过 0.10 eV 时权重为 0。
+两边的过渡区用余弦权重从 1 平滑降到 0。混合曲线仍然包含全谱的 401 个点。</p>
+<p class="formula">混合 DOS(E) = (1 − w(E)) × 预测 DOS(E) + w(E) × 参考 DOS(E)</p>
+<p>例如窗口为 [−0.60, +1.16] eV 时，89 个窗内采样点都取参考值。在 −0.64 eV 处，距窗口左边界
+0.04 eV，参考值占约 65.5%，预测值占约 34.5%。到了 −0.70 eV 或 +1.26 eV，贡献全部来自预测 DOS。
+不替换任何点的整条预测曲线也送给模型 2，作为各自的原始基线。</p>
+</section>
+<section><h2>左右边界怎样扫描</h2>
+<ol>
+<li>先分别取左边界 −2.80、−2.60、…、−0.20 eV，右边界 +0.20、+0.40、…、+2.80 eV。
+把两边独立组合得到 14 × 14 个窗口。补入 ±0.24、±0.50、±1.00 eV 和 [−2.00, +1.50] eV 作对照，重复窗口只算一次。</li>
+<li>从全体窗口和宽度不超过 2 eV 的窗口中，各找出 AP、磁矩、前 100 名及折中指标的候选。
+对每个候选，将左右边界各自向两侧移动最多 0.16 eV，以 0.04 eV 为步长细扫，始终保持在上述边界范围内。</li>
+<li>合并并去重后，共评价 631 个窗口。每个窗口对 v1 和 v6 各做一次，允许左右边界不对称。</li>
+</ol></section>
+<section><h2>指标怎样计算，折中窗口怎样选</h2>
+<p><b>铁磁 AP</b> 衡量把真实 FM 排到前面的整体能力。AP 综合不同召回水平上的精确率，越高越好。
+计算时把 FM 作为正类，按模型的铁磁分数排序。<b>前 100 FM</b> 单独统计排名前 100 的材料中有多少是真实 FM。
+<b>FM 磁矩 MAE</b> 在同一批全部真实 FM 样本上，对预测与参考体积磁矩的绝对差求平均，越低越好。</p>
+<p>先对 v1 和 v6 的混合曲线各自算指标，再把两个 AP 和两个磁矩 MAE 分别取平均。以下箭头表示由原始预测变为替换
+[−0.60, +1.16] eV 后的结果。</p>
+<table><thead><tr><th>窗外预测来源</th><th>铁磁 AP</th><th>FM 磁矩 MAE (μB/Å³)</th><th>前 100 FM</th></tr></thead>
+<tbody><tr><th>v1</th><td>0.51404 → 0.57118</td><td>0.022807 → 0.018946</td><td>83 → 62</td></tr><tr><th>v6</th><td>0.51943 → 0.59563</td><td>0.020950 → 0.018967</td><td>66 → 68</td></tr></tbody></table>
+<p>AP 和磁矩误差的单位不同，先把两项改善换成相对于各自最佳结果的比例。
+两条整谱基线的平均 AP 为 0.51673，平均磁矩 MAE 为 0.021879 μB/Å³。
+全部已扫描窗口中最高 AP 为 0.59481，最低磁矩 MAE 为 0.018501 μB/Å³。</p>
+<p class="formula">AP 损失比例 =（最高 AP − 当前 AP）÷（最高 AP − 基线 AP）<br>
+磁矩损失比例 =（当前 MAE − 最低 MAE）÷（基线 MAE − 最低 MAE）</p>
+<p>每个窗口取两个损失比例中较大的一个，选这个值最小的窗口。若相同，选更窄的窗口。
+以最终窗口为例，平均 AP 为 0.58340，平均磁矩 MAE 为 0.018957，两项损失比例分别为
+14.6% 和 13.5%。前 100 名命中数单列，供筛选目标另行判断。</p>
+</section>
+<section><h2>扫描结果</h2><h3>全部已扫描</h3><table><tr><th>目标</th><th>相对费米能 (eV)</th><th>平均 AP ↑</th><th>平均 FM 磁矩 MAE ↓ (μB/Å³)</th><th>前 100 FM（v1 / v6）</th></tr><tr><th>铁磁 AP 最高</th><td>[-0.96, +1.76]</td><td>0.59481</td><td>0.020106</td><td>70 / 73</td></tr><tr><th>FM 磁矩 MAE 最低</th><td>[-0.60, +0.44]</td><td>0.56721</td><td>0.018501</td><td>64 / 67</td></tr><tr><th>AP 与磁矩折中</th><td>[-0.60, +1.16]</td><td>0.58340</td><td>0.018957</td><td>62 / 68</td></tr><tr><th>前 100 FM 命中最高</th><td>[-0.20, +2.00]</td><td>0.58640</td><td>0.021414</td><td>74 / 77</td></tr></table><h3>宽度 ≤ 2 eV</h3><table><tr><th>目标</th><th>相对费米能 (eV)</th><th>平均 AP ↑</th><th>平均 FM 磁矩 MAE ↓ (μB/Å³)</th><th>前 100 FM（v1 / v6）</th></tr><tr><th>铁磁 AP 最高</th><td>[-0.64, +1.36]</td><td>0.59098</td><td>0.019571</td><td>63 / 69</td></tr><tr><th>FM 磁矩 MAE 最低</th><td>[-0.60, +0.44]</td><td>0.56721</td><td>0.018501</td><td>64 / 67</td></tr><tr><th>AP 与磁矩折中</th><td>[-0.60, +0.72]</td><td>0.58105</td><td>0.018775</td><td>65 / 68</td></tr><tr><th>前 100 FM 命中最高</th><td>[-0.20, +1.72]</td><td>0.58781</td><td>0.021387</td><td>73 / 77</td></tr></table><h3>既有窗口对照</h3><table><tr><th>目标</th><th>相对费米能 (eV)</th><th>平均 AP ↑</th><th>平均 FM 磁矩 MAE ↓ (μB/Å³)</th><th>前 100 FM（v1 / v6）</th></tr><tr><th>[-0.50, +0.50]</th><td>[-0.50, +0.50]</td><td>0.55497</td><td>0.019827</td><td>62 / 64</td></tr><tr><th>[-1.00, +1.00]</th><td>[-1.00, +1.00]</td><td>0.58307</td><td>0.019749</td><td>62 / 69</td></tr><tr><th>[-2.00, +1.50]</th><td>[-2.00, +1.50]</td><td>0.57985</td><td>0.019846</td><td>65 / 73</td></tr></table></section>
+<section><h2>这个窗口怎样用</h2>
+<p>这个实验回答的是“如果把这段预测做准，当前模型 2 能从中获得多少收益”。窗口的效果也取决于窗外预测和模型 2 的权重。
+后续用 [−0.60, +1.16] eV 训练和拼接预测 DOS 时，还需用全预测输入复查铁磁 AP、前 100 名命中和磁矩误差。
+这些边界是在本验证集的候选窗口中选出的，测试集留作独立验证。</p></section>
+</body></html>

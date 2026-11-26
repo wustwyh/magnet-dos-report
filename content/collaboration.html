@@ -1,0 +1,19 @@
+<h1>在 GitHub 共同维护报告</h1>
+<p class="lead">组员可以用自己的 GitHub 账号编辑报告。你可以直接改一个章节，也可以把下面的教程交给 GPT 或 Codex，请它按你的需求改界面、图表或文字。</p>
+<p><a href="https://github.com/wustwyh/magnet-dos-report">打开 GitHub 报告仓库</a></p>
+<h2>提交修改</h2>
+<ol>
+  <li><strong>从报告仓库开始。</strong>接受仓库邀请后可以新建自己的分支。也可从公开仓库创建个人副本（Fork），随后从副本发起合并请求。</li>
+  <li><strong>把教程和需求交给 GPT。</strong>写明报告章节、你希望看到的变化，以及一条可以核对的验收条件。用 Codex 时可先克隆仓库并打开目录，普通对话也可以让 GPT 给出针对具体文件的修改。</li>
+  <li><strong>预览你的改动。</strong>在仓库根目录运行 <code>python scripts/build.py --output dist</code>，再打开 <code>dist/index.html</code>。只改一处文字时也可用 <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">GitHub 网页编辑器</a>。源码位置包括 <code>content/</code> 的章节，<code>src/</code> 的页面交互与样式，以及 <code>data/</code> 和 <code>assets/</code> 的报告数据和图片。</li>
+  <li><strong>让组员核对后合并。</strong>提交从工作分支到 <code>main</code> 的 Pull Request，附上改动说明和预览结果。组内维护者均可参与审核。合并后的提交由 GitHub Actions 核验。魔搭发布启用后，合并触发正式更新。</li>
+</ol>
+<p>实验数字及排序需要以已核验的结果为依据。使用自己的 GitHub 账号发起提交，部署令牌由仓库管理员在 GitHub 环境中配置。</p>
+<h2>可复制或下载给 GPT 的教程</h2>
+<p>把教程交给 GPT 后，在末尾补上你的具体需求。例如「在阶段 3 的候选页增加按凸包上能量排序，默认仍按已发布的排序分排列」。</p>
+<div class="guide-actions">
+  <button type="button" class="guide-button" data-copy-guide>复制教程</button>
+  <a href="data/collaboration-guide.txt" download="磁体DOS报告_GPT修改教程.txt">下载教程 TXT</a>
+  <span data-copy-status role="status" aria-live="polite"></span>
+</div>
+<textarea class="guide-text" id="gpt-guide" aria-label="GPT 修改教程" rows="13" readonly><!-- GPT_GUIDE --></textarea>

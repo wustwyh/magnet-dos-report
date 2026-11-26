@@ -1,0 +1,9 @@
+<h1>模型 1 v1 与 v2：整晶体读出和逐能量点读出</h1>
+<p class="lead">两版都直接回归总 DOS。v1 先汇总晶体，再一次输出整条曲线；v2 保留原子向量，请每一个能量位置分别读取原子。后来的 v3 才把输出改为从噪声积分生成。</p>
+<h2>输入通过哪些模块</h2>
+<div class="report-flow" aria-label="v1 Mat2Spec"><div class="report-box">v1：元素、晶格和分数坐标<br>构造周期图和邻居距离</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">Mat2Spec 图注意力<br>汇总整晶体特征</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">从结构支路取潜分布均值<br>一次解码 401 点</div></div>
+<div class="report-flow" aria-label="v2 逐点读出"><div class="report-box">v2：周期图和边之间的键角<br>保留每个原子向量</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">ALIGNN 编码原子<br>401 个位置分别读原子</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">逐能量点直接回归<br>拼成 401 点 DOS</div></div>
+<p>输入样例见<a href="#model1-v11/input-examples">实际晶体字段</a>。例如首个原子不是只送入一个坐标：模型用元素决定节点特征，用晶格和分数坐标求周期距离；v2 还用两条相接边的角度描述邻居方向。v1/v2 均不读该材料的真实电子能级作为输入。历史数据以费米能为零，−5 至 +3 eV、间距 0.02 eV，DOS 单位为态/(eV·原子)。</p>
+<h2>监督和结论</h2>
+<p>v1 训练时让结构支路预测 DOS、标签支路重构 DOS，还用 KL 损失使两者的潜分布接近，并用对比损失加强配对。原损失为两条标准化曲线的 MAE + 1.1×KL + 0.1×对比损失；近费米加权版另加结构支路在 ±0.5 eV 的 MAE。推理只用结构支路。v2 按训练集统计分 GGA、GGA+U 做 log(1+DOS) 标准化，监督项为逐点加权 MAE、0.5×局部起伏不足惩罚和 1.5×归一化累积分布差。旧代码把 DOS 反变换到物理单位时先断开了梯度，因此累积分布差虽计入日志损失值，却没有驱动更新。推理时逆变换回物理单位。v2 没有 v1 的潜分布对齐。</p>
+<p>v2 在历史记录中训练 60 轮后全 DOS MAE 约 0.397，随后额外 12 轮降至 0.387；其预测/参考峰尖锐度约 1.70/4.93。初次训练有学习率问题，因此这些结果应作为该版本的实测记录。<a href="#model1-v6">查看 v1 与 v6 等版本的历史图和指标</a>；此处没有将不同划分、检查点或采样方法的成绩合并比较。</p>

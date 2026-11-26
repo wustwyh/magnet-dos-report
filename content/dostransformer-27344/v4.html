@@ -1,0 +1,10 @@
+<h1>模型 1 v3、v4、v5：位点字段与位点文本</h1>
+<p class="lead">v3 只读晶体图。v4 在 v3 权重上加入两种位点表示，检验文字编码是否比结构化字段好。v5 选结构化字段，从头训练并约束峰形；因此 v4 与 v5 的差异还包括初始化和损失。</p>
+<div class="report-flow" aria-label="三版共有计算"><div class="report-box">元素、晶格、分数坐标<br>周期邻接图、距离与夹角</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">图网络更新每个原子<br>v4/v5 与同索引位点融合</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">晶体条件向量<br>一维 U-Net 接收时间与噪声</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">积分得到 401 点<br>费米能对齐的预测 DOS</div></div>
+<p>元素表和距离为图节点及边提供初始类型与几何信息；同一原子相连的两条边构成线图上的邻接，夹角提供方向信息。v3 汇总原子图特征，并加 GGA/GGA+U 标记区分计算口径。v4/v5 附加空间群和位点字段。以<a href="#model1-v11/input-examples">实际记录</a>为例，一条位点记录列出其代表的原子索引、中心元素、近邻元素计数、配位描述和键长；例如某组索引为 [0, 1]，字段就分别送入第 0、1 个节点，然后才汇总成晶体向量。</p>
+<p>v4 fields 将中心元素、邻居计数、近邻数、键长和配位类别编码，再投影到 64 维。v4 text 将同一条位点记录改写为英文，固定的 all-MiniLM-L6-v2 把它编码成 384 维，再投影到同样的 64 维。两版都是先按原子索引对齐，再融合到各自 128 维节点向量，而不是整晶体图向量与整段文字直接拼接。v5 沿用 fields 这一路。</p>
+<h2>数据和训练损失</h2>
+<p>同一化学体系的材料作为一组划分。训练 21,692 条、验证 2,865 条，DOS 以各自费米能为零，从 −5 到 +3 eV 每 0.02 eV 取一点，训练用统计量标准化，展示时反变换回态/(eV·原子)。v3/v4 学整流流速度：取参考 DOS z、噪声 ε 和随机时间 t，将两者混合为 (1−t)ε+tz；用速度 MSE 比较预测速度和 z−ε。v4 两组继承同一 v3 权重，先训练新增层，再全网微调；验证每个晶体只取一次噪声，用 50 步积分。</p>
+<p>v5 从随机权重训练，加上幅值、局部差分和谱质量分布相关的约束，具体公式和权重见<a href="#model1-v35">v3/v5 原报告</a>。本次 v4 对照没有更换速度损失。</p>
+<div class="scroll"><table><thead><tr><th>验证条件（噪声种子 42）</th><th>全区 MAE</th><th>近费米 MAE</th><th>峰匹配 F1</th></tr></thead><tbody><tr><th scope="row">v3 图</th><td>0.44247</td><td>0.50006</td><td>69.17%</td></tr><tr><th scope="row">v4 图＋字段</th><td>0.43355</td><td>0.48309</td><td>68.94%</td></tr><tr><th scope="row">v4 图＋文本</th><td>0.43418</td><td>0.48355</td><td>68.85%</td></tr></tbody></table></div>
+<p>MAE 单位为态/(eV·原子)。两组 v4 权重均在微调第 6 轮选出。两组全区 MAE 差 0.00063，小于预定的 0.002；第二个噪声种子下也如此。没有证据表明文字表示比直接字段更好，也不能把 v3 到 v4 的差值全部归于新增位点输入。</p>

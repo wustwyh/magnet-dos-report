@@ -1,0 +1,27 @@
+<h1>筛选评分 v1 · 结构直推磁性</h1>
+<div class="report-flow" role="group" aria-label="本版本流程">
+  <div class="report-box">生成晶体<br>几何检查、查本地库</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">CHGNet 弛豫<br>复查几何、历史及批内查重</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">估算形成能与凸包距离<br>检查 MP 参考相</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">结构直推磁性<br>概率门槛、排序与导出</div>
+</div>
+<p class="lead">在历史批次中，先筛掉无效、重复和不稳定的生成结构，再通过独立结构模型估计磁性并排序。<a href="#stage3-screening-v2">查看本次测试集的筛选与评分</a>。</p>
+
+<h2>几何检查与重复判定</h2>
+<ol class="report-fields">
+  <li><strong>检查输入结构。</strong>晶胞需至少包含一个原子，每个位点由单一元素完整占据，晶胞体积为有限正数。用周期近邻搜索检查 0.7 Å 半径内是否有过近的原子。对一个边长为 10 Å 的正交晶胞，若两个原子的分数坐标分别为 (0.02, 0, 0) 和 (0.98, 0, 0)，它们跨边界只相距 0.40 Å，该结构会被剔除。</li>
+  <li><strong>弛豫前查本地库。</strong>先按归一化的元素原子比例定位同成分记录，再用 pymatgen 的 StructureMatcher 比较周期晶格与原子位点。匹配的结果带上数据库结构 ID。只要晶格和位点有足够差异，同成分晶型也可同时保留。</li>
+  <li><strong>弛豫后复查。</strong>CHGNet 0.3.0 更新坐标和晶胞，再次检查周期近邻等几何条件，且最大原子力须 ≤ 0.051 eV/Å、最大绝对应力须 ≤ 1 GPa。随后再查本地库、历史导出候选和当前批内结构。批内重复记录指向先前匹配的候选。</li>
+</ol>
+<dl class="report-fields">
+  <dt>稳定性与 MP 参考相</dt>
+  <dd>候选与 MP 竞争相采用同一个 CHGNet 能量口径。形成能须 ≤ 0，凸包上能量须 ≤ 0.05 eV/atom。候选也会与参考相中的同成分结构匹配。缺少参考相时记录稳定性未知。</dd>
+  <dt>磁性与导出</dt>
+  <dd>独立周期图模型从松弛结构直接预测铁磁得分和体积磁矩，在真实验证集校准铁磁概率。先要求 P(FM) &gt; 0.50，再找出第一 Pareto 前沿，即没有任何其他合格候选在两项均不差且至少一项更优的结构。前沿内按 P(FM) × max(0, M) 排序，再导出前沿候选 CIF。</dd>
+</dl>
+<div class="scroll" tabindex="0" role="region" aria-label="筛选评分 v1 已运行的样例"><table><thead><tr><th>验证批次</th><th>结果</th></tr></thead><tbody>
+  <tr><th scope="row">已知 bcc Fe 与两条旧生成结构</th><td>已知 Fe 走通导出。InO₃ 与 Nb₂HgSb 的估算凸包上能量为 691.2、187.6 meV/atom，均超过 50 meV/atom。</td></tr>
+  <tr><th scope="row">候选搜索小试</th><td>TcNi₃ 通过当轮门槛并导出。估算凸包上能量为 0，P(FM) 为 0.581，预测 M 为 0.00657 μ<sub>B</sub>/Å³，联合分为 0.00382。</td></tr>
+  <tr><th scope="row">模型 3 v1 正式生成对照</th><td>36 次采样完成筛选判定，正确、错配和无 DOS 三组均未导出新 CIF。</td></tr>
+</tbody></table></div>
+<nav class="section-nav" aria-label="关联章节"><a href="#stage3-target-dos-v2">目标 DOS v2 · 遗传搜索</a><a href="#stage3-target-dos-v1">目标 DOS v1</a></nav>

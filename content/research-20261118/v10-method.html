@@ -1,0 +1,18 @@
+<h1>模型 1 v10：从头使用磁性损失训练</h1>
+<p class="lead">v9 先从真实 DOS 学到曲线，再用磁性损失微调。v10 检验能不能去掉前一步：同一套预测 DOS 的架构从随机权重开始，只根据最终的铁磁判断与磁矩误差学习。</p>
+<nav class="section-nav" aria-label="本章目录"><a data-section="v10-architecture">模型与训练</a><a data-section="data-split">数据划分</a><a data-section="v10">四版验证结果</a><a data-section="v10-cases">10 个材料的实际与预测 DOS</a></nav>
+<h2 id="v10-architecture">结构怎样变为预测 DOS，参数怎样更新</h2>
+<div class="report-flow">
+  <div class="report-box">元素、晶格、分数坐标<br>构造周期图、键角和位点字段</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">逐原子图编码<br>401 个能量点分别读取原子表示</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">窗外回归 DOS<br>窗内从噪声进行 20 步生成</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">拼成 401 点预测 DOS<br>输出到模型 2</div>
+</div>
+<p>401 点覆盖相对费米能 [−5, +3] eV，采样间距 0.02 eV；局部生成集中在 [−0.60, +1.16] eV，两侧各用 0.10 eV 过渡。原子位点字段按原子索引加入图节点。v10 沿用 <a href="#model1-v789/architecture">v7–v9 的图编码、能量读取和分区输出模块</a>。</p>
+<div class="report-flow">
+  <div class="report-box">模型 1 输出预测 DOS<br>晶体结构同时绕行至模型 2</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">冻结模型 2 v2<br>读取结构和预测 DOS</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">对照真实 FM 标签和磁矩<br>计算分类与回归损失</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">误差经 DOS 反传<br>只更新模型 1</div>
+</div>
+<p>模型 2 固定为 v2 的第 13 轮权重。训练过程没有把任何真实 DOS 重构误差写入损失；验证时仍把生成结果与实际 DOS 比较，以检查中间变量是否保持物理含义。由于模型 2 同时读结构，磁性分数好并不能证明中间 DOS 正确。</p>

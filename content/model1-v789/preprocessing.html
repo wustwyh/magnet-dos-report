@@ -1,0 +1,11 @@
+<h2 id="preprocessing">原版 v7 和 v8 都怎样预处理 DOS</h2>
+<p><strong>两版使用完全相同的训练标签预处理：</strong>窗内保留原始 DOS（σ<sub>内</sub> = 0 eV），窗外回归目标使用高斯平滑（σ<sub>外</sub> = 0.32 eV）。因此原版 v8 是 <strong>(0, 0.32) eV 基线</strong>，不能当成全曲线都不平滑的基线；v7 与 v8 的区别在训练损失。</p>
+<div class="report-flow" aria-label="原版 v7 和 v8 的训练标签预处理">
+  <div class="report-box">原始同磁态 DOS<br>401 点，点距 0.02 eV</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">复制一条 DOS<br>在完整网格做高斯平滑，σ = 0.32 eV</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">窗外回归目标：高斯版本<br>两侧各 0.10 eV 余弦过渡至原始 DOS</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">取 log(1 + DOS)<br>用训练集每个能量点的均值与标准差归一化</div>
+</div>
+<p>先在完整能量轴上滤波，能量轴端点用反射边界；σ = 0.32 eV 等于 16 个采样间隔。窗外回归头在过渡带内的监督目标是原始曲线与平滑曲线的余弦混合。与它并行的局部生成器在覆盖的 <strong>99 点</strong>上始终用原始曲线作训练目标，包括两侧过渡带；两路使用同一组训练集归一化统计量。原版 v8 加入的分布距离和峰高约束，也以 <strong>89 个窗内点的原始 DOS</strong> 为参考。</p>
+<figure><img loading="lazy" src="assets/research-20261118/v78-preprocessing.png" alt="两个材料在原版 v7 v8 的原始 DOS 和窗外平滑训练目标对照"><figcaption>蓝线是数据库原始 DOS，绿虚线是用于构造窗外回归目标的混合 DOS；灰色区域是 [−0.60, +1.16] eV，淡色窄带是两端各 0.10 eV 的过渡区域。窗内两条线完全重合。这里画的是训练目标，不是模型的预测。</figcaption></figure>
+<p>验证始终拿模型输出和数据库原始 DOS 比较，测试集未用于选参数。后来的 <a href="#model1-v8-gaussian">窗内外高斯参数实验</a>才开始平滑窗内训练目标，并同步用处理过的窗内曲线计算峰形损失；这与原版 v8 的训练设置有区别。</p>

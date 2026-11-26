@@ -1,0 +1,14 @@
+<h1>模型 1 v10 与 v11：从磁性损失回到真实 DOS 监督</h1>
+<p class="lead">v10 问的是：只让最终铁磁分类和磁矩误差反传，能不能从头学出既有用又合理的 DOS？v11 改用 DOSTransformer，先直接学习参考 DOS，再把预测曲线送进模型 2。两版的数据、横轴、标签量纲和损失均不同；这里比较方法和误差诊断，不能把两版的 MAE 或 R² 当成同一基准的涨幅。</p>
+<nav class="section-nav" aria-label="本章目录"><a data-section="model1-architecture">架构与输入</a><a data-section="dataset">样本与预处理</a><a data-section="input-examples">输入样例</a><a data-section="model1-loss">损失与训练</a><a data-section="v11-results">成绩</a><a data-section="dos-metrics">指标怎么算</a><a data-section="v6-v11">与 v6 对照</a><a href="#model1-v12">查看 v12 磁性微调</a><a data-section="test-diagnosis">分组误差诊断</a><a data-section="dos-cases">同一材料的三种曲线</a><a href="#model1-v10">查看 v10 原实验</a></nav>
+<h2 id="model1-architecture">v11：从晶体结构和能量元数据到 201 点 DOS</h2>
+<div class="report-flow" aria-label="v11 正向计算"><div class="report-box">元素、晶格、分数坐标<br>建立晶体周期图</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">3 层图消息传递<br>更新每个原子与每条边</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">201 个位置向量读取原子<br>融合整晶体能量特征</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">普通支路与晶系支路<br>推理取晶系支路的 DOS</div></div>
+<dl class="report-fields">
+<dt>元素、晶格、分数坐标</dt><dd>元素查 MatScholar 的向量表作为节点初值；晶格和分数坐标用于找周期镜像中的近邻。作者实现取 8 Å 半径内最近的最多 12 个邻居；不足时保留代码中的补位规则。距离展开成 41 个径向基函数值（中心为 0 至 8 Å，每隔 0.2 Å），作为边输入，便于按距离学习邻居的影响。v11 的作者图没有使用 v10 的键角和结构化位点字段。</dd>
+<dt>每原子能量与每原子形成能（eV/atom）</dt><dd>两项都是 MP 材料摘要中的实际输入。前者描述每原子的计算总能量，后者描述相对参考态的形成能；共同经全局编码器映射到 256 维，再与所有原子特征的求和结果合并。同一材料的两项能量不保证与 DOS 同一计算任务。使用 v11 预测新结构时，必须提供口径相容的能量；本实验没有验证用代理模型补这两项能量的效果。</dd>
+<dt>晶系</dt><dd>7 个晶系各有一个可学习向量（128 维），只进入晶系支路；普通支路不接晶系。两条支路都预测同一条参考 DOS，共用后续注意力与输出层。</dd>
+<dt>201 个能量位置</dt><dd>位置 0–200 是所有材料共同使用的输出坐标，每个位置有一个 256 维可学习向量。它们不是该晶体已知的电子能级，也不是部分真实 DOS。每个位置先通过交叉注意力读取原子；拼入整晶体特征后，再通过能量点之间的自注意力和对原子的交叉注意力，最后每点输出一个数。三套注意力各 2 层、单头。磁序、磁矩和真实 DOS 都不作为模型 1 推理输入。</dd>
+</dl>
+<h3>相邻版本改变了什么</h3>
+<p><strong>v10</strong> 用周期图、键角和按原子索引对齐的位点字段，按能量窗口组合点回归与从噪声生成，输出 401 点 DOS。训练时冻结旧模型 2 v2，仅反传铁磁分类和体积磁矩损失，DOS 没有直接监督。历史验证中磁性排序改善，但全能区出现异常幅值。</p>
+<p><strong>v11</strong> 改为作者的确定性图网络和注意力解码器，不分窗、无扩散采样。真实 DOS 直接监督两个分支；先建立可靠的 DOS 基线，再单独检验它是否能改善磁性任务。</p>

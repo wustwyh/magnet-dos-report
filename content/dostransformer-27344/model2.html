@@ -1,0 +1,20 @@
+<h1>模型 2 v5、v6 与 v7：结构输入与 DOS 表示对照</h1>
+<p class="lead">v5 只用晶体结构作判断。v6 与 v7 都使用晶体结构和 201 点 DOS，保持架构、训练集、初始种子和损失一致；两者的区别是 DOS 是否做论文式预处理。v5 来自上一次 401 点实验，只用于说明路线变化；这轮的受控比较是 v6 对 v7。</p>
+<nav class="section-nav" aria-label="本章目录"><a data-section="model2-architecture">架构与输入</a><a data-section="dataset">数据与预处理</a><a data-section="input-examples">输入样例</a><a data-section="model2-loss">训练与损失</a><a data-section="linked-method">接入预测 DOS 的方法</a><a data-section="magnetic-results">真实与预测 DOS 的结果</a><a href="#model2-predicted-dos-ablation">查看预测 DOS 消融</a><a href="#model1-v11/dos-cases">查看同样本的三种 DOS</a><a href="#model2-input-ablation">查看 v2、v4、v5 输入消融</a></nav>
+<h2 id="model2-architecture">两条输入支路如何变成铁磁分数和体积磁矩</h2>
+<div class="report-flow" aria-label="晶体结构支路"><div class="report-box">周期图、键角<br>按原子索引匹配位点字段</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">4 层图编码<br>融合每个原子的局部环境</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">原子均值与最大值<br>拼入空间群与每原子体积</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">64 维结构向量</div></div>
+<div class="report-flow" aria-label="DOS 支路"><div class="report-box">201 点总 DOS<br>按三段能区分别每 8 点分块</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">DOS 数值、有效点标记<br>和实际能量位置入编码器</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">4 层 Transformer<br>宽度 96，4 个注意力头</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">全 DOS 与近费米区汇总<br>投影为 64 维向量</div></div>
+<p>两组 64 维向量拼接成 128 维，经融合层变为 64 维。最后两个线性输出分别是铁磁分类分数与磁矩回归值。对分类分数做 sigmoid 可得到 0–1 数值；本轮未另做概率校准。回归值除以 100 后是 μ<sub>B</sub>/Å³。</p>
+<dl class="report-fields">
+<dt>元素、周期距离、键角</dt><dd>元素确定节点类型，周期距离描述每个近邻离多远，键角描述两条相接边的方向关系。这些是模型 2 自己的图，不是模型 1 编码后的向量。</dd>
+<dt>结构化位点字段</dt><dd>按原子索引匹配元素、邻居元素与数量、配位类别、近邻总数、最短/平均/最长键长。结构等价的原子可以共用一条位点记录；写入前检查原子索引和元素一致。类别词表只从训练样本建立。这里没有自然语言句子或文本模型。</dd>
+<dt>空间群与每原子体积</dt><dd>空间群作为 32 维可学习表示，为整晶体的对称性提供信息；每原子体积为晶胞体积除以原子数，经 log(1+V) 后送入融合，保留原子堆积密度差异。两项 MP 摘要能量不输入模型 2。</dd>
+<dt>DOS 数值、掩码和能量位置</dt><dd>把 201 点按低能区、[−0.60,+1.16] eV、高能区分段。每段末块不足 8 点补零，并附上真实点标记，让模型区分补位和真实的零态密度。块中心的能量及正余弦映射用于识别相同形状出现的位置。读取全局汇总标记以及近费米块平均作为两个汇总信号。v7 的坐标是论文式对齐后的坐标；有带隙时，不能把整段都解释成原费米坐标。</dd>
+</dl>
+<h2 id="model2-loss">从头训练与磁性损失</h2>
+<p>v6、v7 都从同一个随机种子的新权重训练。共同使用 AdamW（学习率 5×10⁻⁴、权重衰减 10⁻⁵），最多 40 轮，验证指标连续 10 轮无改善就停止。选择顺序为验证集铁磁 AP 最高；完全持平时取 FM 子集体积磁矩 MAE 更低者。</p>
+<p class="formula">L = BCEWithLogits(a, y) + ∑ wᵢ·SmoothL1(rᵢ−100Mᵢ) / ∑ wᵢ</p>
+<p>a 为铁磁分类分数；FM 标签 y=1，FiM、AFM、NM 为 0。r 是模型回归的数值，训练目标为 100 倍体积磁矩 M；令误差 q=r−100M，当 |q|&lt;1 时 SmoothL1=0.5q²，否则是 |q|−0.5。FM 的回归权重为 3，其余为 1，分类项没有这个权重。AP 是排序后每次召回率增加时，以当时的精确率加权求和；磁矩 MAE 是以 μ<sub>B</sub>/Å³ 计算的平均绝对误差。</p>
+<h2 id="linked-method">v11→v6 与 v11→v7 如何公平对照</h2>
+<p>模型 2 仍各自读同一个晶体的图和位点字段。v11 输出与 v7 同口径，可直接送入；v6 需要原始幅值和费米能对齐的 DOS，因此用训练集配对曲线拟合带岭约束的线性转换，预测时只用预测曲线，通过转换得到近似的 v6 输入。这不是平滑的严格逆运算，不读取验证或测试材料的真实带边、峰值或 DOS。两条完整链路的分数包含由此带来的转换误差。</p>
+<p>只用验证集选择链路。冻结胜出的模型 2 和必要的转换，用上面的分类与磁矩损失反传给模型 1；对比微调之前和之后的磁性指标及 DOS 拟合。选权重时把原始 v11 也作为候选，避免微调没有改善却替换原版。</p>

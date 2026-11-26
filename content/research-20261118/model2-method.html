@@ -1,0 +1,25 @@
+<h1>模型 2：DOS 与晶体结构的输入对照</h1>
+<p class="lead">只改变模型看到的信息，检验 DOS 与晶体结构各自能判断什么，以及共同输入是否优于任一单输入。v2 复用已有双输入权重；新增 v4（仅 DOS）和 v5（仅结构）。这里的 v4、v5 属于模型 2，与模型 1 的同名版本无关。</p>
+<nav class="section-nav" aria-label="本章目录"><a data-section="input-architecture">三组结构</a><a data-section="data-split">数据划分</a><a data-section="model2">三组实测成绩</a></nav>
+<h2 id="input-architecture">两个编码器输出什么，三组分别保留什么</h2>
+<div class="report-flow" aria-label="DOS 支路">
+  <div class="report-box">原始同磁态总 DOS<br>401 点，不做高斯平滑</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">低能区、近费米窗、高能区<br>各自按 8 点分块，添加相对费米能位置</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">4 层 Transformer<br>各 4 个注意力头，宽度 96</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">全 DOS 汇总＋近费米块平均<br>投影为 64 维 DOS 向量</div>
+</div>
+<p>DOS 先用训练集逐点均值、标准差标准化；每个块带有效点标记，避免把补齐的位置当作实际观测。每块中心的相对能量参与位置编码，让相同形状出现在不同能区时仍能区分。</p>
+<div class="report-flow" aria-label="晶体结构支路">
+  <div class="report-box">晶体结构<br>周期邻接图、键角与原子位点字段</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">4 层图编码<br>按索引融合对应原子的字段</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">每维取原子均值和最大值<br>并入空间群与每原子体积</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">投影为 64 维结构向量<br>无自然语言文本输入</div>
+</div>
+<div class="report-flow" aria-label="三种输入模式的共同输出">
+  <div class="report-box">v2：结构＋DOS<br>v4：零结构向量＋DOS<br>v5：结构＋零 DOS 向量</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">拼接为 128 维<br>共同的融合层映射到 64 维</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">分类头输出 FM 分数<br>回归头输出体积磁矩</div>
+</div>
+<p>单输入版跳过未使用的编码器，融合层和输出头的形状保持一致；它们各自训练，不共享训练后的权重。v4 不是早期 v1：早期 v1 的光谱编码器直接接输出头；本对照保留的是 v2 的融合层。早期 v3 则增加了近费米 DOS 块对原子的交叉注意力，不混入本次只改输入的比较。<a href="#model2">查看早期 v1–v3 的架构对照</a>。</p>
+<h3>每轮训练与最终评估</h3>
+<p>所有配置从随机初始化开始训练（此次直接使用 v2 已有结果）。同一训练批次计算两项误差：FM 标签 0/1 的二元交叉熵，以及体积磁矩的加权 Smooth L1；FM 样本的回归权重为 3，其余为 1。磁矩训练目标放大 100 倍，结果再除以 100，单位为 μB/Å³。最多 40 轮，每轮在同一验证集算 FM AP，连续 10 轮不改善则早停。各自选最佳权重后，在验证集做温度校准，再固定模型和温度，计算测试集指标。本实验的双输入和仅 DOS 组使用真实 DOS；预测 DOS 接入后的表现需要另做实验。</p>

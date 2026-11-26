@@ -1,0 +1,5 @@
+<h1>模型 1：v7、v8、v9 的架构与实验对比</h1>
+<p class="lead">本轮比较两种优化目标：让预测 DOS 更接近数据库参考 DOS；以及让预测 DOS 经冻结的模型 2 后，更准确地判断铁磁性和磁矩。v7、v8 采用第一种目标，v9 从 v8 微调并改用第二种目标。</p>
+<p><strong>结果：v9 改善了磁性预测，但 DOS 误差增大。</strong>铁磁平均精度从 v8 的 0.73695 提高到 0.82856，FM 体积磁矩误差从 0.009106 降到 0.007455 μB/Å³；全 DOS MAE 从 0.36485 增至 0.49242 态/(eV·原子)。因此，下游指标改善和真实 DOS 预测改善必须分开判断。</p>
+<nav class="section-nav" aria-label="本章目录"><a data-section="architecture">模型架构</a><a data-section="losses">训练损失</a><a data-section="results">成绩对比</a><a data-section="curves">逐轮变化</a><a data-section="cases">10 个材料的 DOS</a><a data-section="conclusions">结论与边界</a></nav><p>数据：18,531 条 GGA 训练材料、2,395 条验证材料。按材料 ID 排序后使用随机种子 42 打乱，沿用已保存的随机划分。验证集为 FM 526、FiM 109、AFM 1、NM 1759 条。本章没有重新计算测试集成绩。</p>
+<p>DOS 横轴统一为 E − E<sub>F</sub>，即电子能量减去该计算的费米能，范围 [−5, +3] eV，每隔 0.02 eV 取一点，共 401 点。窗内为 [−0.60, +1.16] eV，共 89 点；窗外训练目标使用高斯 σ = 0.32 eV，窗内保留原始 DOS。与原始 DOS 比较的指标包含窗外预处理产生的差异。</p>

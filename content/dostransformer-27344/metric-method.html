@@ -1,0 +1,12 @@
+<h2 id="dos-metrics">v11 的 DOS 指标到底在比较什么</h2>
+<div class="report-flow" aria-label="指标所用的两条 DOS 曲线"><div class="report-box">蓝线：MP 原始总 DOS<br>对齐 → 201 点 → 归一化和平滑</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">在同一 201 点坐标逐点比较<br>使用两条曲线的强度差</div><span class="report-arrow" aria-hidden="true">←</span><div class="report-box">绿线：模型晶系支路的输出<br>只将负值截到 0</div></div>
+<p><strong>正式分数用图的下半部分两条曲线：</strong>一条是 MP 曲线处理后的参考值 <var>y</var>，一条是 v11 晶系支路预测值 <var>p</var>。原始 MP 曲线只在上半部分展示，不直接进入以下指标。v11 的预测没有再做 Savitzky–Golay 平滑，也没有再除以自己的峰值或截到 1。测试集参考标签的最高值为 1，但有 218 条预测的峰值超过 1，最高约 1.146，这些误差都计入分数。</p>
+<p>第 <var>i</var> 个材料的第 <var>j</var> 点，误差 <var>e</var><sub>ij</sub> = <var>p</var><sub>ij</sub> − <var>y</var><sub>ij</sub>；该材料参考点的平均强度记为 ȳ<sub>i</sub>。以下公式中的平均值均等权。</p>
+<dl class="report-fields">
+<dt>MAE：每个点平均差多少</dt><dd>先取每点绝对误差，再对 201 点和所有材料平均：MAE = mean<sub>i</sub> mean<sub>j</sub>|<var>e</var><sub>ij</sub>|。</dd>
+<dt>MSE：让偏差大的点贡献更多</dt><dd>先平方再平均：MSE = mean<sub>i</sub> mean<sub>j</sub>(<var>e</var><sub>ij</sub>²)。例如误差翻倍，该点贡献变成 4 倍。</dd>
+<dt>RMSE：逐材料开根号，再对材料平均</dt><dd>RMSE = mean<sub>i</sub> √(mean<sub>j</sub>(<var>e</var><sub>ij</sub>²))。不能拿表里的全组 MSE 直接开根号；测试集对全部点先算 MSE 再开根号会得到 0.16112，而报告使用的逐材料平均 RMSE 是 0.14257。</dd>
+<dt>逐材料平均 R²：比单条曲线自己的平线基线好多少</dt><dd>每个材料先算 R²<sub>i</sub> = 1 − ∑<sub>j</sub><var>e</var><sub>ij</sub>² / ∑<sub>j</sub>(<var>y</var><sub>ij</sub> − ȳ<sub>i</sub>)²，再把所有材料的 R²<sub>i</sub> 平均。1 表示完全吻合；0 表示平方误差与始终预测该参考曲线的均值一样大；负值表示更差。参考曲线若全为常数，代码在完全预测正确时记 1，否则记 0。全区测试无恒定参考曲线；分能区时重新算该段参考均值和分母。</dd>
+</dl>
+<p>举例：如果只有 3 个点，参考为 [0, 1, 0]，预测为 [0, 0.7, 0.2]，则 MAE=(0+0.3+0.2)/3=0.1667，MSE=(0+0.09+0.04)/3=0.0433，单条 RMSE=0.2082，R²=1−0.13/(2/3)=0.805。正式评估的每条曲线有 201 点。MAE 和 RMSE 都使用归一强度，MSE 是其平方；给这些分数加上原始态密度单位是不对的。</p>
+<p class="note">单独的 v6/v11 配对比较为了统一尺度，有额外的重采样和平滑/峰值归一化；它是形状对照。正式 v11 训练、验证和测试结果按本节的口径计算。</p>

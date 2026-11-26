@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+preview-*.png
+.env
+.env.*
+.credentials/
+*.tmp

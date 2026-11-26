@@ -1,0 +1,19 @@
+<h1>目标 DOS v1 · 在真实 DOS 附近联合寻优</h1>
+<p class="lead">从真实、高磁矩的参考曲线出发，枚举局部平滑扰动。候选谱须保持非负、原能量网格和窗口面积，并靠近训练库谱形。用当时基于 DOS 的模型 2 估计铁磁和磁矩，只保留两项均未下降的扰动，再按 P(FM) × max(0, M) 选目标。概率映射按真实验证 DOS 校准，扰动谱上的评分用于比较备选目标。</p>
+<div class="report-flow" role="group" aria-label="本版本流程">
+  <div class="report-box">实算铁磁 DOS<br>选两个参考材料</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">枚举受控扰动<br>约束能量网格与谱形</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">评估 P(FM) 与体积磁矩<br>选取联合分最高的 y*</div><span class="report-arrow" aria-hidden="true">→</span>
+  <div class="report-box">原始与优化 DOS<br>各自生成晶体并筛选</div>
+</div>
+<h3>v1 实测 · 收紧扰动幅度</h3>
+<p>同一组两个参考材料先用全谱 / 近费米区 10% / 20% 的相对改动上限，再收紧为 5% / 10%。每个参考材料都用原始 DOS 和优化 DOS 各生成一次，共用随机种子和 1,000 步。近费米区为历史口径 ±0.5 eV。下表联合分采用 M 的原单位 μ<sub>B</sub>/Å³。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="两种扰动的目标分和候选数">
+<table><thead><tr><th>全谱 / 近费米改动上限</th><th>GdNi₂B₂C 联合分</th><th>Nb₆Co₇ 联合分</th><th>原始 DOS 组候选</th><th>优化 DOS 组候选</th></tr></thead>
+<tbody>
+  <tr><th scope="row">10% / 20%</th><td>0.04643 → 0.05406</td><td>0.02307 → 0.03949</td><td>1 / 2 · FeRh₃</td><td>0 / 2</td></tr>
+  <tr><th scope="row">5% / 10%</th><td>0.04643 → 0.05187</td><td>0.02307 → 0.03173</td><td>1 / 2 · FeRh₃</td><td>1 / 2 · FeCoRh₂</td></tr>
+</tbody></table></div>
+<figure><img loading="lazy" src="assets/stage3/target-dos-conservative.png" alt="两种真实参考 DOS 和保守扰动生成的目标 DOS 叠加图"><figcaption>保守扰动实测输入。实线是送入原始 DOS 组的曲线，虚线是送入优化组的曲线，阴影为 ±0.5 eV。两种材料均使用同一历史 401 点能量网格。</figcaption></figure>
+<p>两个参考材料的目标分都提高了。收紧扰动后，优化组从导出 0 条变为导出 1 条，保守对照中两组各导出 1 条。两个参考材料的小试结果用于描述这些样例，是否能普遍提高送算产出仍待扩大验证。</p>
+<nav class="section-nav" aria-label="关联章节"><a href="#stage3-target-dos-v2">目标 DOS v2 · 遗传搜索</a><a href="#stage3-screening-v1">筛选评分 v1</a></nav>

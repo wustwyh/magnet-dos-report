@@ -1,0 +1,58 @@
+<h1>Materials Project 同磁态 DOS 数据库</h1>
+<p class="lead">当前活动库收录 33,758 条晶体材料。每条记录将晶体结构、原始电子态密度（DOS）和磁性标签关联到同一材料，并要求 MP 摘要磁序与 DOS 计算任务磁序均明确且一致。模型 1 v14/v15、模型 2 v8 和 MatterGen v2 按相同的材料 ID 使用全部 33,758 条记录，分区归属一致。</p>
+
+<nav class="section-nav" aria-label="本章目录">
+  <a data-section="coverage">收录范围</a>
+  <a data-section="dataset">固定划分</a>
+  <a data-section="fields">数据库字段</a>
+  <a data-section="v11-preprocessing">DOS 预处理</a>
+  <a data-section="model-use">各模型用哪些样本</a>
+</nav>
+
+<h2 id="coverage">活动库收录范围</h2>
+<p>活动库收录 33,758 条材料。每条记录都有通过数组校验的原始 DOS，且 MP 摘要磁序与 DOS 任务磁序均明确且一致。</p>
+
+<h3 id="verification">记录如何核验</h3>
+<p>每条曲线按 DOS 任务 ID 关联结构。原始能量网格有限且严格递增，费米能有效，已有自旋通道与能量网格等长且数值有限。活动库共有 33,758 个唯一材料 ID 和 33,758 个唯一 DOS 任务 ID，全部具备有序结构、原始 DOS、两项每原子能量和体积磁矩。</p>
+<p>计算方法记录为 GGA 的有 28,787 条，GGA+U 有 4,971 条。其中 27,306 条审核状态为已通过，6,452 条的几何细节或计算方法标为待复核。两处磁序一致和独立重算磁基态是不同的证据。</p>
+
+<h2 id="dataset">一个固定随机划分供各模型复用</h2>
+<p>材料 ID 排序后，以随机种子 0 抽出约 20% 作为留出集，再以同一个种子将其平分为验证集与测试集。分区写入 SQLite 的 <code>samples.partition</code>，各模型直接读取。模型选择使用验证集，最终指标在测试集上报告。</p>
+<div class="scroll" tabindex="0" aria-label="固定划分与磁序分布"><table>
+  <thead><tr><th scope="col">分区</th><th scope="col">材料数</th><th scope="col">FM</th><th scope="col">FiM</th><th scope="col">AFM</th><th scope="col">NM</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">训练</th><td>27,006</td><td>7,504</td><td>1,779</td><td>14</td><td>17,709</td></tr>
+    <tr><th scope="row">验证</th><td>3,376</td><td>924</td><td>196</td><td>0</td><td>2,256</td></tr>
+    <tr><th scope="row">测试</th><td>3,376</td><td>964</td><td>231</td><td>1</td><td>2,180</td></tr>
+    <tr><th scope="row">合计</th><td><strong>33,758</strong></td><td>9,392</td><td>2,206</td><td>15</td><td>22,145</td></tr>
+  </tbody>
+</table></div>
+<p>FM 是铁磁，FiM 是亚铁磁，AFM 是反铁磁，NM 是非磁。随机划分以材料为单位，同一化学体系可以出现在不同分区。测试集只有 1 条 AFM，适合报告整体铁磁判别结果，单独的 AFM 识别能力需要更多独立样本。</p>
+
+<h2 id="fields">每条记录包含什么</h2>
+<dl class="report-fields">
+  <dt>材料与任务 ID</dt><dd>材料 ID 为主键。另存唯一 DOS 任务 ID、磁性任务 ID 和摘要能量任务 ID，用于追溯各字段来源。</dd>
+  <dt>晶体结构</dt><dd>保存关联结构的晶格、元素、占位、分数坐标、晶胞体积和晶胞原子数，并记录晶系与空间群号。</dd>
+  <dt>原始电子 DOS</dt><dd>保存 DOS 任务自身的能量网格、费米能、已有的自旋分量、采样点数、通道数和来源校验值。模型的 201 点曲线由原始数据派生，原始采样值仍保存在库中。</dd>
+  <dt>磁性</dt><dd>分别保留 MP 摘要磁序与 DOS 任务磁序，以及总磁矩（μ<sub>B</sub>）和体积磁矩（μ<sub>B</sub>/Å³）。模型 2 用 FM 作正类，用 FiM、AFM 和 NM 作负类。</dd>
+  <dt>材料能量与方法</dt><dd>保存摘要每原子能量、每原子形成能（eV/atom），以及可取得的凸包上能量、带隙、金属性。摘要能量通过其任务 ID 追踪，DOS 计算方法和审核状态也有独立字段。</dd>
+</dl>
+<p>例如，测试材料 Fe₂N（<code>mp-aaaaaajo</code>）关联 DOS 任务 <code>aaadtakr</code>。两处磁序都是 FM，计算方法为 GGA，晶胞有 9 个原子，空间群号为 162，原始 DOS 有 2,001 个能量点。</p>
+
+<h2 id="v11-preprocessing">从原始 DOS 到 201 点模型输入</h2>
+<ol>
+  <li>有两个自旋通道时先求和，以 DOS 任务的费米能作为零点。有带隙时，负半轴从价带顶向低能量采样，正半轴从导带底向高能量采样，零点仍取费米能处的值。</li>
+  <li>按 −5 至 +5 eV 的统一网格线性插值，间隔 0.05 eV，共 201 点。</li>
+  <li>对每条曲线做最小–最大归一化，再用 17 点、一阶 Savitzky–Golay 平滑，负值截为零。</li>
+  <li>用平滑后的最高值再次归一，使参考 DOS 的峰值为 1。</li>
+</ol>
+<p>处理后保留的是相对曲线形状，绝对峰高与原始幅值要回到原始 DOS 查看。有带隙材料的两段横轴采用各自带边作为参照，原始带隙宽度应读带隙字段或原始曲线。</p>
+
+<h2 id="model-use">各模型用哪些样本</h2>
+<div class="scroll" tabindex="0" aria-label="各模型使用的分区范围"><table>
+  <thead><tr><th scope="col">模型</th><th scope="col">训练</th><th scope="col">验证</th><th scope="col">测试</th><th scope="col">DOS 用法</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">模型 1 v14/v15、模型 2 v8</th><td>27,006</td><td>3,376</td><td>3,376</td><td>v14 拟合 201 点参考 DOS。v8 用结构与参考 DOS 训练。v15 用预测 DOS 接入冻结的 v8 进行磁性微调。</td></tr>
+    <tr><th scope="row">MatterGen v2</th><td>27,006</td><td>3,376</td><td>3,376</td><td>计算完整验证集和测试集的去噪损失。以预处理后的 201 点 DOS 为生成条件，逐点标准化统计量取自训练集。生成对照覆盖测试集中全部 964 条铁磁材料，每条分别生成一个有目标 DOS 的结构和一个无 DOS 的结构。每对共用初始随机状态、原子数和采样步数，整项实验从固定种子 42 派生随机状态。</td></tr>
+  </tbody>
+</table></div>
