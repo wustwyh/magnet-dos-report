@@ -81,7 +81,7 @@ def build():
 <body><div class="layout"><aside id="sidebar" class="sidebar"><a class="brand" href="#model1-v789">磁体 DOS<br>实验报告</a>
 <p>模型结构、实验依据与预测结果</p><nav id="navigation" aria-label="报告章节"></nav></aside>
 <main class="main"><div class="toolbar"><button id="menu" class="menu" aria-controls="sidebar" aria-expanded="false">章节目录</button>
-<span id="current-group"></span><div class="toolbar-links"><a href="#collaboration">协作教程</a><a href="README.md" target="_blank" rel="noopener">撰写与维护说明</a></div></div>
+<span id="current-group"></span></div>
 <article id="chapter" aria-live="polite"><p>正在读取报告…</p></article><noscript>请启用 JavaScript 查看完整离线章节。</noscript></main></div></body></html>''', encoding='utf-8')
     # All visible source assets must resolve before replacing legacy entry points.
     problems = []

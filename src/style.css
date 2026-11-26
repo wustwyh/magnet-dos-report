@@ -19,7 +19,7 @@
 .nav-stage summary,.nav-module summary{cursor:pointer;padding-bottom:4px}.nav-module .nav-group{font-size:14px}
 .nav-module.has-current>.nav-group{color:#12486a}.nav-stage summary:focus-visible,.nav-module summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-.toolbar-links,.guide-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.guide-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .guide-actions{margin:16px 0 10px}.guide-actions [role=status]{font-size:14px;color:var(--muted)}
 .guide-button{font:inherit;color:#12486a;background:#fff;border:1px solid #9eb5c1;border-radius:4px;padding:7px 12px;cursor:pointer}
 .guide-button:hover{background:#eaf0f3}

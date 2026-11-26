@@ -60,10 +60,6 @@ def main():
         if (site/path).exists():
             raise ValueError(f'Chapter is still rendered locally: {chapter}')
         retired.append(path)
-    if (site/'chapters/model3-v2.js').is_file():
-        toolbar_link = 'href="#model3-v2">生成实验与 DFT 候选'
-    else:
-        toolbar_link = 'href="#research-20261118">最新实验结果'
     manifest=[]
     for source in files:
         relative=source.relative_to(site)
@@ -72,13 +68,7 @@ def main():
             raise ValueError('Non-presentation file in publication allowlist: '+str(relative))
         destination=stage/relative
         destination.parent.mkdir(parents=True,exist_ok=True)
-        if relative.as_posix()=='index.html':
-            text=source.read_text('utf-8')
-            text=text.replace('href="README.md" target="_blank" rel="noopener">撰写与维护说明',
-                              toolbar_link)
-            destination.write_text(text,encoding='utf-8')
-        else:
-            shutil.copy2(source,destination)
+        shutil.copy2(source,destination)
         manifest.append(dict(path=relative.as_posix(),bytes=destination.stat().st_size,
                              sha256=hashlib.sha256(destination.read_bytes()).hexdigest()))
     (run/'publication-files.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
