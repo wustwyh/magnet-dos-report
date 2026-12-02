@@ -1,0 +1,55 @@
+<h1>公开权重基线 · 从化学体系生成晶体</h1>
+<p class="lead">实验 1 已完成：用两套官方权重在四个化学体系上跑通「元素集合 → 模板 → 晶体」的全链路，并给出每个环节的分母、失败原因与候选产出，作为后续 WyFormer 微调、DiffCSP++ 几何适配和磁性强化学习的共同对照。</p>
+<div class="report-flow" aria-label="基线流程">
+<div class="report-box">输入化学体系<br>例如 Ca–Mn–O</div><span class="report-arrow" aria-hidden="true">→</span>
+<div class="report-box">WyFormer<br>空间群、Wyckoff 占位、逐位点元素</div><span class="report-arrow" aria-hidden="true">→</span>
+<div class="report-box">固定元素 DiffCSP++<br>晶格和分数坐标</div><span class="report-arrow" aria-hidden="true">→</span>
+<div class="report-box">几何检查、磁性复核<br>去重与稳定性筛选</div>
+</div>
+
+<h2>运行配置</h2>
+<div class="table-scroll"><table><thead><tr><th>项目</th><th>取值</th></tr></thead>
+<tbody>
+<tr><td>模板模型</td><td>WyFormer-LeMat-Chemsys 官方权重，修订 <code>59885508</code>，完整元数据与分词器</td></tr>
+<tr><td>几何模型</td><td>DiffCSP++ <code>mp_csp</code> 固定元素权重，<code>last.ckpt</code> 49,201,214 字节，SHA-256 <code>8d7615c7…</code></td></tr>
+<tr><td>每个体系解码</td><td>512 次尝试，保留 128 个模板</td></tr>
+<tr><td>每个模板采样</td><td>4 条结构（接口每次只出一条，按模板重复写入）</td></tr>
+<tr><td>原子上限</td><td>20 个原子（与官方 mp-20 训练口径一致）</td></tr>
+<tr><td>随机种子</td><td>42（解码与采样同源）</td></tr>
+<tr><td>下游评分</td><td>冻结的模型 1 v15 → 模型 2 v8；概率校准只用验证集（n = 3,376）</td></tr>
+<tr><td>筛选门槛</td><td>形成能 ≤ 0、凸包上能量 ≤ 0.05 eV/atom、P(FM) &gt; 0.50，组内结构去重</td></tr>
+</tbody></table></div>
+
+<h2>模板链路：瓶颈在模板规模</h2>
+<div class="table-scroll"><table><thead><tr><th>体系</th><th>解码</th><th>可用模板</th><th>超 20 原子被拒</th><th>重复模板</th><th>生成的 CIF</th></tr></thead>
+<tbody>
+<tr><td>Ca–Mn–O</td><td>128</td><td>31</td><td>86</td><td>11</td><td>124</td></tr>
+<tr><td>F–Mn</td><td>128</td><td>71</td><td>54</td><td>3</td><td>284</td></tr>
+<tr><td>F–Fe–O</td><td>128</td><td>38</td><td>90</td><td>0</td><td>152</td></tr>
+<tr><td>Fe–Mn–O</td><td>128</td><td>19</td><td>108</td><td>1</td><td>76</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>512</strong></td><td><strong>159</strong></td><td><strong>338</strong></td><td><strong>15</strong></td><td><strong>636</strong></td></tr>
+</tbody></table></div>
+<p>解码出的 512 个模板里只有 <strong>159 个（31%）</strong>能进入几何阶段，被拒的 338 个全部是「Wyckoff 重数之和超过 20 原子」，与元素集合错误无关。Fe–Mn–O 最严重：128 个模板里 108 个超过上限，只剩 19 个可用。这说明当前首要瓶颈是<strong>模板提出的晶胞规模</strong>，不是化学配比或空间群。</p>
+
+<h2>筛选结果：636 条结构，93 个候选</h2>
+<div class="table-scroll"><table><thead><tr><th>状态</th><th>Ca–Mn–O</th><th>F–Mn</th><th>F–Fe–O</th><th>Fe–Mn–O</th><th>合计</th></tr></thead>
+<tbody>
+<tr><td>候选（过稳定性且 P(FM) &gt; 0.50）</td><td>18</td><td>58</td><td>13</td><td>4</td><td><strong>93</strong></td></tr>
+<tr><td>组内重复</td><td>54</td><td>155</td><td>42</td><td>43</td><td>294</td></tr>
+<tr><td>凸包上能量超门槛</td><td>35</td><td>53</td><td>96</td><td>29</td><td>213</td></tr>
+<tr><td>命中库内已知结构</td><td>16</td><td>6</td><td>0</td><td>0</td><td>22</td></tr>
+<tr><td>弛豫未收敛</td><td>1</td><td>12</td><td>1</td><td>0</td><td>14</td></tr>
+<tr><td>稳定性无法估计</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr>
+<tr><td><strong>总计</strong></td><td><strong>124</strong></td><td><strong>284</strong></td><td><strong>152</strong></td><td><strong>76</strong></td><td><strong>636</strong></td></tr>
+</tbody></table></div>
+<p>四个体系都落在已缓存的 MP 竞争相范围内，所以<strong>没有一条结构落入「稳定性无法估计」</strong>，这 636 条全部拿到了真实口径的稳定性判断。候选产出率：F–Mn 20.4%、Ca–Mn–O 14.5%、F–Fe–O 8.6%、Fe–Mn–O 5.3%，整体 14.6%。</p>
+
+<h2>两个需要写进结论的现象</h2>
+<p><strong>同一模板采 4 条，近半数是重复结构。</strong>294 / 636（46.2%）被判为组内重复，F–Mn 与 Fe–Mn–O 都在 55% 上下。也就是说把每模板采样数从 4 提到更大，多半只是重复同一几何，而不是探索新构型；有效唯一条目只有 342 条。后续要增加多样性，应该增加模板数或提高采样温度，而不是单纯增加每模板采样数。</p>
+<p><strong>候选率的差异来自凸包而不是磁性。</strong>被拒的主因是「凸包上能量超门槛」（213 条，占 33.5%），而不是磁性打分。Fe–Mn–O 高磁矩但稳定性差（76 条里 29 条超凸包门槛、4 条候选），F–Mn 反而最稳定（71 个模板里出 58 个候选）。这与训练集统计的预期一致：高磁矩体系更难同时满足稳定性。</p>
+
+<h2>这一步之后做什么</h2>
+<p>基线已经给出「模板规模是第一瓶颈」的证据，因此微调顺序按此安排：先做 WyFormer 监督适配，目标是提高 20 原子以内模板的比例；再用同一批留出模板做 DiffCSP++ 几何适配；最后接磁性强化学习。三组实验都固定本次的体系、预算、下游评分与筛选门槛，只改一个模块。</p>
+<p>当前状态：<strong>基线推理已完成</strong>；<strong>WyFormer 微调处于准备阶段</strong>（服务器已建立作者结构缓存并从官方权重做 3 轮接口验收），尚未产生正式对照结果。报告中只写已实测的数值，微调结果产出后再补。</p>
+
+<p><a href="https://huggingface.co/SymmetryAdvantage/WyFormer-LeMat-Chemsys">WyFormer 官方权重</a> · <a href="https://github.com/jiaor17/DiffCSP-PP#sampling-apis-for-pre-defined-symmetries">DiffCSP++ 官方采样接口</a></p>

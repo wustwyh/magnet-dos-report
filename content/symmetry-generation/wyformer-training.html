@@ -1,0 +1,14 @@
+<h1>WyFormer · 学习哪些晶体模板值得生成</h1>
+<p class="lead">实验 2 检验监督微调能否提高第一级的模板质量，以及在训练中提高铁磁样本比重能否增加最终的铁磁候选产出。</p>
+<h2>为什么在第一级调模板</h2>
+<p>给定 Ca、Mn、O，仍有多种配比、空间群和元素占位方案。固定元素的 DiffCSP++ 得到某份模板后，只能在该模板内调整晶格和原子坐标。第一级应该比较能否把有限的预算更多用在有铁磁潜力的模板上，同时保留不同化学式和占位的覆盖。</p>
+<div class="report-flow"><div class="report-box">已知晶体结构<br>提取真实模板</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">输入元素集合与已知占位<br>监督真实空间群和下一个占位</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">微调后的 WyFormer<br>输出完整模板交给 DiffCSP++</div></div>
+<h2>输入、监督与训练</h2>
+<p>使用固定材料划分。真实晶体转成元素集合、空间群和占位序列。空间群依赖元素集合，后续位点依赖空间群和已经出现的位点。每个占位由元素、位点对称性和同类位点编号共同确定。训练用真实下一项监督，沿用作者的分类交叉熵。公开权重的分词词表和编码编号必须保留，适配本库时重新建立优化器。</p>
+<h2>三个对照怎样回答问题</h2>
+<div class="table-scroll"><table><thead><tr><th>组别</th><th>改动</th><th>要回答的问题</th></tr></thead><tbody>
+<tr><td>官方权重</td><td>直接生成模板</td><td>公开模型已有多少模板覆盖</td></tr>
+<tr><td>本库监督微调</td><td>使用全部通过预处理的训练记录</td><td>学习本库分布后是否更适合我们的候选搜索</td></tr>
+<tr><td>提高 FM 样本抽样比重</td><td>同一训练池、同一初始化和预算</td><td>更频繁地看到 FM 的真实占位是否带来实际收益</td></tr></tbody></table></div>
+<p>三组用相同的化学体系和采样预算，固定 DiffCSP++ 权重。验证集记录空间群与占位损失，生成端记录合法模板率、唯一模板率、化学式覆盖和去重后的稳定铁磁候选数。若模型不断重复少数已知铁磁占位，即使打分上升，也要检查候选多样性是否下降。测试集在方案锁定后使用。</p>
+<p><a href="#symmetry-public-baseline">公开权重基线</a> · <a href="https://arxiv.org/html/2503.02407v4#S2">WyFormer 论文</a> · <a href="https://github.com/SymmetryAdvantage/WyckoffTransformer/blob/main/docs/training.md">作者训练说明</a></p>
