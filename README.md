@@ -23,9 +23,9 @@ GitHub Actions 会构建提交到 `main` 的版本以及发往 `main` 的 Pull R
 
 新增章节：在 `content/` 下建正文片段目录，在 `chapters.json` 中增加 `id`、`title`、`group` 和 `sections`，再构建。图片放到 `assets/` 并用 `assets/...` 引用。新内容共用全站样式，无需另建完整 HTML。
 
-导航按阶段、模块、版本组织。阶段 1 含模型 1、模型 2、DOS 预处理与能区和历史方法。模型 3 属于阶段 2。阶段 3 的目标 DOS 和筛选与评分各有独立版本页及流程图。左栏默认显示模块标题，点开模块可查看版本。新增版本沿用相应章节的 `group`，使用独立的 `id`。
+阶段 1 展示 DOS 和磁性预测，阶段 2 保存 MatterGen 生成实验。阶段 3 展示当前 WyFormer + DiffCSP++ 流程，默认展开整体框架、四个体系的公开权重基线和三个训练方案。旧路线的目标 DOS 获取与筛选评分可在「归档 · MatterGen 目标 DOS 路线」中查阅。新增版本沿用对应章节的 `group`，使用独立的 `id`。
 
-重建模型 3 的本机评分章节时，给 `scripts/report_final_models.py` 传入原运行目录，并用 `--local-scoring` 指向含中文 CSV 与汇总的离线评分目录，用 `--screening-results` 指向补算后的稳定性结果 JSON。两个参数一起使用时，构建会更新阶段 2 的模型 3 及阶段 3 的候选排名。两页共用同一份排名和同一组能量、磁性输入口径。
+重建模型 3 的本机评分章节时，给 `scripts/report_final_models.py` 传入原运行目录，并用 `--local-scoring` 指向含中文 CSV 与汇总的离线评分目录，用 `--screening-results` 指向补算后的稳定性结果 JSON。两个参数一起使用时，构建会更新阶段 2 的模型 3 及归档中的 MatterGen 候选排名。两页共用同一份排名和同一组能量、磁性输入口径。
 
 `scripts/migrate_history.py` 用于首次迁入历史报告；已有源章节不会重复导入。旧的 `pipeline/report_model1_v7_v8.py` 入口已改为调用本项目生成器与构建器，直接执行该入口也不会恢复旧版散落首页。
 

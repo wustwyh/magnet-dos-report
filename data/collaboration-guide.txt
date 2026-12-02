@@ -6,7 +6,7 @@
 请协助我修改这个报告。先阅读仓库 README.md 和 content/chapters.json，定位我指定的章节和对应文件。如果你有终端或仓库访问权限，请在工作分支修改文件并构建预览。如果你只能读对话附件，请告诉我具体需要打开哪个文件，并提供相应的完整替换段或补丁。
 
 文件位置
-- 章节正文与导航清单在 content/。模型 3 正文是 content/mp-same-order-final/model3-v2.html，阶段 3 的候选排名在 content/stage3/stage3-screening-v2.html。
+- 章节正文与导航清单在 content/。阶段 3 的基线结果与整体框架在 content/stage3/。旧目标 DOS 获取和 MatterGen 候选排名在 content/archive-target-dos/。
 - 页面交互在 src/app.js，公共样式在 src/style.css。报告所用图表和数据在 assets/ 和 data/。
 - 由构建生成的 dist/、chapters/*.js 和 manifest.js 应从源码重建。请把改动提交到源码文件。
 
