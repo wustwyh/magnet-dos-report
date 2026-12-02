@@ -220,9 +220,48 @@
     "original": "dos_trend_report.html"
   },
   {
+    "id": "symmetry-public-baseline",
+    "title": "公开权重基线 · 四个化学体系",
+    "group": "模型 3 · WyFormer + DiffCSP++",
+    "sections": [
+      "content/stage3/public-baseline.html"
+    ]
+  },
+  {
+    "id": "magnetic-crystal-workflow",
+    "title": "整体框架 · 对称性约束下的磁性晶体设计",
+    "group": "模型 3 · WyFormer + DiffCSP++",
+    "source": "content/stage3/magnetic-crystal-workflow.html",
+    "legacy": true
+  },
+  {
+    "id": "symmetry-wyformer-training",
+    "title": "WyFormer · 两组微调与评估",
+    "group": "模型 3 · WyFormer + DiffCSP++",
+    "sections": [
+      "content/symmetry-generation/wyformer-training.html"
+    ]
+  },
+  {
+    "id": "symmetry-diffcsp-geometry",
+    "title": "DiffCSP++ · 几何监督适配",
+    "group": "模型 3 · WyFormer + DiffCSP++",
+    "sections": [
+      "content/symmetry-generation/diffcsp-geometry.html"
+    ]
+  },
+  {
+    "id": "symmetry-diffcsp-rl",
+    "title": "DiffCSP++ · 磁性强化学习",
+    "group": "模型 3 · WyFormer + DiffCSP++",
+    "sections": [
+      "content/symmetry-generation/diffcsp-magnetic-rl.html"
+    ]
+  },
+  {
     "id": "model3-conditions",
     "title": "v1 · 64 对、512 对与全量适配器",
-    "group": "模型 3",
+    "group": "MatterGen 晶体生成",
     "sections": [
       "content/dostransformer-27344/model3.html",
       "content/dostransformer-27344/model3-cases.html"
@@ -231,48 +270,9 @@
   {
     "id": "model3-v2",
     "title": "v2 · 生成实验与 DFT 候选",
-    "group": "模型 3",
+    "group": "MatterGen 晶体生成",
     "sections": [
       "content/mp-same-order-final/model3-v2.html"
-    ]
-  },
-  {
-    "id": "symmetry-public-baseline",
-    "title": "公开权重基线 · 四个化学体系",
-    "group": "WyFormer + DiffCSP++",
-    "sections": [
-      "content/stage3/public-baseline.html"
-    ]
-  },
-  {
-    "id": "magnetic-crystal-workflow",
-    "title": "整体框架 · 对称性约束下的磁性晶体设计",
-    "group": "WyFormer + DiffCSP++",
-    "source": "content/stage3/magnetic-crystal-workflow.html",
-    "legacy": true
-  },
-  {
-    "id": "symmetry-wyformer-training",
-    "title": "WyFormer · 模板监督微调",
-    "group": "WyFormer + DiffCSP++",
-    "sections": [
-      "content/symmetry-generation/wyformer-training.html"
-    ]
-  },
-  {
-    "id": "symmetry-diffcsp-geometry",
-    "title": "DiffCSP++ · 几何监督适配",
-    "group": "WyFormer + DiffCSP++",
-    "sections": [
-      "content/symmetry-generation/diffcsp-geometry.html"
-    ]
-  },
-  {
-    "id": "symmetry-diffcsp-rl",
-    "title": "DiffCSP++ · 磁性强化学习",
-    "group": "WyFormer + DiffCSP++",
-    "sections": [
-      "content/symmetry-generation/diffcsp-magnetic-rl.html"
     ]
   },
   {

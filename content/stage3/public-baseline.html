@@ -1,6 +1,6 @@
 <h1>公开权重基线 · 从化学体系生成晶体</h1>
 <p class="lead">实验 1 已完成。四个化学体系共生成 636 条晶体结构，最终得到 93 条通过模型筛选的候选，占全部生成结构的 14.6%。这组公开权重结果作为后续 WyFormer 微调、DiffCSP++ 几何适配和磁性强化学习的共同对照。</p>
-<nav class="section-nav" aria-label="阶段 3 关联页面"><a href="#magnetic-crystal-workflow">整体框架</a><a href="#symmetry-wyformer-training">WyFormer 模板微调</a><a href="#symmetry-diffcsp-geometry">DiffCSP++ 几何适配</a></nav>
+<nav class="section-nav" aria-label="模型 3 关联页面"><a href="#magnetic-crystal-workflow">整体框架</a><a href="#symmetry-wyformer-training">WyFormer 两组微调结果</a><a href="#symmetry-diffcsp-geometry">DiffCSP++ 几何适配</a></nav>
 <div class="report-flow" aria-label="基线流程">
 <div class="report-box">输入化学体系<br>例如 Ca–Mn–O</div><span class="report-arrow" aria-hidden="true">→</span>
 <div class="report-box">WyFormer<br>空间群、Wyckoff 占位、逐位点元素</div><span class="report-arrow" aria-hidden="true">→</span>
@@ -58,8 +58,7 @@
 <p><strong>组内重复占 46.2%。</strong>每个模板采样 4 次后，跨同一体系的生成结果统一去重，有 294 条落入重复组。该统计包含不同模板之间的重复。要判断增加每模板采样次数的收益，需固定模板再比较采样预算。</p>
 <p><strong>凸包上能量是进入稳定性估计后最大的淘汰项。</strong>306 条中有 213 条超门槛，占 69.6%。F–Mn 的候选产出率最高。报告只对先通过稳定性筛选的结构计算磁性分数，因此全体 636 条结构的磁性分布仍未知。</p>
 
-<h2>这一步之后做什么</h2>
-<p>先比较 WyFormer 监督适配前后，原子数达标且去重后的模板比例和候选产出率有无提升。再用同一批留出模板对照 DiffCSP++ 几何适配，最后接磁性奖励。组间使用相同的体系、采样预算和下游门槛。</p>
-<p>本页记录公开权重基线。WyFormer 监督微调、DiffCSP++ 几何适配和磁性强化学习的正式对照结果待补。</p>
+<h2>与微调后的 WyFormer 对比</h2>
+<p>保持四个化学体系和 DiffCSP++ 几何权重相同，比较全量微调和铁磁增采样微调。两组分别得到 70 条和 67 条候选，公开权重得到 93 条。各组的模板筛选、逐体系产出和验证损失见<a href="#symmetry-wyformer-training">两组 WyFormer 微调与评估</a>。</p>
 
 <p><a href="https://huggingface.co/SymmetryAdvantage/WyFormer-LeMat-Chemsys">WyFormer 官方权重</a> · <a href="https://github.com/jiaor17/DiffCSP-PP#sampling-apis-for-pre-defined-symmetries">DiffCSP++ 官方采样接口</a></p>
