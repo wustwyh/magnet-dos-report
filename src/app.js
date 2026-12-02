@@ -39,7 +39,7 @@
       if (stage) {
         stageSection = document.createElement('details');
         stageSection.className = 'nav-stage';
-        stageSection.open = true;
+        stageSection.open = !stage.startsWith('归档 · ');
         const heading = document.createElement('summary');
         heading.className = 'nav-stage-title';
         heading.textContent = stage;
@@ -51,6 +51,7 @@
       group = chapter.group;
       groupSection = document.createElement('details');
       groupSection.className = 'nav-module';
+      groupSection.open = group === 'WyFormer + DiffCSP++';
       groupSection.setAttribute('aria-label', group);
       const heading = document.createElement('summary');
       heading.className = 'nav-group';
