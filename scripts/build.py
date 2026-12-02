@@ -19,6 +19,7 @@ STAGES_BY_GROUP = {
     'DOS 预处理与能区': '阶段 1 · DOS 与磁性预测',
     '历史方法': '阶段 1 · DOS 与磁性预测',
     '模型 3 · WyFormer + DiffCSP++': '阶段 2 · 晶体生成',
+    'DiffCSP++ 离线评估': '阶段 3 · 生成模型评估',
     'MatterGen 晶体生成': '归档 · MatterGen 目标 DOS 路线',
     '目标 DOS 获取': '归档 · MatterGen 目标 DOS 路线',
     '筛选与评分': '归档 · MatterGen 目标 DOS 路线',

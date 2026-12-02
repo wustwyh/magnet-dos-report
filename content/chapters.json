@@ -259,6 +259,14 @@
     ]
   },
   {
+    "id": "diffcsp-policy-offline",
+    "title": "强化学习前后离线评估",
+    "group": "DiffCSP++ 离线评估",
+    "sections": [
+      "content/symmetry-generation/diffcsp-policy-offline.html"
+    ]
+  },
+  {
     "id": "model3-conditions",
     "title": "v1 · 64 对、512 对与全量适配器",
     "group": "MatterGen 晶体生成",
