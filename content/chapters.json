@@ -8,6 +8,13 @@
     ]
   },
   {
+    "id": "magnetic-crystal-workflow",
+    "title": "对称性约束下的磁性晶体设计",
+    "group": "整体框架",
+    "source": "content/overall-framework/magnetic-crystal-workflow.html",
+    "legacy": true
+  },
+  {
     "id": "model1-early",
     "title": "v1 → v2：整条回归与逐点回归",
     "group": "模型 1",
