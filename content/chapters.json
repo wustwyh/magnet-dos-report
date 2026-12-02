@@ -237,6 +237,38 @@
     ]
   },
   {
+    "id": "symmetry-public-baseline",
+    "title": "WyFormer 与 DiffCSP++ · 公开权重基线",
+    "group": "模型 3",
+    "sections": [
+      "content/symmetry-generation/public-baseline.html"
+    ]
+  },
+  {
+    "id": "symmetry-wyformer-training",
+    "title": "WyFormer · 模板监督微调",
+    "group": "模型 3",
+    "sections": [
+      "content/symmetry-generation/wyformer-training.html"
+    ]
+  },
+  {
+    "id": "symmetry-diffcsp-geometry",
+    "title": "DiffCSP++ · 几何监督适配",
+    "group": "模型 3",
+    "sections": [
+      "content/symmetry-generation/diffcsp-geometry.html"
+    ]
+  },
+  {
+    "id": "symmetry-diffcsp-rl",
+    "title": "DiffCSP++ · 磁性强化学习",
+    "group": "模型 3",
+    "sections": [
+      "content/symmetry-generation/diffcsp-magnetic-rl.html"
+    ]
+  },
+  {
     "id": "stage3-target-dos-v1",
     "title": "v1 · 在真实 DOS 附近联合寻优",
     "group": "第一部分 · 目标 DOS",

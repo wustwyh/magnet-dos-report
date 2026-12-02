@@ -1,0 +1,11 @@
+<h1>DiffCSP++ · 给定模板的几何生成</h1>
+<p class="lead">实验 3 检验用本库真实结构进行监督适配，能否让 DiffCSP++ 更可靠地把给定的模板落实为晶格和原子坐标。</p>
+<h2>为什么把几何适配单独测</h2>
+<p>同一空间群、占位和元素分配可以对应多个几何结构。晶胞尺寸和自由坐标会改变键长、原子的近邻环境以及单位体积磁矩。如果几何阶段先出现过短距离或异常体积，强化学习时磁性奖励的上升也可能来自不合理的压缩。先量清楚几何有效率，才能判断后续磁性优化的收益。</p>
+<div class="report-flow"><div class="report-box">真实训练晶体<br>抽取空间群、占位和元素</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">扰动真实晶格和坐标<br>学习把扰动去掉</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">评估时从噪声采样<br>输出晶胞和分数坐标</div></div>
+<h2>训练和对照</h2>
+<p>从官方固定元素晶体结构预测权重初始化。每个样本固定真实占位和元素，训练目标由原结构的晶格和分数坐标加噪后得到。沿用官方晶格去噪和坐标去噪损失，保留训练池中通过结构预处理的 FM、FiM、AFM 和 NM 晶体。按原子数、空间群和元素检查底座覆盖。MP-20 底座原始训练范围为至多 20 个原子，需用模型采用的晶胞表示确认每一条的规模。</p>
+<ol><li><strong>固定留出集真实模板。</strong>用相同模板比较官方权重与监督适配权重。计算参考结构匹配率、成功匹配后的原子位置误差，以及合法几何和占位一致率。</li>
+<li><strong>固定 WyFormer 生成模板。</strong>对每个模板用相同采样预算生成多次，比较几何有效率、稳定性估计和候选产出。此时没有唯一的已知参考晶体。</li></ol>
+<p>如果适配没有可验证的收益，后续磁性强化学习可以使用官方几何权重作为起点。相同模板对照中保留每次生成尝试与失败原因。</p>
+<p><a href="#symmetry-wyformer-training">上游 WyFormer 训练</a> · <a href="https://openreview.net/forum?id=jkvZ7v4OmP">DiffCSP++ 论文</a> · <a href="https://github.com/jiaor17/DiffCSP-PP/blob/main/diffcsp/pl_modules/diffusion.py">几何去噪实现</a></p>

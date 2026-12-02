@@ -1,0 +1,9 @@
+<h1>DiffCSP++ · 用铁磁奖励微调去噪</h1>
+<p class="lead">实验 4 在空间群、占位和元素固定的前提下，通过磁性奖励改变 DiffCSP++ 生成晶格和自由坐标的偏好。</p>
+<div class="report-flow"><div class="report-box">WyFormer 生成并固定模板</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">DiffCSP++ 采样几何<br>并保存去噪轨迹</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">冻结 v15 与 v8<br>得到预测 DOS、铁磁概率和磁矩</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">磁性奖励<br>更新几何去噪策略</div></div>
+<h2>训练目标和参数边界</h2>
+<p>对生成结构先做几何检查，再用现有流程估计模型 1 v15 需要的每原子能量和每原子形成能。v15 从结构预测 DOS，模型 2 v8 联合结构与预测 DOS 得到铁磁概率与体积磁矩。两项奖励如何合成、尺度如何统一，需在正式运行前锁定。固定阶段一的模板和磁性预测模型，优化阶段二的几何去噪过程。</p>
+<p>采用已公开的 DC+XB 扩散强化学习实现作为移植起点。原实现还会改变元素通道，这里需要核对固定元素版本里每一步的采样概率与保存轨迹是否一致。通过单步参数更新与固定模板的回放验收后，再扩大训练。运行前保留磁性微调前的检查点。</p>
+<h2>如何证明收益</h2>
+<p>强化学习前后使用相同的留出模板、采样预算和筛选流程。报告铁磁概率与磁矩分布，也报告几何有效率、稳定性估计覆盖率、去重后通过稳定性筛选的铁磁候选数。单独检查晶胞体积和原子距离，判断奖励是否偏向异常紧缩的结构。最终给外部 DFT 验证的候选另存 CIF，磁性模型给出的分数作为筛选依据。</p>
+<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">DC+XB 作者训练入口</a></p>
