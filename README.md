@@ -1,6 +1,6 @@
 # 磁体 DOS 实验报告项目
 
-课题组成员可从 [公开报告仓库](https://github.com/wustwyh/magnet-dos-report) 创建分支或 Fork。克隆后在仓库根目录运行 `python scripts/build.py --output dist`，打开 `dist/index.html#collaboration` 阅读、复制或下载 GPT 修改教程。提交 Pull Request 时附上预览结果，请组内维护者审核。
+课题组成员可从 [公开报告仓库](https://github.com/wustwyh/magnet-dos-report) 创建分支或 Fork。克隆后在仓库根目录运行 `python scripts/build.py --output dist`，打开 `dist/index.html#collaboration` 阅读、复制或下载 GPT 修改教程。提交 Pull Request 时附上预览结果。拥有仓库写入权限的组员可以在静态报告检查通过后自行合并。
 
 GitHub Actions 会构建提交到 `main` 的版本以及发往 `main` 的 Pull Request。管理员启用自动发布时，在 GitHub 的 `modelscope-production` 环境设置 `MODELSCOPE_API_TOKEN`，并把仓库 Actions 变量 `MODELSCOPE_PUBLISH_ENABLED` 设为 `true`。发布任务使用 `main` 上的已合并版本，每次仅上传构建生成的静态报告。魔搭发布目标为 `wyh666a/dos`。
 

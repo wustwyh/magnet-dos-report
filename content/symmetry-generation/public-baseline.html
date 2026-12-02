@@ -1,5 +1,5 @@
 <h1>公开权重基线 · 从化学体系生成晶体</h1>
-<p class="lead">实验 1 已完成：用两套官方权重在四个化学体系上跑通「元素集合 → 模板 → 晶体」的全链路，并给出每个环节的分母、失败原因与候选产出，作为后续 WyFormer 微调、DiffCSP++ 几何适配和磁性强化学习的共同对照。</p>
+<p class="lead">实验 1 已完成。四个化学体系共生成 636 条晶体结构，最终得到 93 条通过模型筛选的候选，占全部生成结构的 14.6%。这组公开权重结果作为后续 WyFormer 微调、DiffCSP++ 几何适配和磁性强化学习的共同对照。</p>
 <div class="report-flow" aria-label="基线流程">
 <div class="report-box">输入化学体系<br>例如 Ca–Mn–O</div><span class="report-arrow" aria-hidden="true">→</span>
 <div class="report-box">WyFormer<br>空间群、Wyckoff 占位、逐位点元素</div><span class="report-arrow" aria-hidden="true">→</span>
@@ -20,8 +20,8 @@
 <tr><td>筛选门槛</td><td>形成能 ≤ 0、凸包上能量 ≤ 0.05 eV/atom、P(FM) &gt; 0.50，组内结构去重</td></tr>
 </tbody></table></div>
 
-<h2>模板链路：瓶颈在模板规模</h2>
-<div class="table-scroll"><table><thead><tr><th>体系</th><th>解码</th><th>可用模板</th><th>超 20 原子被拒</th><th>重复模板</th><th>生成的 CIF</th></tr></thead>
+<h2>模板筛选与采样产出</h2>
+<div class="table-scroll"><table><thead><tr><th>体系</th><th>解码后保留</th><th>可用模板</th><th>超 20 原子被拒</th><th>重复模板</th><th>生成的 CIF</th></tr></thead>
 <tbody>
 <tr><td>Ca–Mn–O</td><td>128</td><td>31</td><td>86</td><td>11</td><td>124</td></tr>
 <tr><td>F–Mn</td><td>128</td><td>71</td><td>54</td><td>3</td><td>284</td></tr>
@@ -29,9 +29,9 @@
 <tr><td>Fe–Mn–O</td><td>128</td><td>19</td><td>108</td><td>1</td><td>76</td></tr>
 <tr><td><strong>合计</strong></td><td><strong>512</strong></td><td><strong>159</strong></td><td><strong>338</strong></td><td><strong>15</strong></td><td><strong>636</strong></td></tr>
 </tbody></table></div>
-<p>解码出的 512 个模板里只有 <strong>159 个（31%）</strong>能进入几何阶段，被拒的 338 个全部是「Wyckoff 重数之和超过 20 原子」，与元素集合错误无关。Fe–Mn–O 最严重：128 个模板里 108 个超过上限，只剩 19 个可用。这说明当前首要瓶颈是<strong>模板提出的晶胞规模</strong>，不是化学配比或空间群。</p>
+<p>四个体系共进行 2,048 次解码尝试，每个体系保留 128 个模板。对保留的 512 个模板核对占位重数后，338 个超过 20 原子上限，另有 15 个模板重复，剩下 <strong>159 个（31.1%）</strong>用于生成结构。Fe–Mn–O 的 128 个模板中有 108 个超过上限，去重后剩 19 个。晶胞大小是本次模板筛选中损失最多的一项。</p>
 
-<h2>筛选结果：636 条结构，93 个候选</h2>
+<h2>636 条生成结构与 93 条模型筛选候选</h2>
 <div class="table-scroll"><table><thead><tr><th>状态</th><th>Ca–Mn–O</th><th>F–Mn</th><th>F–Fe–O</th><th>Fe–Mn–O</th><th>合计</th></tr></thead>
 <tbody>
 <tr><td>候选（过稳定性且 P(FM) &gt; 0.50）</td><td>18</td><td>58</td><td>13</td><td>4</td><td><strong>93</strong></td></tr>
@@ -42,14 +42,23 @@
 <tr><td>稳定性无法估计</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr>
 <tr><td><strong>总计</strong></td><td><strong>124</strong></td><td><strong>284</strong></td><td><strong>152</strong></td><td><strong>76</strong></td><td><strong>636</strong></td></tr>
 </tbody></table></div>
-<p>四个体系都落在已缓存的 MP 竞争相范围内，所以<strong>没有一条结构落入「稳定性无法估计」</strong>，这 636 条全部拿到了真实口径的稳定性判断。候选产出率：F–Mn 20.4%、Ca–Mn–O 14.5%、F–Fe–O 8.6%、Fe–Mn–O 5.3%，整体 14.6%。</p>
+<p>表格按每条结构的最终处理状态计数。294 条为组内重复，22 条与现有库结构匹配，14 条弛豫未收敛，这 330 条在凸包计算前停止。其余 <strong>306 条</strong>进入稳定性估计，均可用已缓存的 MP 竞争相进行计算。213 条超过凸包上能量门槛，通过稳定性门槛的 93 条均达到磁性概率门槛。稳定性和磁性都是模型估计。</p>
 
-<h2>两个需要写进结论的现象</h2>
-<p><strong>同一模板采 4 条，近半数是重复结构。</strong>294 / 636（46.2%）被判为组内重复，F–Mn 与 Fe–Mn–O 都在 55% 上下。也就是说把每模板采样数从 4 提到更大，多半只是重复同一几何，而不是探索新构型；有效唯一条目只有 342 条。后续要增加多样性，应该增加模板数或提高采样温度，而不是单纯增加每模板采样数。</p>
-<p><strong>候选率的差异来自凸包而不是磁性。</strong>被拒的主因是「凸包上能量超门槛」（213 条，占 33.5%），而不是磁性打分。Fe–Mn–O 高磁矩但稳定性差（76 条里 29 条超凸包门槛、4 条候选），F–Mn 反而最稳定（71 个模板里出 58 个候选）。这与训练集统计的预期一致：高磁矩体系更难同时满足稳定性。</p>
+<h2>各体系的候选产出率</h2>
+<p>候选率 = 通过全部门槛的结构数 ÷ 该体系生成的全部 CIF 数。重复结构和弛豫失败均保留在分母中。</p>
+<div class="table-scroll"><table><thead><tr><th>体系</th><th>生成 CIF</th><th>进入稳定性估计</th><th>候选</th><th>候选率</th></tr></thead>
+<tbody>
+<tr><td>Ca–Mn–O</td><td>124</td><td>53</td><td>18</td><td>14.5%</td></tr>
+<tr><td>F–Mn</td><td>284</td><td>111</td><td>58</td><td>20.4%</td></tr>
+<tr><td>F–Fe–O</td><td>152</td><td>109</td><td>13</td><td>8.6%</td></tr>
+<tr><td>Fe–Mn–O</td><td>76</td><td>33</td><td>4</td><td>5.3%</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>636</strong></td><td><strong>306</strong></td><td><strong>93</strong></td><td><strong>14.6%</strong></td></tr>
+</tbody></table></div>
+<p><strong>组内重复占 46.2%。</strong>每个模板采样 4 次后，跨同一体系的生成结果统一去重，有 294 条落入重复组。该统计包含不同模板之间的重复。要判断增加每模板采样次数的收益，需固定模板再比较采样预算。</p>
+<p><strong>凸包上能量是进入稳定性估计后最大的淘汰项。</strong>306 条中有 213 条超门槛，占 69.6%。F–Mn 的候选产出率最高。报告只对先通过稳定性筛选的结构计算磁性分数，因此全体 636 条结构的磁性分布仍未知。</p>
 
 <h2>这一步之后做什么</h2>
-<p>基线已经给出「模板规模是第一瓶颈」的证据，因此微调顺序按此安排：先做 WyFormer 监督适配，目标是提高 20 原子以内模板的比例；再用同一批留出模板做 DiffCSP++ 几何适配；最后接磁性强化学习。三组实验都固定本次的体系、预算、下游评分与筛选门槛，只改一个模块。</p>
-<p>当前状态：<strong>基线推理已完成</strong>；<strong>WyFormer 微调处于准备阶段</strong>（服务器已建立作者结构缓存并从官方权重做 3 轮接口验收），尚未产生正式对照结果。报告中只写已实测的数值，微调结果产出后再补。</p>
+<p>先比较 WyFormer 监督适配前后，原子数达标且去重后的模板比例和候选产出率有无提升。再用同一批留出模板对照 DiffCSP++ 几何适配，最后接磁性奖励。组间使用相同的体系、采样预算和下游门槛。</p>
+<p>本页记录公开权重基线。WyFormer 监督微调、DiffCSP++ 几何适配和磁性强化学习的正式对照结果待补。</p>
 
 <p><a href="https://huggingface.co/SymmetryAdvantage/WyFormer-LeMat-Chemsys">WyFormer 官方权重</a> · <a href="https://github.com/jiaor17/DiffCSP-PP#sampling-apis-for-pre-defined-symmetries">DiffCSP++ 官方采样接口</a></p>
