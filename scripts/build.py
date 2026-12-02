@@ -1,5 +1,6 @@
 """Build an offline report site; no third-party dependencies or server required."""
 import argparse
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -32,6 +33,12 @@ def redirect(target):
             f'<p><a href="{target}">打开统一实验报告</a></p></html>')
 
 
+def write_script(path, source):
+    payload = source.encode('utf-8')
+    path.write_bytes(payload)
+    return sha256(payload).hexdigest()[:16]
+
+
 class Dependencies(HTMLParser):
     def __init__(self):
         super().__init__(); self.paths = []
@@ -52,6 +59,7 @@ def build():
     shutil.copytree(PROJECT / 'assets', DIST / 'assets', dirs_exist_ok=True)
     shutil.copytree(PROJECT / 'data', DIST / 'data', dirs_exist_ok=True)
     aliases = {c['original']: c['id'] for c in chapters if c.get('original')}
+    manifest = []
     for chapter in chapters:
         if chapter.get('legacy'):
             body = (PROJECT / chapter['source']).read_text('utf-8-sig')
@@ -67,18 +75,27 @@ def build():
                 guide = (PROJECT / 'data/collaboration-guide.txt').read_text('utf-8')
                 body = body.replace('<!-- GPT_GUIDE -->', escape(guide))
             content = {'legacy': False, 'html': body}
-        (DIST / 'chapters' / (chapter['id'] + '.js')).write_text(
-            'window.REPORT_CONTENT[' + json.dumps(chapter['id']) + ']=' +
-            json.dumps(content, ensure_ascii=False) + ';\n', encoding='utf-8')
-    manifest = [dict(id=c['id'], title=c['title'], group=c['group'], stage=STAGES_BY_GROUP.get(c['group']))
-                for c in chapters]
-    (DIST / 'manifest.js').write_text('window.REPORT_MANIFEST=' + json.dumps(manifest, ensure_ascii=False) + ';', encoding='utf-8')
-    for name in ('app.js', 'style.css'):
-        shutil.copy2(PROJECT / 'src' / name, DIST / name)
+        chapter_id = chapter['id']
+        path = f'chapters/{chapter_id}.js'
+        version = write_script(
+            DIST / path, 'window.REPORT_CONTENT[' + json.dumps(chapter_id) + ']=' +
+            json.dumps(content, ensure_ascii=False) + ';\n')
+        manifest.append(dict(id=chapter_id, title=chapter['title'], group=chapter['group'],
+                             stage=STAGES_BY_GROUP.get(chapter['group']), script=f'{path}?v={version}'))
+    manifest_version = write_script(DIST / 'manifest.js',
+                                    'window.REPORT_MANIFEST=' + json.dumps(manifest, ensure_ascii=False) + ';')
+    shutil.copy2(PROJECT / 'src/app.js', DIST / 'app.js')
+    app_version = sha256((DIST / 'app.js').read_bytes()).hexdigest()[:16]
+    # Use distinct URLs for the shell scripts so the embedded Studio cannot reuse an older menu.
+    manifest_path = f'chapters/report-manifest.{manifest_version}.js'
+    app_path = f'chapters/report-app.{app_version}.js'
+    shutil.copyfile(DIST / 'manifest.js', DIST / manifest_path)
+    shutil.copyfile(DIST / 'app.js', DIST / app_path)
+    shutil.copy2(PROJECT / 'src/style.css', DIST / 'style.css')
     shutil.copy2(PROJECT / 'README.md', DIST / 'README.md')
-    (DIST / 'index.html').write_text('''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    (DIST / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>磁体 DOS 实验报告</title>
-<link rel="stylesheet" href="style.css"><script defer src="manifest.js"></script><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css"><script defer src="{manifest_path}"></script><script defer src="{app_path}"></script></head>
 <body><div class="layout"><aside id="sidebar" class="sidebar"><a class="brand" href="#model1-v789">磁体 DOS<br>实验报告</a>
 <p>模型结构、实验依据与预测结果</p><nav id="navigation" aria-label="报告章节"></nav></aside>
 <main class="main"><div class="toolbar"><button id="menu" class="menu" aria-controls="sidebar" aria-expanded="false">章节目录</button>

@@ -67,7 +67,7 @@
     if (window.REPORT_CONTENT[chapter.id]) return Promise.resolve(window.REPORT_CONTENT[chapter.id]);
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'chapters/' + chapter.id + '.js';
+      script.src = chapter.script || 'chapters/' + chapter.id + '.js';
       script.onload = () => { script.remove(); resolve(window.REPORT_CONTENT[chapter.id]); };
       script.onerror = () => { script.remove(); reject(new Error('章节文件未能读取，请完整解压报告项目后打开。')); };
       document.head.append(script);
