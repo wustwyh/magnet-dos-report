@@ -1,9 +1,16 @@
 <h1>DiffCSP++ · 用铁磁奖励微调去噪</h1>
-<p class="lead">实验 4 在空间群、占位和元素固定的前提下，通过磁性奖励改变 DiffCSP++ 生成晶格和自由坐标的偏好。</p>
+<p class="lead">12 轮磁性强化学习已完成。192 条训练采样结构均有评分，其中 188 条的预测铁磁概率超过 0.50。</p>
 <div class="report-flow"><div class="report-box">WyFormer 生成并固定模板</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">DiffCSP++ 采样几何<br>并保存去噪轨迹</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">冻结 v15 与 v8<br>得到预测 DOS、铁磁概率和磁矩</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">磁性奖励<br>更新几何去噪策略</div></div>
 <h2>训练目标和参数边界</h2>
-<p>对生成结构先做几何检查，再用现有流程估计模型 1 v15 需要的每原子能量和每原子形成能。v15 从结构预测 DOS，模型 2 v8 联合结构与预测 DOS 得到铁磁概率与体积磁矩。两项奖励如何合成、尺度如何统一，需在正式运行前锁定。固定阶段一的模板和磁性预测模型，优化阶段二的几何去噪过程。</p>
-<p>采用已公开的 DC+XB 扩散强化学习实现作为移植起点。原实现还会改变元素通道，这里需要核对固定元素版本里每一步的采样概率与保存轨迹是否一致。通过单步参数更新与固定模板的回放验收后，再扩大训练。运行前保留磁性微调前的检查点。</p>
-<h2>如何证明收益</h2>
-<p>强化学习前后使用相同的留出模板、采样预算和筛选流程。报告铁磁概率与磁矩分布，也报告几何有效率、稳定性估计覆盖率、去重后通过稳定性筛选的铁磁候选数。单独检查晶胞体积和原子距离，判断奖励是否偏向异常紧缩的结构。最终给外部 DFT 验证的候选另存 CIF，磁性模型给出的分数作为筛选依据。</p>
-<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">DC+XB 作者训练入口</a></p>
+<p>先检查采样结构的几何，再用校准后的 CHGNet 估计模型 1 v15 所需的每原子能量及每原子形成能。模型 2 v8 根据结构和预测 DOS 给出铁磁概率和体积磁矩。训练奖励为 <strong>校准 P(FM) × max(体积磁矩, 0)</strong>，单位为 μB/Å³。WyFormer、v15、v8 和最后一个去噪步骤均固定。更新只作用于晶格和坐标的随机去噪步骤。</p>
+<p>从监督适配权重开始，每轮从四个化学体系各选一个模板，每个模板生成四条结构。对同模板的四个奖励做中心化，抽取八个随机反向时间步计算截断策略更新。采用种子 42、学习率 0.00001。服务器于 20:02 完成训练，12 轮均记录到有效更新。</p>
+<h2>训练采样记录</h2>
+<div class="table-scroll"><table><thead><tr><th>轮次</th><th>P(FM) &gt; 0.50 / 16</th><th>平均奖励（μB/Å³）</th></tr></thead><tbody>
+<tr><td>1</td><td>16</td><td>0.07972</td></tr><tr><td>2</td><td>16</td><td>0.04284</td></tr>
+<tr><td>3</td><td>16</td><td>0.07173</td></tr><tr><td>4</td><td>15</td><td>0.07301</td></tr>
+<tr><td>5</td><td>16</td><td>0.06816</td></tr><tr><td>6</td><td>16</td><td>0.07061</td></tr>
+<tr><td>7</td><td>16</td><td>0.07877</td></tr><tr><td>8</td><td>16</td><td>0.08032</td></tr>
+<tr><td>9</td><td>13</td><td>0.06803</td></tr><tr><td>10</td><td>16</td><td>0.10658</td></tr>
+<tr><td>11</td><td>16</td><td>0.08199</td></tr><tr><td>12</td><td>16</td><td>0.08628</td></tr></tbody></table></div>
+<p>每轮抽取的模板和结构不同，平均奖励随轮次波动。192 条为训练过程中带磁性评分的结构，稳定性和去重需另外测量。训练保存了逐条评分与权重，CIF 未归档。</p>
+<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="#diffcsp-policy-offline">阶段 3 离线评估</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">扩散策略更新参考</a></p>

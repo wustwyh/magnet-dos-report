@@ -51,7 +51,7 @@
       group = chapter.group;
       groupSection = document.createElement('details');
       groupSection.className = 'nav-module';
-      groupSection.open = group === '模型 3 · WyFormer + DiffCSP++';
+      groupSection.open = group === '模型 3 · WyFormer + DiffCSP++' || group === 'DiffCSP++ 离线评估';
       groupSection.setAttribute('aria-label', group);
       const heading = document.createElement('summary');
       heading.className = 'nav-group';
