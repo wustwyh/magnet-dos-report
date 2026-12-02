@@ -6,7 +6,7 @@
   <li><strong>从报告仓库开始。</strong>接受仓库邀请后可以新建自己的分支。也可从公开仓库创建个人副本（Fork），随后从副本发起合并请求。</li>
   <li><strong>把教程和需求交给 GPT。</strong>写明报告章节、你希望看到的变化，以及一条可以核对的验收条件。用 Codex 时可先克隆仓库并打开目录，普通对话也可以让 GPT 给出针对具体文件的修改。</li>
   <li><strong>预览你的改动。</strong>在仓库根目录运行 <code>python scripts/build.py --output dist</code>，再打开 <code>dist/index.html</code>。只改一处文字时也可用 <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">GitHub 网页编辑器</a>。源码位置包括 <code>content/</code> 的章节，<code>src/</code> 的页面交互与样式，以及 <code>data/</code> 和 <code>assets/</code> 的报告数据和图片。</li>
-  <li><strong>让组员核对后合并。</strong>提交从工作分支到 <code>main</code> 的 Pull Request，附上改动说明和预览结果。组内维护者均可参与审核。合并后的提交由 GitHub Actions 核验。魔搭发布启用后，合并触发正式更新。</li>
+  <li><strong>构建通过后合并。</strong>提交从工作分支到 <code>main</code> 的 Pull Request，附上改动说明和预览结果。静态报告检查通过后，有写入权限的组员可以自行合并。合并触发魔搭发布。</li>
 </ol>
 <p>实验数字及排序需要以已核验的结果为依据。使用自己的 GitHub 账号发起提交，部署令牌由仓库管理员在 GitHub 环境中配置。</p>
 <h2>可复制或下载给 GPT 的教程</h2>
