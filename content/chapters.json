@@ -260,7 +260,7 @@
   },
   {
     "id": "diffcsp-policy-offline",
-    "title": "强化学习前后离线评估",
+    "title": "铁磁生成对照与去噪几何诊断",
     "group": "DiffCSP++ 离线评估",
     "sections": [
       "content/symmetry-generation/diffcsp-policy-offline.html"
