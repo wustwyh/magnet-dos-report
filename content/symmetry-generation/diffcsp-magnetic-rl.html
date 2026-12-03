@@ -13,4 +13,5 @@
 <tr><td>9</td><td>13</td><td>0.06803</td></tr><tr><td>10</td><td>16</td><td>0.10658</td></tr>
 <tr><td>11</td><td>16</td><td>0.08199</td></tr><tr><td>12</td><td>16</td><td>0.08628</td></tr></tbody></table></div>
 <p>每轮抽取的模板和结构不同，平均奖励随轮次波动。192 条为训练过程中带磁性评分的结构，稳定性和去重需另外测量。训练保存了逐条评分与权重，CIF 未归档。</p>
-<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="#diffcsp-policy-offline">阶段 3 离线评估</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">扩散策略更新参考</a></p>
+<p>188/192 是训练期间的预测铁磁比例。使用八个新模板的直接对照中，前后各有 13/16 条达到预测铁磁门槛，平均磁性奖励分别为 0.065443 和 0.065129 μB/Å³。</p>
+<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="#diffcsp-policy-offline">阶段 3 铁磁生成直接对照</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">扩散策略更新参考</a></p>
