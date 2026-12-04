@@ -1,5 +1,5 @@
-<h1>DiffCSP++ · 用铁磁奖励微调去噪</h1>
-<p class="lead">12 轮磁性强化学习已完成。192 条训练采样结构均有评分，其中 188 条的预测铁磁概率超过 0.50。</p>
+<h1>DiffCSP++ · 磁性强化学习历史对照</h1>
+<p class="lead">这次历史实验检验用铁磁奖励微调几何去噪能否提高生成性能。配对生成对照中，微调前后各有 13/16 条达到铁磁概率门槛，平均奖励由 0.065443 变为 0.065129 μB/Å³。本轮 Fe、Co、Ni 大批量生成使用几何适配权重。</p>
 <div class="report-flow"><div class="report-box">WyFormer 生成并固定模板</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">DiffCSP++ 采样几何<br>并保存去噪轨迹</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">冻结 v15 与 v8<br>得到预测 DOS、铁磁概率和磁矩</div><span class="report-arrow" aria-hidden="true">→</span><div class="report-box">磁性奖励<br>更新几何去噪策略</div></div>
 <h2>训练目标和参数边界</h2>
 <p>先检查采样结构的几何，再用校准后的 CHGNet 估计模型 1 v15 所需的每原子能量及每原子形成能。模型 2 v8 根据结构和预测 DOS 给出铁磁概率和体积磁矩。训练奖励为 <strong>校准 P(FM) × max(体积磁矩, 0)</strong>，单位为 μB/Å³。WyFormer、v15、v8 和最后一个去噪步骤均固定。更新只作用于晶格和坐标的随机去噪步骤。</p>
@@ -13,5 +13,17 @@
 <tr><td>9</td><td>13</td><td>0.06803</td></tr><tr><td>10</td><td>16</td><td>0.10658</td></tr>
 <tr><td>11</td><td>16</td><td>0.08199</td></tr><tr><td>12</td><td>16</td><td>0.08628</td></tr></tbody></table></div>
 <p>每轮抽取的模板和结构不同，平均奖励随轮次波动。192 条为训练过程中带磁性评分的结构，稳定性和去重需另外测量。训练保存了逐条评分与权重，CIF 未归档。</p>
-<p>188/192 是训练期间的预测铁磁比例。使用八个新模板的直接对照中，前后各有 13/16 条达到预测铁磁门槛，平均磁性奖励分别为 0.065443 和 0.065129 μB/Å³。</p>
-<p><a href="#symmetry-diffcsp-geometry">几何监督适配</a> · <a href="#diffcsp-policy-offline">阶段 3 铁磁生成直接对照</a> · <a href="https://github.com/haosheng-21/DC-XB-model/blob/main/scripts/train_ddpo.py">扩散策略更新参考</a></p>
+<h2 id="direct-eval">铁磁生成直接对照</h2>
+<p>2026-12-03 09:12 完成。Ca–Mn–O、F–Mn、F–Fe–O、Fe–Mn–O 各选两个新模板，排除强化学习所用的原模板池与此前预留的模板。每个模板在两个权重下各采样两次，总计 32 次。两边共享模板和随机噪声，最后一步使用相同的冻结权重。比较几何监督适配后的起始检查点与第 12 轮强化学习检查点。</p>
+<p>磁性评分由冻结的 v15 → v8 提供。主指标沿用训练目标 <strong>P(FM) × max(体积磁矩, 0)</strong>，对全部生成尝试取平均。通过预测铁磁门槛指 P(FM) &gt; 0.50。两组的 16 条结构均通过基本几何检查并取得磁性评分，因此按尝试数和按评分数计算的预测铁磁比例相同。</p>
+<div class="table-scroll"><table><thead><tr><th>直接评估指标</th><th>强化学习前</th><th>强化学习后</th></tr></thead><tbody>
+<tr><td>生成、几何有效、评分数</td><td>16 / 16 / 16</td><td>16 / 16 / 16</td></tr>
+<tr><td>预测铁磁数与比例</td><td>13/16（81.25%）</td><td>13/16（81.25%）</td></tr>
+<tr><td>平均 P(FM)</td><td>0.70496</td><td>0.69929</td></tr>
+<tr><td>平均体积磁矩（μB/Å³）</td><td>0.08840</td><td>0.08727</td></tr>
+<tr><td>平均磁性奖励（μB/Å³）</td><td>0.065443</td><td>0.065129</td></tr>
+</tbody></table></div>
+<p>8 个模板中有 4 个的平均奖励上升，4 个下降。配对奖励的平均差为 −0.000314 μB/Å³，按模板重采样的 95% 区间为 [−0.005767, +0.005671] μB/Å³。样本量仅为 8 个模板，区间涵盖改善和下降。结果衡量冻结评分模型下的磁性表现，稳定性和去重筛选属于独立测量。</p>
+<h2>补充几何诊断</h2>
+<p>在 1,572 条留出的真实晶体上，对相同加噪输入计算去噪均方误差，其均值由 0.205864 变为 0.206346。这个实验测量几何去噪拟合，生成铁磁偏好以 32 条结构的配对生成结果为准。</p>
+<p><a href="#magnetic-crystal-workflow">整体框架</a> · <a href="#stage3-feconi-results">Fe、Co、Ni 空间群生成结果</a></p>

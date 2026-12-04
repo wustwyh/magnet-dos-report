@@ -1,5 +1,13 @@
 [
   {
+    "id": "magnetic-crystal-workflow",
+    "title": "对称性约束下的磁性晶体设计",
+    "group": "整体框架",
+    "sections": [
+      "content/stage3/magnetic-crystal-workflow.html"
+    ]
+  },
+  {
     "id": "dostransformer-27344",
     "title": "Materials Project 同磁态 DOS 数据库",
     "group": "数据集",
@@ -220,50 +228,35 @@
     "original": "dos_trend_report.html"
   },
   {
-    "id": "symmetry-public-baseline",
-    "title": "公开权重基线 · 四个化学体系",
-    "group": "模型 3 · WyFormer + DiffCSP++",
-    "sections": [
-      "content/stage3/public-baseline.html"
-    ]
-  },
-  {
-    "id": "magnetic-crystal-workflow",
-    "title": "整体框架 · 对称性约束下的磁性晶体设计",
-    "group": "模型 3 · WyFormer + DiffCSP++",
-    "source": "content/stage3/magnetic-crystal-workflow.html",
-    "legacy": true
-  },
-  {
-    "id": "symmetry-wyformer-training",
-    "title": "WyFormer · 两组微调与评估",
-    "group": "模型 3 · WyFormer + DiffCSP++",
-    "sections": [
-      "content/symmetry-generation/wyformer-training.html"
-    ]
-  },
-  {
-    "id": "symmetry-diffcsp-geometry",
-    "title": "DiffCSP++ · 几何监督适配",
-    "group": "模型 3 · WyFormer + DiffCSP++",
-    "sections": [
-      "content/symmetry-generation/diffcsp-geometry.html"
-    ]
-  },
-  {
     "id": "symmetry-diffcsp-rl",
-    "title": "DiffCSP++ · 磁性强化学习",
+    "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
     "sections": [
       "content/symmetry-generation/diffcsp-magnetic-rl.html"
     ]
   },
   {
-    "id": "diffcsp-policy-offline",
-    "title": "铁磁生成对照与去噪几何诊断",
-    "group": "DiffCSP++ 离线评估",
+    "id": "stage3-feconi-results",
+    "title": "Fe、Co、Ni 空间群生成与候选筛选",
+    "group": "筛选与评分",
     "sections": [
-      "content/symmetry-generation/diffcsp-policy-offline.html"
+      "content/stage3/feconi-results.html"
+    ]
+  },
+  {
+    "id": "stage3-screening-v2",
+    "title": "MatterGen v2 · 测试集筛选与评分",
+    "group": "筛选与评分",
+    "sections": [
+      "content/archive-target-dos/stage3-screening-v2.html"
+    ]
+  },
+  {
+    "id": "stage3-screening-v1",
+    "title": "MatterGen v1 · 结构直推磁性",
+    "group": "筛选与评分",
+    "sections": [
+      "content/archive-target-dos/stage3-screening-v1.html"
     ]
   },
   {
@@ -297,22 +290,6 @@
     "group": "目标 DOS 获取",
     "sections": [
       "content/archive-target-dos/stage3-target-dos-v2.html"
-    ]
-  },
-  {
-    "id": "stage3-screening-v2",
-    "title": "v2 · 测试集筛选与评分",
-    "group": "筛选与评分",
-    "sections": [
-      "content/archive-target-dos/stage3-screening-v2.html"
-    ]
-  },
-  {
-    "id": "stage3-screening-v1",
-    "title": "v1 · 结构直推磁性",
-    "group": "筛选与评分",
-    "sections": [
-      "content/archive-target-dos/stage3-screening-v1.html"
     ]
   },
   {
