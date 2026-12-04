@@ -19,10 +19,9 @@ STAGES_BY_GROUP = {
     'DOS 预处理与能区': '阶段 1 · DOS 与磁性预测',
     '历史方法': '阶段 1 · DOS 与磁性预测',
     '模型 3 · WyFormer + DiffCSP++': '阶段 2 · 晶体生成',
-    'DiffCSP++ 离线评估': '阶段 3 · 生成模型评估',
     'MatterGen 晶体生成': '归档 · MatterGen 目标 DOS 路线',
     '目标 DOS 获取': '归档 · MatterGen 目标 DOS 路线',
-    '筛选与评分': '归档 · MatterGen 目标 DOS 路线',
+    '筛选与评分': '阶段 3 · 候选筛选与评分',
     '课题组协作': '共同维护报告',
 }
 
@@ -97,7 +96,7 @@ def build():
     (DIST / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>磁体 DOS 实验报告</title>
 <link rel="stylesheet" href="style.css"><script defer src="{manifest_path}"></script><script defer src="{app_path}"></script></head>
-<body><div class="layout"><aside id="sidebar" class="sidebar"><a class="brand" href="#model1-v789">磁体 DOS<br>实验报告</a>
+<body><div class="layout"><aside id="sidebar" class="sidebar"><a class="brand" href="#{chapters[0]['id']}">磁体 DOS<br>实验报告</a>
 <p>模型结构、实验依据与预测结果</p><nav id="navigation" aria-label="报告章节"></nav></aside>
 <main class="main"><div class="toolbar"><button id="menu" class="menu" aria-controls="sidebar" aria-expanded="false">章节目录</button>
 <span id="current-group"></span></div>

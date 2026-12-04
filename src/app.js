@@ -51,7 +51,7 @@
       group = chapter.group;
       groupSection = document.createElement('details');
       groupSection.className = 'nav-module';
-      groupSection.open = group === '模型 3 · WyFormer + DiffCSP++' || group === 'DiffCSP++ 离线评估';
+      groupSection.open = ['整体框架', '模型 3 · WyFormer + DiffCSP++', '筛选与评分'].includes(group);
       groupSection.setAttribute('aria-label', group);
       const heading = document.createElement('summary');
       heading.className = 'nav-group';
@@ -78,7 +78,8 @@
     if (resizeObserver) resizeObserver.disconnect();
     cancelAnimationFrame(resizeFrame);
     const hash = decodeURIComponent(location.hash.slice(1));
-    const moved = {'model1-v11/v12-results': 'model1-v12', 'model2-v67/dos-ablation': 'model2-predicted-dos-ablation'};
+    const moved = {'model1-v11/v12-results': 'model1-v12', 'model2-v67/dos-ablation': 'model2-predicted-dos-ablation',
+      'diffcsp-policy-offline': 'symmetry-diffcsp-rl/direct-eval'};
     const parts = (moved[hash] || hash).split('/');
     const chapter = chapters.find(c => c.id === parts[0]) || chapters[0];
     for (const a of nav.querySelectorAll('a')) {

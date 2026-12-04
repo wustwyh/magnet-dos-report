@@ -1,0 +1,206 @@
+<h1>Fe、Co、Ni 空间群生成与候选筛选</h1>
+<p class="lead">2026 年 12 月 4 日完成。100 个空间群与七种必含元素条件共设置 1,400 个采样槽位，实际生成 1,230 份晶体结构，最终筛出 <strong>110 条候选</strong>，占计划槽位的 7.9%，占已生成结构的 8.9%。</p>
+<nav class="section-nav" aria-label="本页目录"><a data-section="setup">实验设置</a><a data-section="screening">逐级筛选</a><a data-section="conditions">元素与空间群</a><a data-section="scoring">评分与候选排名</a></nav>
+
+<h2 id="setup">实验设置</h2>
+<p>在 WyFormer 权重支持的群号中，以固定随机种子 42 抽取四方 56 个、三方 21 个、六方 23 个。七种必含条件共用 100 个群号，每个「群号 × 必含元素」最多尝试两次。允许元素限 Fe、Co、Ni。单元素条件也可包含另外一种或两种元素。例如「必含 Fe+Co」的 200 个槽位中，Fe–Co 与 Fe–Co–Ni 各分配 100 个。完整元素集合固定，WyFormer 通过占位及其重数决定具体配比。</p>
+<p>实际分配涉及 550 种「群号 × 完整化学体系」模板池，每池由 WyFormer 尝试解码 32 个模板。通过元素集合、Wyckoff 重数、20 原子上限与接口检查的模板交给固定的 DiffCSP++ 几何适配权重，生成晶格和原子坐标。700 个计划组合中，有 650 个至少生成一份 CIF，598 个至少有一份生成结果通过约束检查。计算流程见<a href="#magnetic-crystal-workflow">整体框架</a>。</p>
+
+<h2 id="screening">逐级筛选及淘汰原因</h2>
+<p>生成后核对实际元素、基本几何与目标空间群。随后用 CHGNet 弛豫并再次识别空间群，两次识别都用 0.01 Å 容差。弛豫前只需查 CIF 是否满足指定约束，弛豫后还要检查该结构能否保留指定空间群。对保留结构做全局结构去重，再预测磁性并估计形成能与凸包上能量。</p>
+
+<figure><img loading="lazy" src="assets/feconi-stage3/screening-flow.png" alt="各阶段的数量：计划槽位 1,400、已生成 CIF 1,230、生成后约束有效 1,038、弛豫收敛 1,033、弛豫后保持群号 641、去重后完成评分 557、最终候选 110"><figcaption>每条柱旁的百分比以 1,400 个计划槽位为分母。弛豫空间群保持数包含之后做结构去重的样本。</figcaption></figure>
+
+<div class="scroll" tabindex="0" role="region" aria-label="筛选终止原因"><table><thead><tr><th scope="col">终止原因或结果</th><th scope="col">数量</th></tr></thead><tbody>
+<tr><td>无可用模板，未进入采样</td><td>170</td></tr>
+<tr><td>生成后空间群与目标群不一致</td><td>192</td></tr>
+<tr><td>弛豫后空间群与目标群不一致</td><td>392</td></tr>
+<tr><td>弛豫未收敛</td><td>5</td></tr>
+<tr><td>与同批较早保留的结构重复</td><td>84</td></tr>
+<tr><td>匹配到已知参考结构</td><td>12</td></tr>
+<tr><td>估计形成能高于 0</td><td>435</td></tr>
+<tr><td>通过全部筛选</td><td>110</td></tr>
+</tbody></table></div>
+
+<p><strong>空间群保持是主要的结构损失。</strong> 1,230 份 CIF 中，192 份在刚生成时已识别为其他空间群。进入弛豫检查的 1,038 条中，392 条（37.8%）在弛豫后失去原指定空间群；另有 5 条未收敛。84 条结构在全局去重时被合并，其中 76 条与另一必含条件下较早保留的结构重复。七种条件的入围数采用保留条目的原提交条件归属。</p>
+
+<h2 id="conditions">哪些元素条件和空间群产生了候选</h2>
+
+<figure><img loading="lazy" src="assets/feconi-stage3/by-element-condition.png" alt="必含 Fe+Co 的入围率最高，实际 Fe–Co 体系为 31/200，Fe–Ni 为 23/200，Fe–Co–Ni 为 56/650"><figcaption>左图按提交的必含条件统计，每组原计划 200 次。右图按送入 WyFormer 的完整元素集合统计，柱上给出候选数与原计划分母。</figcaption></figure>
+
+<h3>按提交的必含元素条件统计</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-label="按必含元素统计"><table><thead><tr><th scope="col">必含元素</th><th scope="col">计划</th><th scope="col">生成 CIF</th><th scope="col">弛豫后去重并评分</th><th scope="col">预测 FM</th><th scope="col">最终候选</th><th scope="col">候选 / 计划</th></tr></thead><tbody>
+<tr><td>Fe</td><td>200</td><td>180</td><td>85</td><td>85</td><td>18</td><td>9.0%</td></tr>
+<tr><td>Co</td><td>200</td><td>178</td><td>77</td><td>75</td><td>16</td><td>8.0%</td></tr>
+<tr><td>Ni</td><td>200</td><td>179</td><td>79</td><td>78</td><td>11</td><td>5.5%</td></tr>
+<tr><td>Fe-Co</td><td>200</td><td>175</td><td>79</td><td>78</td><td>25</td><td>12.5%</td></tr>
+<tr><td>Fe-Ni</td><td>200</td><td>172</td><td>89</td><td>88</td><td>19</td><td>9.5%</td></tr>
+<tr><td>Co-Ni</td><td>200</td><td>176</td><td>78</td><td>78</td><td>11</td><td>5.5%</td></tr>
+<tr><td>Fe-Co-Ni</td><td>200</td><td>170</td><td>70</td><td>68</td><td>10</td><td>5.0%</td></tr>
+</tbody></table></div>
+
+<h3>按完整化学体系统计</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-label="按完整化学体系统计"><table><thead><tr><th scope="col">完整体系</th><th scope="col">计划</th><th scope="col">生成 CIF</th><th scope="col">弛豫后去重并评分</th><th scope="col">预测 FM</th><th scope="col">最终候选</th><th scope="col">候选 / 计划</th></tr></thead><tbody>
+<tr><td>Fe</td><td>50</td><td>49</td><td>14</td><td>14</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Co</td><td>50</td><td>47</td><td>13</td><td>13</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Ni</td><td>50</td><td>47</td><td>11</td><td>11</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Fe-Co</td><td>200</td><td>182</td><td>85</td><td>83</td><td>31</td><td>15.5%</td></tr>
+<tr><td>Fe-Ni</td><td>200</td><td>178</td><td>97</td><td>96</td><td>23</td><td>11.5%</td></tr>
+<tr><td>Co-Ni</td><td>200</td><td>178</td><td>81</td><td>81</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Fe-Co-Ni</td><td>650</td><td>549</td><td>256</td><td>252</td><td>56</td><td>8.6%</td></tr>
+</tbody></table></div>
+
+<p>实际组成中，候选分别来自 Fe–Co（31 条）、Fe–Ni（23 条）和 Fe–Co–Ni（56 条）。三元体系贡献的总数最多，也分配了最多槽位。按原计划槽位比较，Fe–Co 为 15.5%，Fe–Ni 为 11.5%，三元为 8.6%。单元素和 Co–Ni 在本轮抽样与门槛下没有入围；这些结果还受抽样预算和全局去重归属影响。</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="按晶系统计"><table><thead><tr><th scope="col">晶系</th><th scope="col">抽取群号数</th><th scope="col">计划</th><th scope="col">生成 CIF</th><th scope="col">生成后符合约束</th><th scope="col">弛豫后去重并评分</th><th scope="col">最终候选</th><th scope="col">候选 / 计划</th></tr></thead><tbody>
+<tr><td>四方</td><td>56</td><td>784</td><td>697</td><td>582</td><td>294</td><td>51</td><td>6.5%</td></tr>
+<tr><td>三方</td><td>21</td><td>294</td><td>258</td><td>199</td><td>111</td><td>31</td><td>10.5%</td></tr>
+<tr><td>六方</td><td>23</td><td>322</td><td>275</td><td>257</td><td>152</td><td>28</td><td>8.7%</td></tr>
+</tbody></table></div>
+
+<figure><img loading="lazy" src="assets/feconi-stage3/by-space-group.png" alt="三类晶系的各个抽样空间群对应的生成、约束核验与最终候选数量"><figcaption>每个抽样群号原计划 14 个槽位，按群号展示三个阶段。四方 76 号和三方 164 号各有 8 条候选。</figcaption></figure>
+
+<p>四方入围 51 条，主要贡献来自较多的抽样群号；三方入围 31 条，按计划槽位的入围率为 10.5%，高于本轮四方的 6.5% 和六方的 8.7%。最终候选覆盖 33 个群号、58 种约分化学式。每个群号预算只有 14 次，这些差异适合用于定位值得复查的群号。</p>
+
+<h2 id="scoring">评分、稳定性与候选排名</h2>
+<p>对去重后保留的 557 条晶体，用冻结的模型 1 v15 从弛豫结构预测 DOS，再用模型 2 v8 读取结构和预测 DOS，得到校准 P(FM) 和体积磁矩。筛选沿用 P(FM) &gt; 0.50、形成能 ≤ 0 eV/原子、凸包上能量 ≤ 0.05 eV/原子，并排除匹配的已知参考结构。形成能与凸包上能量由 CHGNet 和相容竞争相估计。最终按 P(FM) × M 降序排序，M 为非负单位体积磁矩，排序分单位为 μB/Å³。</p>
+
+<figure><img loading="lazy" src="assets/feconi-stage3/magnetic-scores.png" alt="磁性散点图显示大多数已评分结构位于 P(FM)=0.50 右侧，绿色为最终候选"><figcaption>灰点也包含高铁磁概率、因稳定性或已知相筛选而未入围的结构。</figcaption></figure>
+
+<p><strong>磁性分数通过率高，稳定性筛选更严格。</strong> 550 / 557 条越过铁磁概率门槛，但最终只有 110 条入围。435 条（78.1%）因估计形成能为正被排除。这里的铁磁比例来自模型预测，实际磁序和磁矩要在后续 DFT 中确认。</p>
+
+<figure><img loading="lazy" src="assets/feconi-stage3/candidate-hull.png" alt="入围结构的估计凸包上能量分布，中位数约 16.1 meV/原子，门槛为 50 meV/原子"><figcaption>凸包上能量按现行实现将负的有符号偏移截为 0。接近凸包的候选仍需核验竞争相和 DFT 能量。</figcaption></figure>
+
+<p>入围候选的估计凸包上能量中位数为 16.1 meV/原子。排名第一的是 Fe6CoNi（187-Fe-Co-Ni-2），P(FM) 为 0.9458，单位体积磁矩为 0.1753 μB/Å³，估计凸包上能量为 8.24 meV/原子。下表列出前十条及一份可展开的完整排名。</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="前十条候选排名"><table><thead><tr><th scope="col">排名</th><th scope="col">结构编号</th><th scope="col">化学式</th><th scope="col">空间群</th><th scope="col">P(FM)</th><th scope="col">磁矩（μB/Å³）</th><th scope="col">形成能（eV/原子）</th><th scope="col">凸包上能量（meV/原子）</th><th scope="col">排序分（μB/Å³）</th></tr></thead><tbody>
+<tr><td>1</td><td>187-Fe-Co-Ni-2</td><td>Fe6CoNi</td><td>187</td><td>0.9458</td><td>0.1753</td><td>-0.01072</td><td>8.24</td><td>0.16578</td></tr>
+<tr><td>2</td><td>123-Fe-Ni-1</td><td>Fe5Ni</td><td>123</td><td>0.9317</td><td>0.1760</td><td>-0.00764</td><td>6.80</td><td>0.16400</td></tr>
+<tr><td>3</td><td>189-Co-2</td><td>Fe2Co</td><td>189</td><td>0.9331</td><td>0.1752</td><td>-0.01063</td><td>11.07</td><td>0.16352</td></tr>
+<tr><td>4</td><td>123-Co-2</td><td>Fe5Co</td><td>123</td><td>0.9155</td><td>0.1783</td><td>-0.00036</td><td>10.49</td><td>0.16323</td></tr>
+<tr><td>5</td><td>115-Co-2</td><td>Fe5Co3</td><td>115</td><td>0.9436</td><td>0.1727</td><td>-0.02362</td><td>0.79</td><td>0.16297</td></tr>
+<tr><td>6</td><td>085-Fe-Co-2</td><td>Fe4Co</td><td>85</td><td>0.9051</td><td>0.1793</td><td>-0.00967</td><td>3.35</td><td>0.16228</td></tr>
+<tr><td>7</td><td>076-Co-2</td><td>Fe3Co2</td><td>76</td><td>0.9199</td><td>0.1755</td><td>-0.01803</td><td>8.01</td><td>0.16144</td></tr>
+<tr><td>8</td><td>164-Co-2</td><td>Fe2Co</td><td>164</td><td>0.9321</td><td>0.1702</td><td>-0.00268</td><td>19.01</td><td>0.15863</td></tr>
+<tr><td>9</td><td>182-Fe-1</td><td>Fe5Co</td><td>182</td><td>0.8822</td><td>0.1793</td><td>-0.00184</td><td>9.01</td><td>0.15819</td></tr>
+<tr><td>10</td><td>109-Fe-1</td><td>FeCo</td><td>109</td><td>0.9406</td><td>0.1679</td><td>-0.03490</td><td>0.00</td><td>0.15793</td></tr>
+</tbody></table></div>
+
+<details><summary>展开全部 110 条候选排名</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="完整候选排名"><table><thead><tr><th scope="col">排名</th><th scope="col">结构编号</th><th scope="col">化学式</th><th scope="col">空间群</th><th scope="col">P(FM)</th><th scope="col">磁矩（μB/Å³）</th><th scope="col">形成能（eV/原子）</th><th scope="col">凸包上能量（meV/原子）</th><th scope="col">排序分（μB/Å³）</th></tr></thead><tbody>
+<tr><td>1</td><td>187-Fe-Co-Ni-2</td><td>Fe6CoNi</td><td>187</td><td>0.9458</td><td>0.1753</td><td>-0.01072</td><td>8.24</td><td>0.16578</td></tr>
+<tr><td>2</td><td>123-Fe-Ni-1</td><td>Fe5Ni</td><td>123</td><td>0.9317</td><td>0.1760</td><td>-0.00764</td><td>6.80</td><td>0.16400</td></tr>
+<tr><td>3</td><td>189-Co-2</td><td>Fe2Co</td><td>189</td><td>0.9331</td><td>0.1752</td><td>-0.01063</td><td>11.07</td><td>0.16352</td></tr>
+<tr><td>4</td><td>123-Co-2</td><td>Fe5Co</td><td>123</td><td>0.9155</td><td>0.1783</td><td>-0.00036</td><td>10.49</td><td>0.16323</td></tr>
+<tr><td>5</td><td>115-Co-2</td><td>Fe5Co3</td><td>115</td><td>0.9436</td><td>0.1727</td><td>-0.02362</td><td>0.79</td><td>0.16297</td></tr>
+<tr><td>6</td><td>085-Fe-Co-2</td><td>Fe4Co</td><td>85</td><td>0.9051</td><td>0.1793</td><td>-0.00967</td><td>3.35</td><td>0.16228</td></tr>
+<tr><td>7</td><td>076-Co-2</td><td>Fe3Co2</td><td>76</td><td>0.9199</td><td>0.1755</td><td>-0.01803</td><td>8.01</td><td>0.16144</td></tr>
+<tr><td>8</td><td>164-Co-2</td><td>Fe2Co</td><td>164</td><td>0.9321</td><td>0.1702</td><td>-0.00268</td><td>19.01</td><td>0.15863</td></tr>
+<tr><td>9</td><td>182-Fe-1</td><td>Fe5Co</td><td>182</td><td>0.8822</td><td>0.1793</td><td>-0.00184</td><td>9.01</td><td>0.15819</td></tr>
+<tr><td>10</td><td>109-Fe-1</td><td>FeCo</td><td>109</td><td>0.9406</td><td>0.1679</td><td>-0.03490</td><td>0.00</td><td>0.15793</td></tr>
+<tr><td>11</td><td>129-Fe-Co-2</td><td>FeCo</td><td>129</td><td>0.9541</td><td>0.1649</td><td>-0.00314</td><td>29.41</td><td>0.15736</td></tr>
+<tr><td>12</td><td>188-Fe-Co-1</td><td>Fe4CoNi</td><td>188</td><td>0.9152</td><td>0.1711</td><td>-0.01712</td><td>8.16</td><td>0.15662</td></tr>
+<tr><td>13</td><td>182-Fe-Co-Ni-1</td><td>Fe4CoNi</td><td>182</td><td>0.9101</td><td>0.1713</td><td>-0.01723</td><td>8.05</td><td>0.15592</td></tr>
+<tr><td>14</td><td>182-Ni-2</td><td>Fe4CoNi</td><td>182</td><td>0.9116</td><td>0.1709</td><td>-0.01650</td><td>8.78</td><td>0.15582</td></tr>
+<tr><td>15</td><td>076-Fe-Co-2</td><td>FeCo</td><td>76</td><td>0.9163</td><td>0.1688</td><td>-0.01401</td><td>18.53</td><td>0.15472</td></tr>
+<tr><td>16</td><td>182-Fe-2</td><td>Fe4CoNi</td><td>182</td><td>0.9074</td><td>0.1701</td><td>-0.01785</td><td>7.44</td><td>0.15435</td></tr>
+<tr><td>17</td><td>129-Fe-1</td><td>Fe2Co3</td><td>129</td><td>0.9541</td><td>0.1601</td><td>-0.00996</td><td>18.46</td><td>0.15275</td></tr>
+<tr><td>18</td><td>151-Co-2</td><td>FeCo</td><td>151</td><td>0.9243</td><td>0.1652</td><td>-0.01213</td><td>20.42</td><td>0.15267</td></tr>
+<tr><td>19</td><td>156-Fe-1</td><td>Fe2Co</td><td>156</td><td>0.9135</td><td>0.1664</td><td>-0.00382</td><td>17.87</td><td>0.15199</td></tr>
+<tr><td>20</td><td>176-Fe-Co-2</td><td>Fe3Co4</td><td>176</td><td>0.9238</td><td>0.1645</td><td>-0.02325</td><td>6.35</td><td>0.15194</td></tr>
+<tr><td>21</td><td>076-Co-Ni-2</td><td>Fe3CoNi</td><td>76</td><td>0.9061</td><td>0.1658</td><td>-0.02423</td><td>6.12</td><td>0.15018</td></tr>
+<tr><td>22</td><td>157-Fe-1</td><td>Fe5Co4</td><td>157</td><td>0.9151</td><td>0.1635</td><td>-0.01285</td><td>16.08</td><td>0.14961</td></tr>
+<tr><td>23</td><td>078-Fe-Co-2</td><td>Fe2Co3</td><td>78</td><td>0.9474</td><td>0.1578</td><td>-0.02375</td><td>4.67</td><td>0.14947</td></tr>
+<tr><td>24</td><td>087-Ni-1</td><td>Fe4Ni</td><td>87</td><td>0.8678</td><td>0.1716</td><td>-0.01426</td><td>3.06</td><td>0.14893</td></tr>
+<tr><td>25</td><td>176-Fe-Ni-2</td><td>Fe3Co3Ni</td><td>176</td><td>0.9267</td><td>0.1604</td><td>-0.02259</td><td>13.08</td><td>0.14862</td></tr>
+<tr><td>26</td><td>107-Co-2</td><td>Fe2Co3</td><td>107</td><td>0.9255</td><td>0.1597</td><td>-0.02278</td><td>5.64</td><td>0.14778</td></tr>
+<tr><td>27</td><td>156-Fe-Co-2</td><td>Fe11Co5</td><td>156</td><td>0.8869</td><td>0.1638</td><td>-0.00113</td><td>19.21</td><td>0.14531</td></tr>
+<tr><td>28</td><td>119-Fe-Co-1</td><td>Fe2CoNi</td><td>119</td><td>0.9450</td><td>0.1537</td><td>-0.03353</td><td>4.40</td><td>0.14524</td></tr>
+<tr><td>29</td><td>129-Co-2</td><td>FeCo2</td><td>129</td><td>0.9481</td><td>0.1529</td><td>-0.00399</td><td>21.67</td><td>0.14495</td></tr>
+<tr><td>30</td><td>115-Ni-2</td><td>Fe2CoNi</td><td>115</td><td>0.9417</td><td>0.1528</td><td>-0.03104</td><td>6.89</td><td>0.14392</td></tr>
+<tr><td>31</td><td>194-Fe-1</td><td>FeCo3</td><td>194</td><td>0.9526</td><td>0.1510</td><td>-0.02321</td><td>0.00</td><td>0.14387</td></tr>
+<tr><td>32</td><td>107-Fe-Co-2</td><td>Fe3Co4</td><td>107</td><td>0.9057</td><td>0.1581</td><td>-0.00212</td><td>27.48</td><td>0.14323</td></tr>
+<tr><td>33</td><td>172-Co-2</td><td>FeCo</td><td>172</td><td>0.9354</td><td>0.1531</td><td>-0.00160</td><td>30.94</td><td>0.14320</td></tr>
+<tr><td>34</td><td>155-Fe-2</td><td>Fe3CoNi2</td><td>155</td><td>0.9538</td><td>0.1497</td><td>-0.02193</td><td>17.80</td><td>0.14277</td></tr>
+<tr><td>35</td><td>078-Fe-Ni-1</td><td>Fe3Ni2</td><td>78</td><td>0.9451</td><td>0.1509</td><td>-0.03395</td><td>0.69</td><td>0.14265</td></tr>
+<tr><td>36</td><td>182-Fe-Co-2</td><td>FeCo2</td><td>182</td><td>0.9140</td><td>0.1550</td><td>-0.02169</td><td>3.97</td><td>0.14166</td></tr>
+<tr><td>37</td><td>172-Fe-1</td><td>FeCo</td><td>172</td><td>0.9327</td><td>0.1519</td><td>-0.00107</td><td>31.48</td><td>0.14164</td></tr>
+<tr><td>38</td><td>157-Fe-Co-2</td><td>Fe5Co7</td><td>157</td><td>0.9164</td><td>0.1539</td><td>-0.00714</td><td>21.96</td><td>0.14105</td></tr>
+<tr><td>39</td><td>144-Fe-Co-1</td><td>Fe2CoNi</td><td>144</td><td>0.9321</td><td>0.1513</td><td>-0.02764</td><td>10.29</td><td>0.14103</td></tr>
+<tr><td>40</td><td>078-Co-2</td><td>FeCo3</td><td>78</td><td>0.9482</td><td>0.1472</td><td>-0.02131</td><td>0.91</td><td>0.13953</td></tr>
+<tr><td>41</td><td>155-Fe-Co-1</td><td>Fe2Co3Ni</td><td>155</td><td>0.9480</td><td>0.1460</td><td>-0.01781</td><td>14.94</td><td>0.13839</td></tr>
+<tr><td>42</td><td>076-Fe-Co-1</td><td>Fe2CoNi</td><td>76</td><td>0.8876</td><td>0.1557</td><td>-0.02086</td><td>17.07</td><td>0.13822</td></tr>
+<tr><td>43</td><td>129-Fe-Co-Ni-2</td><td>Fe2CoNi</td><td>129</td><td>0.9383</td><td>0.1436</td><td>-0.02138</td><td>16.55</td><td>0.13476</td></tr>
+<tr><td>44</td><td>162-Fe-Co-2</td><td>Fe2Co7</td><td>162</td><td>0.9365</td><td>0.1429</td><td>-0.01589</td><td>3.87</td><td>0.13380</td></tr>
+<tr><td>45</td><td>181-Co-2</td><td>FeCo2</td><td>181</td><td>0.9298</td><td>0.1438</td><td>-0.01014</td><td>15.53</td><td>0.13367</td></tr>
+<tr><td>46</td><td>145-Fe-Co-1</td><td>Fe2CoNi</td><td>145</td><td>0.8807</td><td>0.1517</td><td>-0.00388</td><td>34.05</td><td>0.13358</td></tr>
+<tr><td>47</td><td>189-Fe-Co-Ni-1</td><td>Fe6Co2Ni</td><td>189</td><td>0.7849</td><td>0.1696</td><td>-0.00568</td><td>18.41</td><td>0.13314</td></tr>
+<tr><td>48</td><td>144-Fe-Co-2</td><td>FeCo5</td><td>144</td><td>0.9188</td><td>0.1390</td><td>-0.01953</td><td>0.00</td><td>0.12774</td></tr>
+<tr><td>49</td><td>164-Fe-Co-2</td><td>FeCo3</td><td>164</td><td>0.9040</td><td>0.1409</td><td>-0.00611</td><td>16.11</td><td>0.12735</td></tr>
+<tr><td>50</td><td>076-Fe-1</td><td>FeNi</td><td>76</td><td>0.9496</td><td>0.1339</td><td>-0.01103</td><td>32.28</td><td>0.12715</td></tr>
+<tr><td>51</td><td>160-Fe-2</td><td>Fe2CoNi</td><td>160</td><td>0.8875</td><td>0.1431</td><td>-0.02626</td><td>11.67</td><td>0.12703</td></tr>
+<tr><td>52</td><td>141-Ni-1</td><td>FeNi</td><td>141</td><td>0.9380</td><td>0.1347</td><td>-0.04787</td><td>0.00</td><td>0.12637</td></tr>
+<tr><td>53</td><td>144-Fe-Ni-1</td><td>Fe2Ni3</td><td>144</td><td>0.9085</td><td>0.1378</td><td>-0.00685</td><td>40.78</td><td>0.12518</td></tr>
+<tr><td>54</td><td>129-Fe-Ni-1</td><td>FeNi</td><td>129</td><td>0.9545</td><td>0.1291</td><td>-0.01206</td><td>31.25</td><td>0.12324</td></tr>
+<tr><td>55</td><td>087-Fe-1</td><td>FeCo4</td><td>87</td><td>0.8942</td><td>0.1376</td><td>-0.02349</td><td>0.00</td><td>0.12305</td></tr>
+<tr><td>56</td><td>162-Fe-1</td><td>Fe8Ni7</td><td>162</td><td>0.9221</td><td>0.1333</td><td>-0.03050</td><td>9.92</td><td>0.12290</td></tr>
+<tr><td>57</td><td>086-Co-2</td><td>Fe4CoNi4</td><td>86</td><td>0.8915</td><td>0.1347</td><td>-0.03887</td><td>4.44</td><td>0.12007</td></tr>
+<tr><td>58</td><td>119-Co-Ni-2</td><td>FeCo2Ni</td><td>119</td><td>0.9307</td><td>0.1289</td><td>-0.02145</td><td>11.41</td><td>0.11997</td></tr>
+<tr><td>59</td><td>164-Fe-Co-1</td><td>Fe4Co3Ni2</td><td>164</td><td>0.8893</td><td>0.1342</td><td>-0.01786</td><td>20.68</td><td>0.11937</td></tr>
+<tr><td>60</td><td>123-Fe-Ni-2</td><td>Fe2Co3Ni</td><td>123</td><td>0.9068</td><td>0.1312</td><td>-0.00932</td><td>23.43</td><td>0.11897</td></tr>
+<tr><td>61</td><td>096-Ni-2</td><td>Fe2Co2Ni</td><td>96</td><td>0.7965</td><td>0.1493</td><td>-0.02080</td><td>16.12</td><td>0.11896</td></tr>
+<tr><td>62</td><td>096-Ni-1</td><td>Fe3Ni2</td><td>96</td><td>0.7935</td><td>0.1496</td><td>-0.01474</td><td>19.91</td><td>0.11868</td></tr>
+<tr><td>63</td><td>076-Fe-Ni-2</td><td>FeCo2Ni</td><td>76</td><td>0.9025</td><td>0.1313</td><td>-0.01829</td><td>14.57</td><td>0.11850</td></tr>
+<tr><td>64</td><td>129-Ni-2</td><td>FeCoNi</td><td>129</td><td>0.9288</td><td>0.1274</td><td>-0.01911</td><td>20.73</td><td>0.11832</td></tr>
+<tr><td>65</td><td>176-Fe-Co-Ni-1</td><td>Fe3CoNi3</td><td>176</td><td>0.8975</td><td>0.1301</td><td>-0.02940</td><td>13.92</td><td>0.11678</td></tr>
+<tr><td>66</td><td>171-Ni-1</td><td>FeNi</td><td>171</td><td>0.9301</td><td>0.1230</td><td>-0.00958</td><td>33.73</td><td>0.11438</td></tr>
+<tr><td>67</td><td>107-Fe-Co-1</td><td>FeCoNi</td><td>107</td><td>0.8801</td><td>0.1291</td><td>-0.01632</td><td>23.51</td><td>0.11364</td></tr>
+<tr><td>68</td><td>156-Co-2</td><td>Fe2CoNi</td><td>156</td><td>0.8501</td><td>0.1329</td><td>-0.00320</td><td>34.73</td><td>0.11297</td></tr>
+<tr><td>69</td><td>156-Ni-2</td><td>FeCoNi</td><td>156</td><td>0.9058</td><td>0.1238</td><td>-0.01237</td><td>27.47</td><td>0.11214</td></tr>
+<tr><td>70</td><td>164-Fe-Co-Ni-1</td><td>Fe3Co5Ni2</td><td>164</td><td>0.8812</td><td>0.1250</td><td>-0.00887</td><td>23.92</td><td>0.11019</td></tr>
+<tr><td>71</td><td>182-Fe-Co-1</td><td>FeCo4Ni</td><td>182</td><td>0.8801</td><td>0.1247</td><td>-0.01237</td><td>9.53</td><td>0.10976</td></tr>
+<tr><td>72</td><td>164-Fe-Ni-1</td><td>FeNi</td><td>164</td><td>0.8802</td><td>0.1229</td><td>-0.00831</td><td>35.00</td><td>0.10820</td></tr>
+<tr><td>73</td><td>176-Fe-Ni-1</td><td>Fe3Ni4</td><td>176</td><td>0.9148</td><td>0.1182</td><td>-0.02900</td><td>17.40</td><td>0.10813</td></tr>
+<tr><td>74</td><td>155-Co-Ni-2</td><td>Fe2CoNi3</td><td>155</td><td>0.9302</td><td>0.1161</td><td>-0.03597</td><td>10.95</td><td>0.10799</td></tr>
+<tr><td>75</td><td>123-Co-Ni-2</td><td>FeCo5Ni2</td><td>123</td><td>0.9226</td><td>0.1158</td><td>-0.00008</td><td>21.66</td><td>0.10679</td></tr>
+<tr><td>76</td><td>189-Fe-Co-1</td><td>Fe3(Co2Ni)2</td><td>189</td><td>0.7742</td><td>0.1373</td><td>-0.00732</td><td>27.79</td><td>0.10628</td></tr>
+<tr><td>77</td><td>129-Fe-Co-1</td><td>Fe(CoNi)2</td><td>129</td><td>0.9341</td><td>0.1135</td><td>-0.01565</td><td>19.13</td><td>0.10600</td></tr>
+<tr><td>78</td><td>099-Fe-Co-Ni-2</td><td>FeCoNi</td><td>99</td><td>0.8529</td><td>0.1231</td><td>-0.01688</td><td>22.96</td><td>0.10495</td></tr>
+<tr><td>79</td><td>189-Fe-Ni-1</td><td>Fe5Ni4</td><td>189</td><td>0.7515</td><td>0.1386</td><td>-0.01828</td><td>20.22</td><td>0.10418</td></tr>
+<tr><td>80</td><td>164-Co-Ni-2</td><td>FeCoNi</td><td>164</td><td>0.8557</td><td>0.1209</td><td>-0.01592</td><td>23.91</td><td>0.10344</td></tr>
+<tr><td>81</td><td>086-Fe-1</td><td>Fe2Ni3</td><td>86</td><td>0.8949</td><td>0.1153</td><td>-0.04999</td><td>0.00</td><td>0.10315</td></tr>
+<tr><td>82</td><td>115-Ni-1</td><td>Fe3Ni5</td><td>115</td><td>0.9257</td><td>0.1107</td><td>-0.04852</td><td>0.18</td><td>0.10250</td></tr>
+<tr><td>83</td><td>076-Fe-Co-Ni-2</td><td>Fe(CoNi)2</td><td>76</td><td>0.8733</td><td>0.1169</td><td>-0.02115</td><td>13.63</td><td>0.10212</td></tr>
+<tr><td>84</td><td>145-Fe-Ni-1</td><td>Fe2Ni3</td><td>145</td><td>0.8723</td><td>0.1164</td><td>-0.00405</td><td>43.58</td><td>0.10156</td></tr>
+<tr><td>85</td><td>099-Co-Ni-2</td><td>FeCo2Ni</td><td>99</td><td>0.8454</td><td>0.1189</td><td>-0.00753</td><td>25.33</td><td>0.10053</td></tr>
+<tr><td>86</td><td>187-Fe-2</td><td>FeCoNi2</td><td>187</td><td>0.8986</td><td>0.1106</td><td>-0.00971</td><td>33.77</td><td>0.09943</td></tr>
+<tr><td>87</td><td>119-Ni-2</td><td>FeCoNi2</td><td>119</td><td>0.9018</td><td>0.1097</td><td>-0.02811</td><td>15.37</td><td>0.09895</td></tr>
+<tr><td>88</td><td>078-Co-Ni-2</td><td>FeCoNi2</td><td>78</td><td>0.9102</td><td>0.1078</td><td>-0.01893</td><td>24.55</td><td>0.09810</td></tr>
+<tr><td>89</td><td>144-Co-2</td><td>FeCoNi2</td><td>144</td><td>0.9000</td><td>0.1089</td><td>-0.02931</td><td>14.16</td><td>0.09800</td></tr>
+<tr><td>90</td><td>156-Fe-Ni-1</td><td>Fe5Ni8</td><td>156</td><td>0.8931</td><td>0.1058</td><td>-0.02387</td><td>24.43</td><td>0.09452</td></tr>
+<tr><td>91</td><td>164-Fe-Ni-2</td><td>Fe2Co4Ni3</td><td>164</td><td>0.8483</td><td>0.1113</td><td>-0.00251</td><td>31.41</td><td>0.09439</td></tr>
+<tr><td>92</td><td>123-Fe-Co-Ni-1</td><td>FeCoNi2</td><td>123</td><td>0.8614</td><td>0.1080</td><td>-0.02625</td><td>17.23</td><td>0.09307</td></tr>
+<tr><td>93</td><td>176-Co-2</td><td>Fe(CoNi)3</td><td>176</td><td>0.9076</td><td>0.1021</td><td>-0.00796</td><td>22.96</td><td>0.09264</td></tr>
+<tr><td>94</td><td>187-Fe-Co-1</td><td>FeCo3Ni4</td><td>187</td><td>0.8915</td><td>0.1007</td><td>-0.00836</td><td>18.69</td><td>0.08980</td></tr>
+<tr><td>95</td><td>099-Co-2</td><td>FeCoNi2</td><td>99</td><td>0.8443</td><td>0.1056</td><td>-0.00552</td><td>37.96</td><td>0.08915</td></tr>
+<tr><td>96</td><td>160-Fe-Ni-2</td><td>FeCoNi2</td><td>160</td><td>0.8360</td><td>0.1062</td><td>-0.00510</td><td>38.37</td><td>0.08877</td></tr>
+<tr><td>97</td><td>171-Fe-Ni-1</td><td>FeNi2</td><td>171</td><td>0.8917</td><td>0.0981</td><td>-0.00116</td><td>49.35</td><td>0.08746</td></tr>
+<tr><td>98</td><td>162-Fe-Co-Ni-1</td><td>Fe2Co3Ni7</td><td>162</td><td>0.8880</td><td>0.0952</td><td>-0.01480</td><td>21.27</td><td>0.08451</td></tr>
+<tr><td>99</td><td>099-Fe-Ni-2</td><td>Fe2Co3Ni7</td><td>99</td><td>0.8351</td><td>0.0960</td><td>-0.00212</td><td>33.95</td><td>0.08017</td></tr>
+<tr><td>100</td><td>144-Co-Ni-2</td><td>FeCoNi4</td><td>144</td><td>0.9162</td><td>0.0867</td><td>-0.02953</td><td>6.54</td><td>0.07939</td></tr>
+<tr><td>101</td><td>136-Co-Ni-2</td><td>Fe2CoNi6</td><td>136</td><td>0.8895</td><td>0.0864</td><td>-0.03845</td><td>9.64</td><td>0.07687</td></tr>
+<tr><td>102</td><td>188-Co-Ni-2</td><td>FeCoNi4</td><td>188</td><td>0.8888</td><td>0.0861</td><td>-0.02673</td><td>9.34</td><td>0.07654</td></tr>
+<tr><td>103</td><td>096-Fe-1</td><td>Fe2Ni3</td><td>96</td><td>0.7072</td><td>0.1061</td><td>-0.01310</td><td>34.53</td><td>0.07504</td></tr>
+<tr><td>104</td><td>164-Fe-1</td><td>FeNi3</td><td>164</td><td>0.9081</td><td>0.0823</td><td>-0.01926</td><td>34.84</td><td>0.07476</td></tr>
+<tr><td>105</td><td>176-Fe-1</td><td>FeNi3</td><td>176</td><td>0.9295</td><td>0.0797</td><td>-0.04681</td><td>7.30</td><td>0.07407</td></tr>
+<tr><td>106</td><td>182-Co-Ni-2</td><td>FeCoNi4</td><td>182</td><td>0.8714</td><td>0.0837</td><td>-0.02731</td><td>8.76</td><td>0.07294</td></tr>
+<tr><td>107</td><td>076-Fe-Ni-1</td><td>FeNi4</td><td>76</td><td>0.9108</td><td>0.0774</td><td>-0.04136</td><td>1.93</td><td>0.07049</td></tr>
+<tr><td>108</td><td>136-Fe-Ni-2</td><td>Fe(CoNi3)2</td><td>136</td><td>0.8897</td><td>0.0782</td><td>-0.00330</td><td>20.74</td><td>0.06956</td></tr>
+<tr><td>109</td><td>123-Fe-Co-1</td><td>FeCoNi6</td><td>123</td><td>0.8831</td><td>0.0723</td><td>-0.01506</td><td>11.99</td><td>0.06381</td></tr>
+<tr><td>110</td><td>087-Fe-Ni-1</td><td>FeNi4</td><td>87</td><td>0.8557</td><td>0.0712</td><td>-0.05025</td><td>0.00</td><td>0.06093</td></tr>
+</tbody></table></div>
+</details>
+
+<p class="note">数据来源为本次服务器队列的逐条结果、候选排名、群号计划和汇总。模型分数用于后续验证的排序。</p>
