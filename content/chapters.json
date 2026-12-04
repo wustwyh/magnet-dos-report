@@ -244,6 +244,13 @@
     ]
   },
   {
+    "id": "feconi-crystal-quality",
+    "title": "Fe–Co–Ni 生成晶体质量复核",
+    "group": "筛选与评分",
+    "source": "content/feconi-crystal-quality/feconi-crystal-quality.html",
+    "legacy": true
+  },
+  {
     "id": "stage3-screening-v2",
     "title": "MatterGen v2 · 测试集筛选与评分",
     "group": "筛选与评分",
