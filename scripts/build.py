@@ -69,6 +69,8 @@ def build():
                     body = body.replace('href=' + quote + name + quote,
                                         'target="_top" href=' + quote + 'index.html#' + route + quote)
             content = {'legacy': True, 'html': body}
+            if chapter.get('allow_downloads'):
+                content['allowDownloads'] = True
         else:
             body = '\n'.join((PROJECT / source).read_text('utf-8') for source in chapter['sections'])
             if chapter['id'] == 'collaboration':

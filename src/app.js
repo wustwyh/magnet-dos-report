@@ -102,6 +102,7 @@
         const frame = document.createElement('iframe');
         frame.className = 'legacy-frame'; frame.title = chapter.title;
         frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-top-navigation-by-user-activation');
+        if (data.allowDownloads) frame.sandbox.add('allow-downloads');
         frame.addEventListener('load', () => {
           const doc = frame.contentDocument;
           const resize = () => {
