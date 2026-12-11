@@ -259,7 +259,7 @@
   },
   {
     "id": "feconi-easy-axis",
-    "title": "Fe–Co–Ni v2 候选结构 · 易轴评分",
+    "title": "Fe–Co–Ni v2 候选结构 · 易轴评分与 Keff 预测",
     "group": "筛选与评分",
     "source": "content/feconi-v2/feconi-easy-axis.html",
     "legacy": true,
