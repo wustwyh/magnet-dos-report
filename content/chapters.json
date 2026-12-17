@@ -228,6 +228,34 @@
     "original": "dos_trend_report.html"
   },
   {
+    "id": "dos-analysis-roadmap",
+    "title": "模块一研究路线与已有规律",
+    "group": "DOS 分析",
+    "source": "content/dos-analysis/dos-analysis-roadmap.html",
+    "legacy": true
+  },
+  {
+    "id": "dos-analysis-descriptors",
+    "title": "物理量与完整 DOS 对照",
+    "group": "DOS 分析",
+    "source": "content/dos-analysis/dos-analysis-descriptors.html",
+    "legacy": true
+  },
+  {
+    "id": "dos-analysis-five",
+    "title": "DOS 五项探索",
+    "group": "DOS 分析",
+    "source": "content/dos-analysis/dos-analysis-five.html",
+    "legacy": true
+  },
+  {
+    "id": "dos-analysis-multiseed",
+    "title": "方向一五种子结果解读",
+    "group": "DOS 分析",
+    "source": "content/dos-analysis/dos-analysis-multiseed.html",
+    "legacy": true
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
