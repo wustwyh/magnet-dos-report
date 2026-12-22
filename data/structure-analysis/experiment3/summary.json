@@ -14,25 +14,47 @@
     "fm_presence": {
       "all": 95,
       "test": 1,
+      "test_unseen_system": 0,
       "train": 77,
-      "validation": 0
+      "validation": 0,
+      "validation_unseen_system": 0
     },
     "moment_fraction": {
       "all": 51,
       "test": 0,
+      "test_unseen_system": 0,
       "train": 42,
-      "validation": 0
+      "validation": 0,
+      "validation_unseen_system": 0
     },
     "moment_presence": {
       "all": 48,
       "test": 0,
+      "test_unseen_system": 0,
       "train": 40,
-      "validation": 0
+      "validation": 0,
+      "validation_unseen_system": 0
     }
   },
   "discoveries": {
     "fm_presence": 1
   },
+  "unseen_systems": [
+    {
+      "partition": "validation",
+      "target_crystals": 814,
+      "unseen_crystals": 360,
+      "unseen_systems": 345,
+      "systems_with_multiple_crystals": 14
+    },
+    {
+      "partition": "test",
+      "target_crystals": 883,
+      "unseen_crystals": 365,
+      "unseen_systems": 351,
+      "systems_with_multiple_crystals": 14
+    }
+  ],
   "replication": {
     "insufficient_holdout_support": {
       "fm_presence": 1
