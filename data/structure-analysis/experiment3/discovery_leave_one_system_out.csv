@@ -1,0 +1,7 @@
+﻿method,center,cluster,outcome,removed_system,estimate,low,high,p,status,n,exposed,unexposed,systems,strata
+alignn,Mn,15,fm_presence,Ca-F-Mn,0.04282470664998588,0.019834862400379474,0.06581455089959229,0.006643419012831997,estimated,29,12,17,5,5
+alignn,Mn,15,fm_presence,Cs-F-Mn,0.04072905682253049,0.02725841988755666,0.054199693757504316,0.0011018505405019669,estimated,30,13,17,5,5
+alignn,Mn,15,fm_presence,F-K-Mn,0.04074364006585241,0.026755297421817363,0.05473198270988746,0.0012705641907560148,estimated,27,13,14,5,5
+alignn,Mn,15,fm_presence,F-K-Mn-Rb,0.04072905682253049,0.027258419887556562,0.054199693757504414,0.0011018505405019972,estimated,30,13,17,5,5
+alignn,Mn,15,fm_presence,F-Li-Mn,,,,,limited_common_support,22,13,9,5,5
+alignn,Mn,15,fm_presence,F-Mn,,,,,limited_common_support,22,6,16,5,5

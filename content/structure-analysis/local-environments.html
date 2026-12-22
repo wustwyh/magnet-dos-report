@@ -105,6 +105,9 @@
 <figure><img src='assets/structure-analysis/coverage_agreement.png' alt='训练测试覆盖率及聚类对应'><figcaption>图 3　训练与测试位点的归类覆盖率及两种方法的类别一致性。</figcaption></figure>
 <figure><img src='assets/structure-analysis/cluster_overlap.png' alt='两种聚类类别的对应热力图'><figcaption>图 4　每个中心元素中 SOAP 与 ALIGNN 聚类的成员重叠数。</figcaption></figure>
 <p>按已归类位点加权计算每个簇占比最高的配位类型所占比例，SOAP 为 64.0%，ALIGNN 为 93.2%。ALIGNN 的输入已包含配位类别字段，该结果表明其结构表示与原有配位类别关系密切。磁性规律需通过真实标签的独立关联分析评估。</p>
+<h3>两种分类的共同结构类别</h3>
+<p>Cr 中心的 SOAP-C4 包含 176 个位点，其中 170 个为八面体配位（96.6%），近邻以硫为主。ALIGNN-C10 包含 183 个位点，均为八面体配位，其中 171 个位点的六个近邻均为 S。SOAP-C4 与 ALIGNN-C10 共享 169 个位点，占 SOAP-C4 的 96.0%。这个实例说明两种表示识别出了高度一致的硫配位局域结构。Fe、Co 等元素的聚类则存在更多一对多关系，例如 SOAP 的 Fe-C3 混合了多种密集金属配位环境，而 ALIGNN 将其进一步分成多个类别。</p>
+<p>类别数量和归类率取决于特征空间的密度与聚类尺度。以 Fe 为例，最小簇大小从 30 改为 15 或 60 时，SOAP 类别数分别从 14 变为 36 和 9，ALIGNN 类别数分别从 23 变为 41 和 17。后续关联分析使用已经固定的原始类别，保留未归类位点，结合类别的独立晶体数量与化学体系覆盖判断其研究价值。</p>
 <details><summary>聚类参数敏感性</summary><p>将最小簇大小减半和加倍，并同步调整 min_samples。在相同训练位点上比较标签一致性，观察尺度变化。下表的 ARI 包含未归类类别。</p><div class="scroll"><table class="dataframe data">
   <thead>
     <tr style="text-align: right;">
@@ -313,6 +316,20 @@
 </table></div></details>
 <h2 id="examples">5. 代表性局域结构</h2><p>每种方法、每个中心元素展示位点数最多的三类。代表位点为训练簇中距离该簇向量均值最近的真实位点。图中大球为中心原子，小球为按 CrystalNN 重新提取的真实配位邻居，连线为近邻关系，图下注明配位元素与数量。</p>
 <p>复核 36 个代表位点的配位邻居元素计数，与历史位点缓存一致的有 36 个。</p>
+<h3>Fe 中心类别的物理含义与研究发现</h3>
+<div class="scroll"><table><thead><tr><th>方法</th><th>类别</th><th>位点数</th><th>独立晶体数</th><th>主要配位几何</th><th>几何占比</th><th>平均键长的中位数（Å）</th><th>近邻元素特点</th></tr></thead><tbody>
+<tr><td>SOAP</td><td>C3</td><td>748</td><td>204</td><td>立方八面体</td><td>44.7%</td><td>2.634</td><td>Fe 与其他金属配位较多，几何类型混合</td></tr>
+<tr><td>SOAP</td><td>C5</td><td>232</td><td>120</td><td>八面体</td><td>75.9%</td><td>2.045</td><td>187 个 FeO₆ 位点</td></tr>
+<tr><td>SOAP</td><td>C4</td><td>227</td><td>47</td><td>三角双锥</td><td>86.8%</td><td>2.113</td><td>197 个 FeO₅ 位点</td></tr>
+<tr><td>ALIGNN</td><td>C22</td><td>675</td><td>467</td><td>八面体</td><td>100%</td><td>2.038</td><td>675 个 FeO₆ 位点</td></tr>
+<tr><td>ALIGNN</td><td>C10</td><td>522</td><td>282</td><td>立方八面体</td><td>97.7%</td><td>2.654</td><td>多种金属配位</td></tr>
+<tr><td>ALIGNN</td><td>C5</td><td>161</td><td>116</td><td>四面体</td><td>100%</td><td>1.934</td><td>158 个 FeO₄ 位点</td></tr>
+<tr><td>ALIGNN</td><td>C4</td><td>153</td><td>133</td><td>四面体</td><td>100%</td><td>2.301</td><td>S、Se 配位较多</td></tr>
+<tr><td>ALIGNN</td><td>C21</td><td>144</td><td>80</td><td>八面体</td><td>100%</td><td>2.173</td><td>144 个 FeO₆ 位点</td></tr>
+</tbody></table></div>
+<p>第一，相同的配位几何可以被进一步细分。Fe-C22 与 Fe-C21 均为 FeO₆ 八面体，但两类的平均键长中位数分别为 2.038 Å 和 2.173 Å。可以据此研究八面体尺寸、周围环境与磁性的关系。</p>
+<p>第二，同为四面体配位的 Fe-C5 与 Fe-C4 显示出不同的配位元素组成。前者以氧配位为主，后者以硫、硒配位为主，局域结构分析需要同时考虑配位几何和化学环境。</p>
+<p>第三，局域类别也可能集中于特定化学体系。SOAP 的 Fe-C12 包含 137 个位点、45 条晶体，全部来自 Fe-F-O 化学体系，其中 135 个位点的近邻为 3 个 F 与 3 个 O。实验三需检查化学组成导致的混杂，并在同组成材料中验证结构关联。</p>
 <h3>V 中心的局域环境</h3><figure><img src='assets/structure-analysis/representatives-V.png' alt='V代表性局域结构'><figcaption>V 中心的代表性局域结构。上、下两行分别展示 SOAP 与 ALIGNN 中位点数最多的三类。</figcaption></figure>
 <details><summary>查看全部类别的结构特征</summary><div class='scroll'><table class="dataframe data">
   <thead>
