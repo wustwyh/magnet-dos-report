@@ -272,6 +272,14 @@
     ]
   },
   {
+    "id": "structure-analysis-physical-levels",
+    "title": "逐元素研究：从电子到整体磁性",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/physical-levels.html"
+    ]
+  },
+  {
     "id": "structure-analysis-magnetic-association",
     "title": "实验三：局域结构与磁序的物理化学分析",
     "group": "晶体结构分析",
