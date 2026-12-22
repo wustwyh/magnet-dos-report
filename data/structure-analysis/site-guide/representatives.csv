@@ -1,0 +1,480 @@
+﻿中心元素,方法,类号,该类位点数,材料编号,化学式,晶胞内原子索引,全库位点索引,几何类型,实际近邻,平均距离_埃
+Fe,原子密度描述（SOAP）,3,748,mp-aaacpxpz,Sm6Fe23,6,164065,体心立方,8 铁,2.567
+Fe,原子密度描述（SOAP）,5,232,mp-aaabsecs,Mn3FeSn2(PO4)6,3,101858,八面体,6 氧,2.045
+Fe,原子密度描述（SOAP）,4,227,mp-aaabscwm,Li5Fe8(BO3)8,10,101372,三角双锥,5 氧,2.116
+Fe,位点融合表示（ALIGNN）,22,675,mp-aaaabidh,Fe(IO3)3,0,20940,八面体,6 氧,2.037
+Fe,位点融合表示（ALIGNN）,10,522,mp-aaaaaaup,Fe4N,3,137,立方八面体,12 铁,2.598
+Fe,位点融合表示（ALIGNN）,5,161,mp-aaachqvn,BaAlFe4O7,10,125926,四面体,4 氧,1.931
+O,原子密度描述（SOAP）,8,2211,mp-aaabfyps,SiO2,13,55251,折线形约 150°,2 硅,1.735
+O,原子密度描述（SOAP）,43,1975,mp-aaaabllc,Fe2(PO4)3,10,24310,折线形约 150°,1 磷、1 铁,1.781
+O,原子密度描述（SOAP）,18,1057,mp-aaacpbvn,V3O8,9,146800,非共面三角形,3 钒,2.049
+O,位点融合表示（ALIGNN）,6,5058,mp-aaabjqsx,Al(HO)3,50,65608,平面三角形,1 氢、2 铝,1.73
+O,位点融合表示（ALIGNN）,4,4232,mp-aaacgbcf,Na2Al2Si3O10,30,117168,3 配位,1 钠、2 硅,2.02
+O,位点融合表示（ALIGNN）,10,3469,mp-aaabrnji,Li5Fe8(BO3)8,38,95013,4 配位,1 锂、1 硼、2 铁,1.969
+F,原子密度描述（SOAP）,17,607,mp-aaadbqsv,SbF5,4,219927,单键,1 锑,2.073
+F,原子密度描述（SOAP）,12,557,mp-aaabqvxf,FeOF,12,86278,平面三角形,3 铁,2.113
+F,原子密度描述（SOAP）,3,229,mp-aaabfsdn,Cs2As2OF10,21,46520,单键,1 砷、2 铯,2.846
+F,位点融合表示（ALIGNN）,0,897,mp-aaackxte,AlTl2OF5,16,138377,直线形,2 铝,1.915
+F,位点融合表示（ALIGNN）,8,575,mp-aaacrxif,Ba3TaOF9,26,213565,四面体,4 钡,2.58
+F,位点融合表示（ALIGNN）,12,416,mp-aaabrafj,Co2OF3,13,89153,平面三角形,3 钴,2.113
+Ru,原子密度描述（SOAP）,2,432,mp-aaacqayg,Yb5P12Ru19,17,167903,单键,5 磷、6 钌,2.78
+Ru,原子密度描述（SOAP）,3,85,mp-aaaaaizk,Sr2TbRuO6,6,3267,八面体,6 氧,1.989
+Ru,原子密度描述（SOAP）,4,48,mp-aaaabbrh,Ba3YRu2O9,8,15774,八面体,6 氧,2.006
+Ru,位点融合表示（ALIGNN）,1,168,mp-aaacdlin,RuPbO3,0,110209,八面体,6 氧,2.0
+Ru,位点融合表示（ALIGNN）,11,72,mp-aaabxbqp,La2CuRu,3,106557,体心立方,8 镧,3.105
+Ru,位点融合表示（ALIGNN）,6,70,mp-aaacrvem,Ce2CoGe4Ru3,7,210002,4 配位,4 锗、4 铈,2.857
+C,原子密度描述（SOAP）,11,305,mp-aaacrgpj,TiH20C8(NF3)2,26,190818,四面体,3 氢、1 氮,1.204
+C,原子密度描述（SOAP）,6,281,mp-aaabkgri,RbC2N3,4,68039,直线形,2 氮,1.244
+C,原子密度描述（SOAP）,13,189,mp-aaabdbnx,Co(CO)4,1,35569,直线形,1 氧、1 钴,1.484
+C,位点融合表示（ALIGNN）,17,525,mp-aaaaaixu,Na2Mg(CO3)2,3,3182,平面三角形,3 氧,1.3
+C,位点融合表示（ALIGNN）,3,220,mp-aaaaahve,AgCO2,4,2602,折线形约 120°,2 氧,1.268
+C,位点融合表示（ALIGNN）,24,179,mp-aaaabjen,H8C3SN(OF)3,40,22028,四面体,3 氢、1 氮,1.194
+Ti,原子密度描述（SOAP）,7,441,mp-aaaaaibp,Na2Ti6O13,2,2725,八面体,6 氧,2.007
+Ti,原子密度描述（SOAP）,5,136,mp-aaaabcrn,Ti4Mn(PO4)6,0,17013,八面体,6 氧,1.975
+Ti,原子密度描述（SOAP）,1,125,mp-aaacrgmw,Ti3VS4,0,190631,八面体,6 硫,2.457
+Ti,位点融合表示（ALIGNN）,12,930,mp-aaabftwf,Ti3(BiO3)4,0,48948,八面体,6 氧,1.992
+Ti,位点融合表示（ALIGNN）,8,139,mp-aaabfuoh,TiTlPS5,0,49837,八面体,6 硫,2.463
+Ti,位点融合表示（ALIGNN）,9,97,mp-aaabqzxz,TiV3O8,0,89000,6 配位,6 氧,2.014
+Co,原子密度描述（SOAP）,0,949,mp-aaadbfgf,Y(CoO2)2,2,219376,八面体,6 氧,1.999
+Co,原子密度描述（SOAP）,7,263,mp-aaaaagvb,Nd3Co13B2,7,2065,9 配位,6 钴、3 钕,2.612
+Co,原子密度描述（SOAP）,3,100,mp-aaacrgez,Tm5Co19P12,11,190201,5 配位,5 磷,2.505
+Co,位点融合表示（ALIGNN）,9,582,mp-aaabetfi,CoP2O7,0,35691,八面体,6 氧,2.019
+Co,位点融合表示（ALIGNN）,18,365,mp-aaacruhe,Co3Pt,1,208714,立方八面体,12 钴,2.548
+Co,位点融合表示（ALIGNN）,17,93,mp-aaacpvbp,Li2Co12P7,11,160245,5 配位,5 磷,2.414
+Ni,原子密度描述（SOAP）,9,163,mp-aaabeumm,Y6Ni20P13,11,36614,5 配位,5 磷,2.505
+Ni,原子密度描述（SOAP）,6,131,mp-aaaculzs,Ca(NiO2)2,2,216303,八面体,6 氧,2.008
+Ni,原子密度描述（SOAP）,14,125,mp-aaacryfv,Al(Ni4Pt)3,1,214940,立方八面体,4 铝、8 镍,2.541
+Ni,位点融合表示（ALIGNN）,15,405,mp-aaacryfv,Al(Ni4Pt)3,1,214940,立方八面体,4 铝、8 镍,2.541
+Ni,位点融合表示（ALIGNN）,3,399,mp-aaabrifi,Ga2NiO4,5,94170,八面体,6 氧,2.069
+Ni,位点融合表示（ALIGNN）,9,293,mp-aaaaazcg,LaNi5P3,4,12581,4 配位,4 磷、2 镧,2.613
+Cr,原子密度描述（SOAP）,5,515,mp-aaabkwju,Cr2(MoO4)3,0,70166,八面体,6 氧,1.997
+Cr,原子密度描述（SOAP）,4,176,mp-aaacreiy,ZnCr4CdS8,1,187805,八面体,6 硫,2.42
+Cr,原子密度描述（SOAP）,1,100,mp-aaaaaznv,NaSrCrF6,8,13139,八面体,6 氟,1.949
+Cr,位点融合表示（ALIGNN）,10,183,mp-aaaabfcl,Cr2FeS4,0,18541,八面体,6 硫,2.421
+Cr,位点融合表示（ALIGNN）,4,174,mp-aaaabrbs,CrHg5O6,0,28060,四面体,4 氧,1.677
+Cr,位点融合表示（ALIGNN）,14,173,mp-aaabqzpl,CrSbO4,0,88802,八面体,6 氧,2.024
+Mn,原子密度描述（SOAP）,11,242,mp-aaacfcil,Mn8HO16,4,114392,八面体,6 氧,1.995
+Mn,原子密度描述（SOAP）,5,174,mp-aaacrfhm,Y3Th3Mn23,14,188934,体心立方,8 锰,2.579
+Mn,原子密度描述（SOAP）,0,134,mp-aaabsbnm,Li6Mn5Fe(BO3)6,6,100876,三角双锥,5 氧,2.171
+Mn,位点融合表示（ALIGNN）,13,855,mp-aaaabjid,CsMnP3HO10,1,22242,八面体,6 氧,2.041
+Mn,位点融合表示（ALIGNN）,20,166,mp-aaacrdrq,ZrTiMn4,10,186625,立方八面体,6 锰、6 锆,2.691
+Mn,位点融合表示（ALIGNN）,7,127,mp-aaabsbnm,Li6Mn5Fe(BO3)6,8,100878,三角双锥,5 氧,2.173
+V,原子密度描述（SOAP）,8,637,mp-aaabqzxo,V3NiO8,0,88982,八面体,6 氧,1.936
+V,原子密度描述（SOAP）,9,180,mp-aaacpajo,Li2V2Cr(PO4)3,4,145750,八面体,6 氧,2.032
+V,原子密度描述（SOAP）,1,129,mp-aaacrggf,V9InS12,0,190252,八面体,6 硫,2.408
+V,位点融合表示（ALIGNN）,12,499,mp-aaabqvqh,VFe3Sb2(PO4)6,0,86128,八面体,6 氧,2.03
+V,位点融合表示（ALIGNN）,5,354,mp-aaaabbwd,AlVO4,8,15964,四面体,4 氧,1.753
+V,位点融合表示（ALIGNN）,4,130,mp-aaacrxsv,Ba(V3S4)4,7,214250,八面体,6 硫,2.425
+H,原子密度描述（SOAP）,5,629,mp-aaaabkfo,CrH17N4Cl2O3,20,23648,单键,1 氮,1.031
+H,原子密度描述（SOAP）,17,462,mp-aaabjqmd,Ca(H8O5)2,21,65023,单键,1 氧,1.006
+H,原子密度描述（SOAP）,19,436,mp-aaabjpth,Sr(H8O5)2,9,63823,单键,1 氧,1.006
+H,位点融合表示（ALIGNN）,9,730,mp-aaabfoyh,GaH20C2S2NO14,37,41887,直线形,2 氧,1.302
+H,位点融合表示（ALIGNN）,19,624,mp-aaaabjam,PH6NO4,2,21841,单键,1 氮,1.041
+H,位点融合表示（ALIGNN）,30,537,mp-aaabdamc,Rb2CuH12(SeO7)2,10,34811,单键,2 氧,1.343
+Li,原子密度描述（SOAP）,13,209,mp-aaabrcql,Li2Sn3(P2O7)2,0,90468,四面体,4 氧,2.102
+Li,原子密度描述（SOAP）,15,197,mp-aaabrpzi,Li12VFe3P4(CO7)4,8,96501,三角双锥,5 氧,2.193
+Li,原子密度描述（SOAP）,14,140,mp-aaacpacx,Li3FePCO7,10,145633,4 配位,4 氧,2.095
+Li,位点融合表示（ALIGNN）,16,403,mp-aaabsbnm,Li6Mn5Fe(BO3)6,2,100874,四面体,4 氧,2.001
+Li,位点融合表示（ALIGNN）,9,237,mp-aaacpacx,Li3FePCO7,8,145631,三角双锥,5 氧,2.186
+Li,位点融合表示（ALIGNN）,1,227,mp-aaabnpub,Li10Si(PO6)2,12,77581,4 配位,4 氧,2.085
+Be,原子密度描述（SOAP）,3,189,mp-aaaaazkx,Na2BeSiO4,8,13004,四面体,4 氧,1.65
+Be,原子密度描述（SOAP）,1,172,mp-aaacrwce,Be46Rh7,9,211420,立方八面体,9 铍、3 铑,2.289
+Be,原子密度描述（SOAP）,0,43,mp-aaackjyy,BeFeCo2,0,132734,直线形,2 钴,2.175
+Be,位点融合表示（ALIGNN）,7,125,mp-aaaackzv,Na8BeAl4Si7(ClO12)2,8,33037,四面体,4 氧,1.643
+Be,位点融合表示（ALIGNN）,4,81,mp-aaacrwce,Be46Rh7,9,211420,立方八面体,9 铍、3 铑,2.289
+Be,位点融合表示（ALIGNN）,3,50,mp-aaacrwce,Be46Rh7,0,211411,非共面三角形,12 铍、3 铑,2.478
+B,原子密度描述（SOAP）,18,260,mp-aaaaahfi,Cu(BO2)2,6,2319,四面体,4 氧,1.477
+B,原子密度描述（SOAP）,12,227,mp-aaabeebx,B8O,10,35589,6 配位,6 硼,1.791
+B,原子密度描述（SOAP）,15,179,mp-aaabricn,Li3Fe8(BO3)8,11,94097,平面三角形,3 氧,1.391
+B,位点融合表示（ALIGNN）,13,1045,mp-aaaaaftp,NaBO2,6,1512,平面三角形,3 氧,1.388
+B,位点融合表示（ALIGNN）,11,622,mp-aaacqklu,U2ReB6,16,175240,9 配位,3 硼、2 铼、4 铀,2.321
+B,位点融合表示（ALIGNN）,6,395,mp-aaaaajpm,SrBPO5,3,4088,四面体,4 氧,1.486
+N,原子密度描述（SOAP）,12,845,mp-aaabpait,H10S(NO2)2,44,82310,四面体,4 氢,1.059
+N,原子密度描述（SOAP）,13,453,mp-aaacqhnp,CsMoN3O11,4,172625,平面三角形,3 氧,1.272
+N,原子密度描述（SOAP）,11,387,mp-aaackvtb,C3N4,6,136938,平面三角形,3 碳,1.478
+N,位点融合表示（ALIGNN）,25,493,mp-aaacrluz,Nb2CN,3,197958,八面体,6 铌,2.308
+N,位点融合表示（ALIGNN）,13,258,mp-aaaaajjm,RbUN3O11,4,3820,平面三角形,3 氧,1.27
+N,位点融合表示（ALIGNN）,6,255,mp-aaaaapuo,Sm3AlN,4,7989,1 配位,未识别邻居,
+Na,原子密度描述（SOAP）,5,1856,mp-aaabmmuh,Na4PH5Se3O16,1,73692,6 配位,6 氧,2.494
+Na,原子密度描述（SOAP）,2,297,mp-aaacqaev,Na2Sb5C2S2N2(OF3)3,2,167302,八面体,6 氟,2.401
+Na,原子密度描述（SOAP）,8,116,mp-aaaabqxl,NaLuCl4,0,27876,八面体,6 氯,2.895
+Na,位点融合表示（ALIGNN）,17,397,mp-aaackycy,NaMgSO7,0,138649,6 配位,6 氧,2.517
+Na,位点融合表示（ALIGNN）,24,388,mp-aaabjzya,NaPH3NO3,0,67543,八面体,6 氧,2.442
+Na,位点融合表示（ALIGNN）,2,199,mp-aaacpdzy,Na2Cu(SO5)2,0,147742,7 配位,7 氧,2.532
+Mg,原子密度描述（SOAP）,5,180,mp-aaacjcup,Mg9Si5,14,127138,5 配位,5 硅,2.854
+Mg,原子密度描述（SOAP）,4,175,mp-aaaaahdj,MgGeO3,0,2267,八面体,6 氧,2.11
+Mg,原子密度描述（SOAP）,6,129,mp-aaacpndg,Pm(Mg4Al3)4,1,153060,12 配位,7 镁、5 铝,3.093
+Mg,位点融合表示（ALIGNN）,6,226,mp-aaaaahzj,Mg2SiO4,2,2684,八面体,6 氧,2.106
+Mg,位点融合表示（ALIGNN）,10,74,mp-aaackhjf,Mg16Al13,0,131773,12 配位,7 镁、5 铝,3.095
+Mg,位点融合表示（ALIGNN）,3,69,mp-aaacjcvq,Mg9Si5,0,127180,5 配位,1 镁、5 硅,2.911
+Al,原子密度描述（SOAP）,9,586,mp-aaaabzti,Al2FeO4,11,31889,四面体,4 氧,1.835
+Al,原子密度描述（SOAP）,8,486,mp-aaacrbrd,Ce3Al11,7,185505,立方八面体,8 铝、4 铈,3.019
+Al,原子密度描述（SOAP）,10,134,mp-aaabjpsg,Al(HO)3,2,63747,八面体,6 氧,1.924
+Al,位点融合表示（ALIGNN）,13,542,mp-aaaaajrj,NdAl3(BO3)4,2,4199,八面体,6 氧,1.924
+Al,位点融合表示（ALIGNN）,10,402,mp-aaacqrqi,AlNi3C,0,180377,立方八面体,12 镍,2.66
+Al,位点融合表示（ALIGNN）,18,381,mp-aaabqjyo,Ca8MgAl6Si5O28,13,85600,四面体,4 氧,1.769
+Si,原子密度描述（SOAP）,1,1300,mp-aaaaaesv,Na2Si2O5,12,941,四面体,4 氧,1.645
+Si,原子密度描述（SOAP）,3,889,mp-aaacrkbz,Re4Si7,4,195735,六阶取向描述,5 硅、5 铼,2.632
+Si,原子密度描述（SOAP）,4,136,mp-aaacjcup,Mg9Si5,23,127147,8 配位,7 镁、1 硅,2.766
+Si,位点融合表示（ALIGNN）,3,1231,mp-aaaaaesv,Na2Si2O5,12,941,四面体,4 氧,1.645
+Si,位点融合表示（ALIGNN）,11,618,mp-aaacjdor,Mg4Si3,20,127368,9 配位,7 镁、2 硅,2.785
+Si,位点融合表示（ALIGNN）,9,155,mp-aaacjcwd,Mg9Si5,25,127233,8 配位,7 镁、1 硅,2.734
+P,原子密度描述（SOAP）,4,2894,mp-aaaaafov,Sr(PO3)2,20,1409,四面体,4 氧,1.556
+P,原子密度描述（SOAP）,10,173,mp-aaaabuhb,Rb4P21I,30,30878,四面体,3 磷、1 铷,2.505
+P,原子密度描述（SOAP）,6,169,mp-aaabevxw,CrPS4,2,37801,四面体,4 硫,2.065
+P,位点融合表示（ALIGNN）,9,2637,mp-aaaaafov,Sr(PO3)2,20,1409,四面体,4 氧,1.556
+P,位点融合表示（ALIGNN）,7,177,mp-aaacptso,Sm2Ni12P7,20,158584,9 配位,9 镍,2.399
+P,位点融合表示（ALIGNN）,8,146,mp-aaabevxw,CrPS4,2,37801,四面体,4 硫,2.065
+S,原子密度描述（SOAP）,0,622,mp-aaaabplx,Sn2SO5,16,26216,四面体,4 氧,1.496
+S,原子密度描述（SOAP）,27,188,mp-aaacrtlq,Cu9Sb(AsS6)2,12,207751,四面体,3 铜、1 砷,2.308
+S,原子密度描述（SOAP）,38,183,mp-aaacruas,Cr4InCuS8,9,208448,矩形跷跷板形,3 铬、1 铜,2.403
+S,位点融合表示（ALIGNN）,18,712,mp-aaacruas,Cr4InCuS8,9,208448,矩形跷跷板形,3 铬、1 铜,2.403
+S,位点融合表示（ALIGNN）,16,535,mp-aaacgjnl,Mo2W(Se2S)2,7,118681,丁字形,3 钼,2.437
+S,位点融合表示（ALIGNN）,19,534,mp-aaaabhft,K3Na(SO4)2,4,20197,四面体,4 氧,1.495
+Cl,原子密度描述（SOAP）,8,253,mp-aaabgjnk,RbCrCl3,11,57318,5 配位,2 铬、3 铷,3.188
+Cl,原子密度描述（SOAP）,9,241,mp-aaacruff,Cs4FeSbCl12,8,208648,单键,1 锑、4 铯,3.533
+Cl,原子密度描述（SOAP）,13,223,mp-aaabglzn,NbP2NCl12,9,58621,单键,1 铌,2.397
+Cl,位点融合表示（ALIGNN）,13,193,mp-aaacjlqm,CdNCl3,4,129959,直角形,2 镉,2.548
+Cl,位点融合表示（ALIGNN）,2,189,mp-aaacevft,KCaCl3,2,113881,直线形,2 钙,2.704
+Cl,位点融合表示（ALIGNN）,30,151,mp-aaacpwju,SbH5(Cl3O)2,20,162292,单键,1 锑,2.392
+K,原子密度描述（SOAP）,11,1234,mp-aaabeukl,KZrP2HO8,2,36529,8 配位,8 氧,2.921
+K,原子密度描述（SOAP）,6,425,mp-aaabfwik,KCoF3,0,51946,立方八面体,12 氟,2.903
+K,原子密度描述（SOAP）,8,322,mp-aaaceuyu,KCrCl3,0,113830,立方八面体,12 氯,3.519
+K,位点融合表示（ALIGNN）,6,229,mp-aaabfsqj,KCrIO6,0,47129,9 配位,9 氧,2.968
+K,位点融合表示（ALIGNN）,13,214,mp-aaabfokx,K5NaCe2(SO4)6,3,41151,8 配位,8 氧,2.935
+K,位点融合表示（ALIGNN）,25,181,mp-aaabkqpm,KCoPH2O5,0,69432,6 配位,6 氧,2.864
+Ca,原子密度描述（SOAP）,2,1524,mp-aaaaaurr,Ca2Nb2O7,4,10411,8 配位,8 氧,2.487
+Ca,原子密度描述（SOAP）,1,85,mp-aaabxijr,Ca2SnS4,0,108341,八面体,6 硫,2.868
+Ca,原子密度描述（SOAP）,0,76,mp-aaadcesb,CaWF5,0,220658,五角双锥,7 氟,2.377
+Ca,位点融合表示（ALIGNN）,8,438,mp-aaaabjcf,Ca2MgP2(H2O5)2,0,21914,8 配位,8 氧,2.53
+Ca,位点融合表示（ALIGNN）,12,408,mp-aaaaagoi,CaSiO3,0,1898,八面体,6 氧,2.396
+Ca,位点融合表示（ALIGNN）,10,239,mp-aaaabbsx,CaMnP2O7,0,15839,7 配位,7 氧,2.513
+Sc,原子密度描述（SOAP）,4,252,mp-aaaaalxu,NaSc(GeO3)2,2,5824,八面体,6 氧,2.133
+Sc,原子密度描述（SOAP）,6,78,mp-aaacrjvk,Sc4CoSi7,0,195404,10 配位,10 硅,2.901
+Sc,原子密度描述（SOAP）,5,48,mp-aaabgmwi,Cs2KScCl6,3,59199,八面体,6 氯,2.504
+Sc,位点融合表示（ALIGNN）,3,193,mp-aaaabbqj,PrSc3(BO3)4,6,15735,八面体,6 氧,2.128
+Sc,位点融合表示（ALIGNN）,11,56,mp-aaaclhbt,K2ScAuCl6,2,141745,八面体,6 氯,2.498
+Sc,位点融合表示（ALIGNN）,0,42,mp-aaackjwi,HfScPd2,1,132720,直线形,2 钯,2.576
+Cu,原子密度描述（SOAP）,2,1320,mp-aaacriuj,Sr4Mn2CuO9,19,194019,平面正方形,4 氧,2.004
+Cu,原子密度描述（SOAP）,6,403,mp-aaaaarek,KHo2CuS4,6,8583,四面体,4 硫,2.34
+Cu,原子密度描述（SOAP）,7,324,mp-aaabmswl,Cu3Pd,3,74997,立方八面体,8 铜、4 钯,2.636
+Cu,位点融合表示（ALIGNN）,11,494,mp-aaaaaixv,Ba2Tl2CuO6,8,3186,平面正方形,4 氧,1.96
+Cu,位点融合表示（ALIGNN）,16,357,mp-aaaaarek,KHo2CuS4,6,8583,四面体,4 硫,2.34
+Cu,位点融合表示（ALIGNN）,15,284,mp-aaacrpnm,La2CuO4,2,202175,八面体,6 氧,2.09
+Zn,原子密度描述（SOAP）,2,898,mp-aaaczykt,TiZn2WO6,2,217914,四面体,4 氧,2.076
+Zn,原子密度描述（SOAP）,5,125,mp-aaacppne,Zn3In,0,154864,10 配位,6 锌、4 铟,2.843
+Zn,原子密度描述（SOAP）,7,117,mp-aaabfreq,ZnS,0,45100,四面体,4 硫,2.361
+Zn,位点融合表示（ALIGNN）,14,322,mp-aaachljo,Zn(CuO2)2,4,123656,四面体,4 氧,2.0
+Zn,位点融合表示（ALIGNN）,4,249,mp-aaaabjnu,CaZnAsHO5,4,22604,八面体,6 氧,2.136
+Zn,位点融合表示（ALIGNN）,17,148,mp-aaaaazfn,Tm2ZnS4,8,12762,四面体,4 硫,2.361
+Ga,原子密度描述（SOAP）,7,740,mp-aaacrtha,Dy6Ga19Pt3,6,207491,10 配位,4 镓、4 镝、2 铂,2.904
+Ga,原子密度描述（SOAP）,3,317,mp-aaackkvi,LaGaO3,1,133468,八面体,6 氧,1.957
+Ga,原子密度描述（SOAP）,5,106,mp-aaaaajkm,Cd2GaAgS4,4,3859,四面体,4 硫,2.312
+Ga,位点融合表示（ALIGNN）,13,253,mp-aaacrtha,Dy6Ga19Pt3,6,207491,10 配位,4 镓、4 镝、2 铂,2.904
+Ga,位点融合表示（ALIGNN）,7,162,mp-aaacrtha,Dy6Ga19Pt3,21,207506,9 配位,4 镓、4 镝、1 铂,2.866
+Ga,位点融合表示（ALIGNN）,12,162,mp-aaacrlht,Nb6GaGe,6,197230,立方八面体,12 铌,2.91
+Ge,原子密度描述（SOAP）,4,909,mp-aaacqkjc,Tm3Co4Ge13,14,175163,立方八面体,12 锗,2.994
+Ge,原子密度描述（SOAP）,1,417,mp-aaaaaenj,Mg2GeO4,8,836,四面体,4 氧,1.784
+Ge,原子密度描述（SOAP）,3,87,mp-aaabfyca,K2Ge2PbS6,4,54539,四面体,4 硫,2.243
+Ge,位点融合表示（ALIGNN）,5,507,mp-aaacptdq,Ba3(Ge4Ir)4,15,157630,9 配位,5 锗、4 钡,3.062
+Ge,位点融合表示（ALIGNN）,7,295,mp-aaaaazsy,Sr2ZnGe2O7,6,13392,四面体,4 氧,1.78
+Ge,位点融合表示（ALIGNN）,10,175,mp-aaabgluj,Ho2(GePt3)3,4,58508,8 配位,8 铂,2.658
+As,原子密度描述（SOAP）,3,494,mp-aaaabalg,NaAsO3,8,14217,四面体,4 氧,1.734
+As,原子密度描述（SOAP）,9,163,mp-aaacrqkv,In2TeAs,3,203774,四面体,4 铟,2.756
+As,原子密度描述（SOAP）,2,103,mp-aaacqoee,TeAsXeO2F11,2,178192,八面体,6 氟,1.788
+As,位点融合表示（ALIGNN）,10,359,mp-aaaaavgl,Rb2LiAsO4,6,10671,四面体,4 氧,1.73
+As,位点融合表示（ALIGNN）,11,136,mp-aaacputr,Ce2Ni12As7,20,159808,9 配位,9 镍,2.489
+As,位点融合表示（ALIGNN）,15,114,mp-aaackthy,SmAsS,4,135751,8 配位,4 砷、4 钐,2.985
+Se,原子密度描述（SOAP）,0,468,mp-aaaabalm,Sm2Cu(SeO3)4,8,14243,非共面三角形,3 氧,1.739
+Se,原子密度描述（SOAP）,17,277,mp-aaabctgf,Ta4Co2PdSe12,11,33799,丁字形,3 钽,2.659
+Se,原子密度描述（SOAP）,19,152,mp-aaacglcn,Mo3W(SeS)4,6,119021,3 配位,3 钼,2.534
+Se,位点融合表示（ALIGNN）,26,709,mp-aaacrsqd,Dy4CdSe7,7,206542,三角双锥,5 镝,2.992
+Se,位点融合表示（ALIGNN）,25,318,mp-aaacrecn,Zn2TeSe,3,187399,四面体,4 锌,2.536
+Se,位点融合表示（ALIGNN）,8,262,mp-aaabeule,Ce(SeO3)2,4,36581,非共面三角形,3 氧,1.742
+Br,原子密度描述（SOAP）,3,998,mp-aaabphwz,TaBr5N2,20,83543,单键,1 钽,2.763
+Br,原子密度描述（SOAP）,0,83,mp-aaabsisb,P2H9(CBr)3,56,103627,单键,1 磷,2.483
+Br,原子密度描述（SOAP）,4,35,mp-aaacpxql,TbMoBrO4,10,164150,折线形约 120°,2 铽,2.971
+Br,位点融合表示（ALIGNN）,18,135,mp-aaabeumw,TeAuBr8,16,36636,单键,1 碲,2.532
+Br,位点融合表示（ALIGNN）,14,104,mp-aaabctjq,CdInBr3,8,33947,直角形,2 镉,2.815
+Br,位点融合表示（ALIGNN）,4,102,mp-aaaceupk,RbPbBr3,2,113699,直线形,2 铅,2.993
+Rb,原子密度描述（SOAP）,8,542,mp-aaacpntm,RbHgO3,0,153362,立方八面体,12 氧,3.096
+Rb,原子密度描述（SOAP）,4,347,mp-aaaclfoc,Rb2CuAuF6,0,140122,立方八面体,12 氟,3.056
+Rb,原子密度描述（SOAP）,5,212,mp-aaaclfev,Rb2InAuCl6,0,139576,立方八面体,12 氯,3.737
+Rb,位点融合表示（ALIGNN）,2,178,mp-aaabfsox,KRb2VF6,1,47012,立方八面体,12 氟,3.216
+Rb,位点融合表示（ALIGNN）,4,127,mp-aaaclffc,Rb2YAgCl6,0,139604,立方八面体,12 氯,3.809
+Rb,位点融合表示（ALIGNN）,13,112,mp-aaaaavgl,Rb2LiAsO4,0,10668,8 配位,8 氧,3.116
+Sr,原子密度描述（SOAP）,12,161,mp-aaacjjfe,Sr2CrOsO6,0,128400,立方八面体,12 氧,2.804
+Sr,原子密度描述（SOAP）,5,142,mp-aaaabujt,Sr3In,1,30985,体心立方,8 锶,3.754
+Sr,原子密度描述（SOAP）,9,95,mp-aaacqucr,Sr2TmCu2(BiO4)2,0,181558,9 配位,9 氧,2.75
+Sr,位点融合表示（ALIGNN）,4,402,mp-aaaaakqf,CsSr2Ta3O10,1,5243,立方八面体,12 氧,2.823
+Sr,位点融合表示（ALIGNN）,3,333,mp-aaacrijv,Sr4MnRuO8,1,193310,9 配位,9 氧,2.726
+Sr,位点融合表示（ALIGNN）,13,313,mp-aaaaawfa,Sr2CaIrO6,0,11097,8 配位,8 氧,2.701
+Y,原子密度描述（SOAP）,12,239,mp-aaabrtvj,EuYO2,1,98476,八面体,6 氧,2.363
+Y,原子密度描述（SOAP）,7,224,mp-aaaaapml,YCo4B,1,7804,18 配位,18 钴,3.092
+Y,原子密度描述（SOAP）,3,85,mp-aaacfywo,Y(CuS)2,0,115867,八面体,6 硫,2.843
+Y,位点融合表示（ALIGNN）,3,154,mp-aaabftdf,Y(FeO2)2,1,47878,八面体,6 氧,2.3
+Y,位点融合表示（ALIGNN）,5,122,mp-aaabfrit,Sr2YGaCu2O7,4,45345,体心立方,8 氧,2.422
+Y,位点融合表示（ALIGNN）,19,105,mp-aaabdbik,YMn2O5,0,35380,8 配位,8 氧,2.412
+Zr,原子密度描述（SOAP）,12,112,mp-aaabmljf,LaZr9O20,1,72843,体心立方,8 氧,2.239
+Zr,原子密度描述（SOAP）,2,81,mp-aaabrakb,Zr2N2O,0,89261,八面体,4 氮、2 氧,2.23
+Zr,原子密度描述（SOAP）,1,53,mp-aaabfufi,RbZrCdF7,2,49352,五角双锥,7 氟,2.101
+Zr,位点融合表示（ALIGNN）,14,169,mp-aaabmodh,Na3Zr2Si2PO12,9,74435,八面体,6 氧,2.117
+Zr,位点融合表示（ALIGNN）,1,93,mp-aaacruiq,CeZrO4,1,208782,体心立方,8 氧,2.261
+Zr,位点融合表示（ALIGNN）,4,79,mp-aaacrpyz,La4Zr8Ni15As16,7,202998,6 配位,3 镍、6 砷,2.879
+Nb,原子密度描述（SOAP）,16,248,mp-aaabrgwf,Nb3O7F,0,93584,八面体,6 氧,2.032
+Nb,原子密度描述（SOAP）,7,135,mp-aaabmipo,Nb2Sb,10,72013,7 配位,4 铌、3 锑,2.894
+Nb,原子密度描述（SOAP）,3,71,mp-aaaabald,Nb4CrSe8,1,14201,八面体,6 硒,2.63
+Nb,位点融合表示（ALIGNN）,13,600,mp-aaabpmpv,NaNb6O16,3,84393,八面体,6 氧,2.026
+Nb,位点融合表示（ALIGNN）,11,77,mp-aaaabgsa,MnNb2O6,4,19735,6 配位,6 氧,2.056
+Nb,位点融合表示（ALIGNN）,3,65,mp-aaacrfwt,TiNb3(AlC)2,1,189713,3 配位,3 碳、3 铝,2.542
+Mo,原子密度描述（SOAP）,7,655,mp-aaacklvy,Na2Mo2O5,7,133879,四面体,4 氧,1.957
+Mo,原子密度描述（SOAP）,3,286,mp-aaacrrcu,HfMoC2,1,204822,八面体,6 碳,2.252
+Mo,原子密度描述（SOAP）,9,276,mp-aaacgjnl,Mo2W(Se2S)2,1,118675,五角锥,6 硫,2.437
+Mo,位点融合表示（ALIGNN）,10,331,mp-aaabfnvx,DyMoO4F,4,40485,四面体,4 氧,1.805
+Mo,位点融合表示（ALIGNN）,15,179,mp-aaacgjqz,Te2Mo2W(SeS)2,3,118876,6 配位,6 碲,2.708
+Mo,位点融合表示（ALIGNN）,6,128,mp-aaacgjqs,Te2Mo2WS4,3,118849,五角锥,6 硫,2.443
+Tc,原子密度描述（SOAP）,2,119,mp-aaabxgfk,Lu2CuTc,3,107455,体心立方,8 镥,2.894
+Tc,原子密度描述（SOAP）,0,42,mp-aaackfva,Zr2TcMo,2,131121,直线形,2 锆,2.314
+Tc,原子密度描述（SOAP）,1,32,mp-aaacpong,TcSnO3,0,153978,八面体,6 氧,1.992
+Tc,位点融合表示（ALIGNN）,1,72,mp-aaaacbjh,Co2TcO4,4,32151,八面体,6 氧,2.052
+Tc,位点融合表示（ALIGNN）,2,62,mp-aaabxgfk,Lu2CuTc,3,107455,体心立方,8 镥,2.894
+Tc,位点融合表示（ALIGNN）,0,40,mp-aaackkdl,Zr2CuTc,3,132792,直线形,2 锆,2.276
+Rh,原子密度描述（SOAP）,3,486,mp-aaacpylu,Sm(Sn2Rh)2,20,165401,7 配位,7 锡,2.778
+Rh,原子密度描述（SOAP）,1,91,mp-aaacqcog,ScRhO3,12,169032,八面体,6 氧,2.068
+Rh,原子密度描述（SOAP）,2,34,mp-aaacqzna,Ho2(Ga3Rh)3,22,184555,8 配位,8 镓,2.609
+Rh,位点融合表示（ALIGNN）,8,104,mp-aaacrueh,Cr3Rh3S8,3,208606,八面体,6 硫,2.446
+Rh,位点融合表示（ALIGNN）,3,99,mp-aaaabqmc,Sr5(B5Rh7)2,17,27316,4 配位,4 硼、4 锶,2.731
+Rh,位点融合表示（ALIGNN）,4,90,mp-aaabggxd,YbRh,1,56028,体心立方,8 镱,2.876
+Pd,原子密度描述（SOAP）,5,332,mp-aaackwwh,CuSnPd2,14,137624,立方八面体,4 铜、4 钯、4 锡,2.83
+Pd,原子密度描述（SOAP）,6,47,mp-aaabfoaa,P2Pd2O7,6,40703,平面正方形,4 氧,2.057
+Pd,原子密度描述（SOAP）,1,43,mp-aaacklvi,Be2PdRu,2,133859,直线形,2 铍,2.122
+Pd,位点融合表示（ALIGNN）,10,172,mp-aaabxfks,Yb2PdRh,2,107215,体心立方,8 镱,2.938
+Pd,位点融合表示（ALIGNN）,8,112,mp-aaacqqun,Cu3PdN,3,179982,立方八面体,12 铜,2.743
+Pd,位点融合表示（ALIGNN）,4,102,mp-aaabeudw,B2PdO4,12,36262,矩形跷跷板形,4 氧,2.093
+Ag,原子密度描述（SOAP）,7,266,mp-aaacqtmn,TcAgO2,4,181266,八面体,6 氧,2.425
+Ag,原子密度描述（SOAP）,1,122,mp-aaaclexi,Rb2TlAgF6,3,139207,八面体,6 氟,2.397
+Ag,原子密度描述（SOAP）,6,91,mp-aaacrpxr,KBa(AgTe2)2,2,202896,四面体,4 碲,2.934
+Ag,位点融合表示（ALIGNN）,13,148,mp-aaabxhjq,Yb2AgRh,2,107878,体心立方,8 镱,3.014
+Ag,位点融合表示（ALIGNN）,21,106,mp-aaabftrj,Ag2PO3F,6,48614,平面正方形,4 氧,2.497
+Ag,位点融合表示（ALIGNN）,2,83,mp-aaaaaglu,Cu2Ag2O3,4,1847,直线形,2 氧,2.111
+Cd,原子密度描述（SOAP）,7,201,mp-aaabfqgx,Na2Cd3(P2O7)2,2,43753,八面体,6 氧,2.354
+Cd,原子密度描述（SOAP）,1,52,mp-aaabmcdq,CdI2,0,71158,八面体,6 碘,3.047
+Cd,原子密度描述（SOAP）,8,48,mp-aaacpiih,AlCd3,1,149855,立方八面体,4 铝、8 镉,3.121
+Cd,位点融合表示（ALIGNN）,6,127,mp-aaaaaifw,Cd3(BO3)2,4,2834,八面体,6 氧,2.35
+Cd,位点融合表示（ALIGNN）,12,92,mp-aaabxfey,Yb2CdGe,2,107156,体心立方,8 镱,3.179
+Cd,位点融合表示（ALIGNN）,16,59,mp-aaaaajkm,Cd2GaAgS4,0,3858,四面体,4 硫,2.57
+In,原子密度描述（SOAP）,3,267,mp-aaabfvsa,In2Ag3(PO4)3,0,51291,八面体,6 氧,2.197
+In,原子密度描述（SOAP）,4,143,mp-aaabkhfq,Zn3(InS3)2,3,68089,八面体,6 硫,2.65
+In,原子密度描述（SOAP）,7,97,mp-aaacrqjn,InAgSe2,0,203692,四面体,4 硒,2.704
+In,位点融合表示（ALIGNN）,8,189,mp-aaacqymy,K3In(IO3)6,3,184024,八面体,6 氧,2.194
+In,位点融合表示（ALIGNN）,4,177,mp-aaadctvd,CaIn4Ni,7,220999,5 配位,3 钙、3 镍、1 铟,2.984
+In,位点融合表示（ALIGNN）,17,106,mp-aaacrcic,Ca8In3,21,185885,10 配位,10 钙,3.44
+Sn,原子密度描述（SOAP）,3,515,mp-aaabsfnu,TiNi3Sn2(PO4)6,4,102291,八面体,6 氧,2.135
+Sn,原子密度描述（SOAP）,2,166,mp-aaaabhnc,FeCu2SnS4,3,20523,四面体,4 硫,2.506
+Sn,原子密度描述（SOAP）,11,110,mp-aaacpwzj,La(Sn2Rh)2,16,163175,四面体,4 铑,2.825
+Sn,位点融合表示（ALIGNN）,3,287,mp-aaaaamvp,Li2SnTeO6,4,6235,八面体,6 氧,2.1
+Sn,位点融合表示（ALIGNN）,13,150,mp-aaacdscr,Sn3B,2,111604,体心立方,8 锡,3.108
+Sn,位点融合表示（ALIGNN）,5,71,mp-aaacrqjj,K6Zn4Sn5S17,10,203680,四面体,4 硫,2.439
+Sb,原子密度描述（SOAP）,10,321,mp-aaadbofs,Zn2Sb3O8,3,219808,八面体,6 氧,2.108
+Sb,原子密度描述（SOAP）,1,169,mp-aaacpvrz,Sm2Mn3(SbS3)4,5,161073,四方锥,5 硫,2.716
+Sb,原子密度描述（SOAP）,7,113,mp-aaacqjik,Sb2Os(OF7)2,2,174380,八面体,6 氟,1.939
+Sb,位点融合表示（ALIGNN）,18,230,mp-aaaaaibo,Pr3SbO7,6,2720,八面体,6 氧,2.019
+Sb,位点融合表示（ALIGNN）,2,123,mp-aaabgmnd,LaCoSb3,20,59043,8 配位,4 锑、4 镧,3.238
+Sb,位点融合表示（ALIGNN）,6,109,mp-aaaabpgg,NaSb5O8,10,25984,矩形跷跷板形,4 氧,2.145
+Te,原子密度描述（SOAP）,1,472,mp-aaacpvax,BaZnTe2O7,4,160213,八面体,6 氧,1.974
+Te,原子密度描述（SOAP）,18,245,mp-aaaaaptu,Te,0,7980,八面体,6 碲,3.197
+Te,原子密度描述（SOAP）,16,91,mp-aaacrjev,SnGe4Te4Se,6,194654,八面体,6 锗,3.048
+Te,位点融合表示（ALIGNN）,8,300,mp-aaacgjgu,Te2Mo2WSe4,1,118368,3 配位,3 钼,2.713
+Te,位点融合表示（ALIGNN）,13,279,mp-aaaaaptu,Te,0,7980,八面体,6 碲,3.197
+Te,位点融合表示（ALIGNN）,9,277,mp-aaacgjdn,Te2Mo(WSe2)2,0,118233,3 配位,3 钨,2.72
+I,原子密度描述（SOAP）,1,238,mp-aaabdbkv,Gd(IO3)3,4,35477,3 配位,3 氧,1.859
+I,原子密度描述（SOAP）,11,68,mp-aaablqgy,NbI5,2,70833,单键,1 铌,2.829
+I,原子密度描述（SOAP）,10,66,mp-aaacqict,Cs3ZnI5,28,173225,1 配位,1 锌、4 铯,3.817
+I,位点融合表示（ALIGNN）,6,132,mp-aaaabqcu,Re3(TeI)7,30,26927,单键,1 碲,2.791
+I,位点融合表示（ALIGNN）,1,112,mp-aaacgdbe,CsPPb(IF3)2,3,117496,直线形,2 铅,3.148
+I,位点融合表示（ALIGNN）,15,85,mp-aaabksub,Pr7C3I10,24,69847,3 配位,3 镨,3.307
+Cs,原子密度描述（SOAP）,11,359,mp-aaabrsxd,Cs3TlO3,1,97940,6 配位,6 氧,3.281
+Cs,原子密度描述（SOAP）,6,312,mp-aaaaauku,Cs2NaTlF6,0,10304,立方八面体,12 氟,3.247
+Cs,原子密度描述（SOAP）,9,246,mp-aaacehuj,Cs2SBrCl6,0,112854,立方八面体,12 氯,3.837
+Cs,位点融合表示（ALIGNN）,4,200,mp-aaaclinq,Cs2KGaCl6,0,143001,立方八面体,12 氯,3.865
+Cs,位点融合表示（ALIGNN）,1,184,mp-aaabfysn,Cs2KRhF6,0,55338,立方八面体,12 氟,3.28
+Cs,位点融合表示（ALIGNN）,3,97,mp-aaackxan,CsBi2Br7,0,137800,立方八面体,12 溴,4.049
+Ba,原子密度描述（SOAP）,4,237,mp-aaabevld,Ba9(NbN6)2,2,37354,7 配位,7 氮,3.066
+Ba,原子密度描述（SOAP）,19,195,mp-aaabewce,Ba3NaOs2O9,4,38013,立方八面体,12 氧,2.978
+Ba,原子密度描述（SOAP）,1,166,mp-aaaabriz,Ba4Ga2S7,4,28386,8 配位,8 硫,3.341
+Ba,位点融合表示（ALIGNN）,6,677,mp-aaaaaupy,Ba2TmReO6,0,10385,立方八面体,12 氧,2.976
+Ba,位点融合表示（ALIGNN）,10,272,mp-aaabfrcj,Ba7Ca2Mn5O20,4,44927,9 配位,9 氧,2.899
+Ba,位点融合表示（ALIGNN）,15,260,mp-aaabxgjs,BaMgTe2O7,0,107528,10 配位,10 氧,2.929
+La,原子密度描述（SOAP）,5,836,mp-aaacdwos,LaBeO3,0,112098,立方八面体,12 氧,2.622
+La,原子密度描述（SOAP）,6,123,mp-aaacqecx,La2HfS5,0,170321,8 配位,8 硫,2.987
+La,原子密度描述（SOAP）,11,63,mp-aaacpkxz,La3Zn,0,151952,立方八面体,4 锌、8 镧,3.51
+La,位点融合表示（ALIGNN）,6,236,mp-aaaaaeyi,LaGaO3,0,1051,9 配位,9 氧,2.664
+La,位点融合表示（ALIGNN）,13,196,mp-aaaaazze,LaMnO3,0,13667,8 配位,8 氧,2.592
+La,位点融合表示（ALIGNN）,1,168,mp-aaacrizg,Sr2La(FeO3)3,2,194284,立方八面体,12 氧,2.744
+Ce,原子密度描述（SOAP）,8,243,mp-aaabrzre,Ce2U3O10,0,100638,体心立方,8 氧,2.399
+Ce,原子密度描述（SOAP）,4,169,mp-aaacplhj,LaCeZn2,1,152213,体心立方,8 锌,3.211
+Ce,原子密度描述（SOAP）,7,81,mp-aaacpvqc,Ce3BeCrS7,0,160998,8 配位,8 硫,2.946
+Ce,位点融合表示（ALIGNN）,4,97,mp-aaabrdlm,Ce6Y2O15,2,90950,体心立方,8 氧,2.383
+Ce,位点融合表示（ALIGNN）,14,75,mp-aaacjmca,CeSe2,0,130424,八面体,6 硒,2.882
+Ce,位点融合表示（ALIGNN）,5,52,mp-aaaaapgu,CeCdAsO,0,7626,4 配位,4 氧、4 砷,2.862
+Pr,原子密度描述（SOAP）,5,245,mp-aaacqxpa,LiPr2RuO6,2,183456,8 配位,8 氧,2.547
+Pr,原子密度描述（SOAP）,7,83,mp-aaacqvny,Pr5(In2Pt)2,8,182497,体心立方,8 铟,3.444
+Pr,原子密度描述（SOAP）,1,59,mp-aaaabzak,Pr5AgS8,0,31780,8 配位,8 硫,2.993
+Pr,位点融合表示（ALIGNN）,5,76,mp-aaacqrrf,Pr2CoO4,0,180405,9 配位,9 氧,2.655
+Pr,位点融合表示（ALIGNN）,4,74,mp-aaaaaolj,BaPr2PdO5,2,7166,8 配位,8 氧,2.539
+Pr,位点融合表示（ALIGNN）,9,64,mp-aaabksub,Pr7C3I10,7,69838,五角双锥,2 碳、5 碘,3.111
+Nd,原子密度描述（SOAP）,5,395,mp-aaacrlob,Nd2MnFeO6,0,197579,8 配位,8 氧,2.532
+Nd,原子密度描述（SOAP）,9,101,mp-aaacgjad,NdSi2Rh,0,118153,14 配位,10 硅、4 铑,3.227
+Nd,原子密度描述（SOAP）,6,47,mp-aaaaaizw,BaNd2CoS5,2,3306,8 配位,8 硫,2.962
+Nd,位点融合表示（ALIGNN）,11,99,mp-aaaaarpx,LiNd2IrO6,2,8841,8 配位,8 氧,2.523
+Nd,位点融合表示（ALIGNN）,7,68,mp-aaaaaehg,BaNd2O4,8,732,八面体,6 氧,2.422
+Nd,位点融合表示（ALIGNN）,2,65,mp-aaaaaklp,NdZnAsO,0,5126,4 配位,4 氧、4 砷,2.866
+Sm,原子密度描述（SOAP）,6,259,mp-aaabevrk,Sm3Re2O9,0,37601,8 配位,8 氧,2.473
+Sm,原子密度描述（SOAP）,4,85,mp-aaaabwhp,Sm2S3,3,31469,8 配位,8 硫,2.928
+Sm,原子密度描述（SOAP）,5,62,mp-aaacdrzg,Sm3Zn,0,111557,立方八面体,4 锌、8 钐,3.413
+Sm,位点融合表示（ALIGNN）,7,106,mp-aaaaaokn,Ba4Sm4Zn3PtO15,9,7119,8 配位,8 氧,2.493
+Sm,位点融合表示（ALIGNN）,8,55,mp-aaacdrzg,Sm3Zn,0,111557,立方八面体,4 锌、8 钐,3.413
+Sm,位点融合表示（ALIGNN）,11,48,mp-aaacrhur,SrSm3(NiO4)2,1,192246,9 配位,9 氧,2.601
+Eu,原子密度描述（SOAP）,6,213,mp-aaacpkdg,EuO3,0,151292,立方八面体,12 氧,2.55
+Eu,原子密度描述（SOAP）,8,74,mp-aaacpkcb,Eu3Th,0,151254,立方八面体,8 铕、4 钍,3.796
+Eu,原子密度描述（SOAP）,7,45,mp-aaackvka,NaEuAsS4,2,136692,8 配位,8 硫,3.089
+Eu,位点融合表示（ALIGNN）,3,60,mp-aaaabfyn,EuNb8O14,0,19224,立方八面体,12 氧,2.874
+Eu,位点融合表示（ALIGNN）,1,57,mp-aaacpkcb,Eu3Th,0,151254,立方八面体,8 铕、4 钍,3.796
+Eu,位点融合表示（ALIGNN）,8,44,mp-aaaaavqr,Li2EuSiO4,6,10870,8 配位,8 氧,2.637
+Gd,原子密度描述（SOAP）,5,266,mp-aaaaaxok,Gd2ReO5,0,11635,8 配位,8 氧,2.455
+Gd,原子密度描述（SOAP）,0,32,mp-aaacptja,Gd3B7W,0,158013,11 配位,11 硼,2.706
+Gd,原子密度描述（SOAP）,3,30,mp-aaabjxad,CsGdSiS4,4,66760,7 配位,7 硫,2.885
+Gd,位点融合表示（ALIGNN）,3,72,mp-aaaabdfq,BaGd2PtO5,2,17271,8 配位,8 氧,2.467
+Gd,位点融合表示（ALIGNN）,6,45,mp-aaacrynj,Ce2Gd2O7,14,215105,7 配位,7 氧,2.406
+Gd,位点融合表示（ALIGNN）,7,40,mp-aaabxcrn,KNaGdTaO5,4,106899,体心立方,8 氧,2.458
+Tb,原子密度描述（SOAP）,6,154,mp-aaaabdhq,TbCoO3,0,17312,8 配位,8 氧,2.404
+Tb,原子密度描述（SOAP）,8,80,mp-aaabktql,Cs2Tb6Te7N2,2,69993,单键,1 氮、5 碲,3.018
+Tb,原子密度描述（SOAP）,4,41,mp-aaacrhey,TbEu4S5,0,191600,八面体,6 硫,2.857
+Tb,位点融合表示（ALIGNN）,8,111,mp-aaaclitr,Cs2TbCuCl6,2,143110,八面体,6 氯,2.667
+Tb,位点融合表示（ALIGNN）,1,50,mp-aaaaagoo,TbAlO3,0,1928,8 配位,8 氧,2.434
+Tb,位点融合表示（ALIGNN）,2,43,mp-aaackxqa,Tb5Si3C,4,138261,2 配位,2 碳、5 硅,3.05
+Dy,原子密度描述（SOAP）,4,172,mp-aaaabtuu,Dy2(WO4)3,0,30367,8 配位,8 氧,2.388
+Dy,原子密度描述（SOAP）,6,85,mp-aaacfywd,Dy(CuS)2,0,115840,八面体,6 硫,2.837
+Dy,原子密度描述（SOAP）,10,49,mp-aaacpjft,Dy3Zr,0,150590,立方八面体,4 锆、8 镝,3.445
+Dy,位点融合表示（ALIGNN）,2,51,mp-aaaabbnl,DyMn2O5,0,15597,8 配位,8 氧,2.405
+Dy,位点融合表示（ALIGNN）,3,41,mp-aaackvuw,Dy3Ga9Pt2,0,137008,立方八面体,12 镓,3.193
+Dy,位点融合表示（ALIGNN）,0,38,mp-aaabgmbz,DySiRu2C,0,58720,4 配位,4 碳、3 硅,2.858
+Ho,原子密度描述（SOAP）,9,126,mp-aaacqfqo,HoSbMo2O9,0,171320,8 配位,8 氧,2.375
+Ho,原子密度描述（SOAP）,7,99,mp-aaaaasmk,CsHoCdTe3,2,9331,八面体,6 碲,3.14
+Ho,原子密度描述（SOAP）,6,89,mp-aaacrrqx,Ho(CuS)3,0,205478,八面体,6 硫,2.778
+Ho,位点融合表示（ALIGNN）,3,67,mp-aaabnvaa,KHo2Cu(MoO4)4,3,79926,8 配位,8 氧,2.39
+Ho,位点融合表示（ALIGNN）,2,59,mp-aaacprlx,HoScS3,0,156005,8 配位,8 硫,2.949
+Ho,位点融合表示（ALIGNN）,10,52,mp-aaacrqre,HoCuPbS3,0,204096,八面体,6 硫,2.746
+Er,原子密度描述（SOAP）,6,207,mp-aaacrajl,ErVO2,0,184933,八面体,6 氧,2.311
+Er,原子密度描述（SOAP）,11,117,mp-aaacrqym,Ho3Er9(MnBi2)2,9,204549,5 配位,1 锰、4 铋,3.296
+Er,原子密度描述（SOAP）,5,80,mp-aaacpvzb,Ba(ErS2)2,4,161489,八面体,6 硫,2.735
+Er,位点融合表示（ALIGNN）,10,69,mp-aaaabcqb,ErMn2O5,0,16930,8 配位,8 氧,2.388
+Er,位点融合表示（ALIGNN）,5,63,mp-aaabraku,TbErO3,4,89293,八面体,6 氧,2.248
+Er,位点融合表示（ALIGNN）,11,56,mp-aaackyrq,ErGePd,1,139107,12 配位,6 锗、6 钯,3.1
+Tm,原子密度描述（SOAP）,3,138,mp-aaabqxww,NaTmO2,2,87385,八面体,6 氧,2.284
+Tm,原子密度描述（SOAP）,4,69,mp-aaacprem,TmCuS2,0,155825,八面体,6 硫,2.716
+Tm,原子密度描述（SOAP）,1,63,mp-aaacqdue,Tm2Ga3Fe14,0,170066,18 配位,18 铁,3.077
+Tm,位点融合表示（ALIGNN）,7,54,mp-aaabxgjm,TmSb(PbO3)2,0,107513,八面体,6 氧,2.227
+Tm,位点融合表示（ALIGNN）,5,45,mp-aaabexfg,Eu(TmSe2)2,8,38730,八面体,6 硒,2.837
+Tm,位点融合表示（ALIGNN）,6,42,mp-aaacpykl,Tm2PbS4,0,165330,八面体,6 硫,2.715
+Yb,原子密度描述（SOAP）,6,62,mp-aaacppja,Yb3Hf,0,154758,立方八面体,8 镱、4 铪,3.556
+Yb,原子密度描述（SOAP）,3,41,mp-aaackqyl,YbPrO2,0,134561,八面体,6 氧,2.386
+Yb,原子密度描述（SOAP）,5,33,mp-aaacpiwu,CaYbPd2,1,150364,体心立方,8 钯,3.032
+Yb,位点融合表示（ALIGNN）,5,121,mp-aaacdhyz,YbTlHg2,0,109364,体心立方,8 汞,3.229
+Yb,位点融合表示（ALIGNN）,7,49,mp-aaacpomk,TbYbPd2,1,153945,体心立方,8 钯,3.023
+Yb,位点融合表示（ALIGNN）,2,45,mp-aaaaatxh,YbGa2,0,10097,立方八面体,12 镓,3.169
+Lu,原子密度描述（SOAP）,1,191,mp-aaacqxgd,LuPO2,0,183361,八面体,6 氧,2.263
+Lu,原子密度描述（SOAP）,6,59,mp-aaaaatnh,SrLuCuS3,2,9818,八面体,6 硫,2.699
+Lu,原子密度描述（SOAP）,7,50,mp-aaaaarka,Lu7(NiTe)2,2,8735,3 配位,3 碲,3.161
+Lu,位点融合表示（ALIGNN）,0,81,mp-aaacptre,LiLu(WO4)2,2,158508,八面体,6 氧,2.22
+Lu,位点融合表示（ALIGNN）,1,48,mp-aaabqyjy,Lu(CuO2)2,0,87853,8 配位,8 氧,2.334
+Lu,位点融合表示（ALIGNN）,6,42,mp-aaacothx,LuAgS2,0,144843,八面体,6 硫,2.692
+Hf,原子密度描述（SOAP）,3,163,mp-aaabkolh,Hf3Al3C5,0,68716,八面体,6 碳,2.374
+Hf,原子密度描述（SOAP）,4,125,mp-aaabsjyi,Hf2N2O,13,104156,八面体,4 氮、2 氧,2.195
+Hf,原子密度描述（SOAP）,5,73,mp-aaacrwbd,BaSrHf2O6,2,211365,八面体,6 氧,2.094
+Hf,位点融合表示（ALIGNN）,9,77,mp-aaabqyqf,Hf2N2O,5,88011,八面体,4 氮、2 氧,2.185
+Hf,位点融合表示（ALIGNN）,1,65,mp-aaacrrka,Hf4ZnGa11,0,205219,立方八面体,12 镓,2.918
+Hf,位点融合表示（ALIGNN）,8,55,mp-aaaaagxt,SrHfO3,4,2155,八面体,6 氧,2.089
+Ta,原子密度描述（SOAP）,5,481,mp-aaaaafif,Ta2Sn2O7,0,1278,八面体,6 氧,2.01
+Ta,原子密度描述（SOAP）,9,78,mp-aaacrhmg,Ta10SeS3,6,191841,单键,1 硫、4 钽,2.829
+Ta,原子密度描述（SOAP）,8,39,mp-aaabmngw,Ta14(CuS8)3,7,74060,五角锥,6 硫,2.49
+Ta,位点融合表示（ALIGNN）,13,383,mp-aaaaaxlk,TaPO5,0,11547,八面体,6 氧,2.008
+Ta,位点融合表示（ALIGNN）,2,100,mp-aaacqnww,Ta3N5,0,177978,8 配位,8 氮,2.231
+Ta,位点融合表示（ALIGNN）,1,49,mp-aaackyrg,TaMnGe,0,139087,4 配位,2 锰、4 锗,2.678
+W,原子密度描述（SOAP）,0,259,mp-aaacglvf,Te2Mo(WS2)3,3,119738,五角锥,6 硫,2.44
+W,原子密度描述（SOAP）,4,223,mp-aaacglkf,Mo3W(Se3S)2,3,119306,五角锥,6 硒,2.546
+W,原子密度描述（SOAP）,11,207,mp-aaaabaeu,SnWO4,4,13932,八面体,6 氧,1.957
+W,位点融合表示（ALIGNN）,21,140,mp-aaaaazug,Er2WO6,8,13426,八面体,6 氧,1.954
+W,位点融合表示（ALIGNN）,2,124,mp-aaaabtuu,Dy2(WO4)3,4,30368,四面体,4 氧,1.825
+W,位点融合表示（ALIGNN）,20,108,mp-aaaaazqt,ErAg(WO4)2,4,13256,八面体,6 氧,1.98
+Re,原子密度描述（SOAP）,4,131,mp-aaaabfkz,Cr2ReO6,4,18790,八面体,6 氧,1.935
+Re,原子密度描述（SOAP）,7,101,mp-aaacdlsf,Re3Mo,0,110314,立方八面体,4 钼、8 铼,2.791
+Re,原子密度描述（SOAP）,5,44,mp-aaabfvvq,Sr2ZnReO6,6,51392,八面体,6 氧,1.945
+Re,位点融合表示（ALIGNN）,7,145,mp-aaabxizo,RePO5,0,108456,八面体,6 氧,1.956
+Re,位点融合表示（ALIGNN）,3,103,mp-aaacdlsf,Re3Mo,0,110314,立方八面体,4 钼、8 铼,2.791
+Re,位点融合表示（ALIGNN）,5,64,mp-aaaaaifu,NaReO4,2,2831,四面体,4 氧,1.759
+Os,原子密度描述（SOAP）,1,169,mp-aaabxfdo,Ho2CoOs,3,107154,体心立方,8 钬,2.923
+Os,原子密度描述（SOAP）,2,72,mp-aaaaayxd,Gd3OsO7,6,12326,八面体,6 氧,1.975
+Os,原子密度描述（SOAP）,0,24,mp-aaacklat,Ti2IrOs,3,133566,直线形,2 钛,2.215
+Os,位点融合表示（ALIGNN）,1,101,mp-aaacjjfe,Sr2CrOsO6,3,128402,八面体,6 氧,1.981
+Os,位点融合表示（ALIGNN）,4,71,mp-aaacrkuo,OsPt3,0,196571,立方八面体,6 锇、6 铂,2.755
+Os,位点融合表示（ALIGNN）,3,40,mp-aaabxfdo,Ho2CoOs,3,107154,体心立方,8 钬,2.923
+Ir,原子密度描述（SOAP）,1,122,mp-aaabfxjt,RbLa9(IrO6)4,10,53516,八面体,6 氧,2.014
+Ir,原子密度描述（SOAP）,7,55,mp-aaacrkbf,ReIr3,2,195671,立方八面体,12 铱,2.761
+Ir,原子密度描述（SOAP）,3,38,mp-aaacpsqm,Ba2Ge5Ir4,18,156907,5 配位,5 锗、4 钡,3.083
+Ir,位点融合表示（ALIGNN）,9,122,mp-aaabxfql,Mg2ZnB2Ir5,18,107281,体心立方,4 硼、4 镁,2.523
+Ir,位点融合表示（ALIGNN）,0,92,mp-aaaaapgg,Ba2ScIrO6,3,7621,八面体,6 氧,2.0
+Ir,位点融合表示（ALIGNN）,4,51,mp-aaaabufi,Ca4As7Ir8,34,30800,7 配位,3 钙、4 砷、2 铱,2.823
+Pt,原子密度描述（SOAP）,5,182,mp-aaacrkup,OsPt4,2,196576,立方八面体,12 铂,2.82
+Pt,原子密度描述（SOAP）,3,83,mp-aaaaaizg,Sr3MgPtO6,8,3253,八面体,6 氧,2.057
+Pt,原子密度描述（SOAP）,2,53,mp-aaacdnhp,Nd(Ge3Pt)4,13,110805,八面体,6 锗,2.516
+Pt,位点融合表示（ALIGNN）,9,107,mp-aaacrkup,OsPt4,2,196576,立方八面体,12 铂,2.82
+Pt,位点融合表示（ALIGNN）,6,72,mp-aaaaajyw,Sr3ZnPtO6,8,4643,八面体,6 氧,2.053
+Pt,位点融合表示（ALIGNN）,2,67,mp-aaabimgp,CeIn7Pt2,8,61508,体心立方,8 铟,2.84
+Au,原子密度描述（SOAP）,10,145,mp-aaacreex,ZnAu4,2,187551,立方八面体,12 金,2.97
+Au,原子密度描述（SOAP）,0,99,mp-aaaclewv,Rb2PdAuF6,3,139183,八面体,6 氟,2.328
+Au,原子密度描述（SOAP）,2,76,mp-aaaabooo,KAuO2,1,25293,平面正方形,4 氧,2.048
+Au,位点融合表示（ALIGNN）,12,138,mp-aaabmglo,GdAl4Ge2Au,7,71613,体心立方,8 铝,2.768
+Au,位点融合表示（ALIGNN）,4,84,mp-aaacqumh,SrIn5Au3,24,181879,9 配位,2 锶、7 铟,3.057
+Au,位点融合表示（ALIGNN）,1,81,mp-aaabknqz,RbAuC2(SN)2,6,68644,直线形,2 硫,2.359
+Hg,原子密度描述（SOAP）,9,194,mp-aaaaaukx,Nb2Hg2O7,4,10309,直线形,2 氧,2.308
+Hg,原子密度描述（SOAP）,4,125,mp-aaacdrnx,SiHg3,1,111496,8 配位,8 汞,3.173
+Hg,原子密度描述（SOAP）,1,79,mp-aaaclhgw,K2HgRhF6,2,142008,八面体,6 氟,2.426
+Hg,位点融合表示（ALIGNN）,7,72,mp-aaacdtqv,Yb2AgHg,3,111798,体心立方,8 镱,3.206
+Hg,位点融合表示（ALIGNN）,5,70,mp-aaaabiok,Hg5(ClO2)2,4,21317,直线形,2 氧,2.083
+Hg,位点融合表示（ALIGNN）,16,48,mp-aaabevqw,MnHgC4(SN)4,1,37571,四面体,4 硫,2.626
+Tl,原子密度描述（SOAP）,4,309,mp-aaablgag,Ba2YTlCu2O7,3,70713,八面体,6 氧,2.531
+Tl,原子密度描述（SOAP）,0,145,mp-aaaclgde,K2TlAsF6,2,140691,八面体,6 氟,2.627
+Tl,原子密度描述（SOAP）,8,144,mp-aaabhese,Tl3Ag3(AsS3)2,0,60844,3 配位,3 硫,3.171
+Tl,位点融合表示（ALIGNN）,1,152,mp-aaaaaxdj,TiTl3F6,2,11446,1 配位,未识别邻居,
+Tl,位点融合表示（ALIGNN）,2,72,mp-aaachnjv,Ba2AlTlSn2O7,3,124318,直线形,2 氧,2.802
+Tl,位点融合表示（ALIGNN）,12,62,mp-aaacrwaj,Ca3Tl4O9,5,211347,八面体,6 氧,2.351
+Pb,原子密度描述（SOAP）,6,594,mp-aaacdits,UCd(PbO3)2,4,109568,4 配位,4 氧,2.554
+Pb,原子密度描述（SOAP）,3,107,mp-aaaabhcj,FeSb6(Pb2S7)2,18,20050,八面体,6 硫,3.0
+Pb,原子密度描述（SOAP）,1,84,mp-aaaabzea,Er3Pb4F17,7,31792,7 配位,7 氟,2.572
+Pb,位点融合表示（ALIGNN）,10,142,mp-aaacrqax,KNb5Pb2O15,12,203136,4 配位,4 氧,2.506
+Pb,位点融合表示（ALIGNN）,11,118,mp-aaacpuuu,CuH2PbSO6,6,159875,3 配位,3 氧,2.423
+Pb,位点融合表示（ALIGNN）,15,115,mp-aaabfxlj,VBiPbO5,4,53586,6 配位,6 氧,2.643
+Bi,原子密度描述（SOAP）,5,1085,mp-aaabsfuy,Na(BiO2)2,4,102316,八面体,6 氧,2.372
+Bi,原子密度描述（SOAP）,6,134,mp-aaackybx,Bi14Mo5,8,138632,4 配位,4 钼,3.024
+Bi,原子密度描述（SOAP）,7,86,mp-aaacotbt,AgBiS2,3,144779,八面体,6 硫,2.855
+Bi,位点融合表示（ALIGNN）,7,230,mp-aaaabmuc,BiP2O7,0,24476,八面体,6 氧,2.279
+Bi,位点融合表示（ALIGNN）,5,178,mp-aaacrlyr,NaBi3(BrO2)2,2,198149,4 配位,4 氧,2.276
+Bi,位点融合表示（ALIGNN）,8,170,mp-aaaabiyg,SrNb2Bi2O9,6,21738,6 配位,6 氧,2.419
+Th,原子密度描述（SOAP）,2,73,mp-aaabqxmg,Ce3Th2O9,4,87113,体心立方,8 氧,2.436
+Th,原子密度描述（SOAP）,3,44,mp-aaacponm,Th3Zn,0,153983,立方八面体,4 锌、8 钍,3.437
+Th,原子密度描述（SOAP）,0,28,mp-aaaabqoy,Th5Fe19P12,0,27459,16 配位,6 磷、10 铁,3.069
+Th,位点融合表示（ALIGNN）,1,166,mp-aaaaahab,ThTi2O6,0,2194,8 配位,8 氧,2.466
+Th,位点融合表示（ALIGNN）,0,45,mp-aaacotgo,Y2Th8O19,4,144807,体心立方,8 氧,2.425
+U,原子密度描述（SOAP）,2,348,mp-aaabxcjb,Cs2KU2(Si2O7)2,3,106712,八面体,6 氧,2.21
+U,原子密度描述（SOAP）,6,71,mp-aaacpwou,U8MnS17,4,162597,8 配位,8 硫,2.751
+U,原子密度描述（SOAP）,8,67,mp-aaacrkiz,PuU4C5,2,196134,八面体,6 碳,2.518
+U,位点融合表示（ALIGNN）,10,159,mp-aaaaabaw,U3O8,2,181,八面体,6 氧,2.123
+U,位点融合表示（ALIGNN）,7,94,mp-aaaabcbe,UMoO6,0,16227,五角双锥,7 氧,2.22
+U,位点融合表示（ALIGNN）,8,51,mp-aaabfvnp,RbU2SbS8,1,51123,8 配位,8 硫,2.796
+Np,原子密度描述（SOAP）,0,42,mp-aaacpkwh,HoNp3,1,151899,立方八面体,4 钬、8 镎,3.231
+Np,原子密度描述（SOAP）,1,38,mp-aaacdksw,NpBeO3,0,110080,立方八面体,12 氧,2.524
+Np,位点融合表示（ALIGNN）,0,72,mp-aaacdksw,NpBeO3,0,110080,立方八面体,12 氧,2.524
+Np,位点融合表示（ALIGNN）,1,32,mp-aaacpkwh,HoNp3,1,151899,立方八面体,4 钬、8 镎,3.231
+Pu,位点融合表示（ALIGNN）,1,87,mp-aaacpnqb,PuInO3,0,153251,立方八面体,12 氧,2.934
+Pu,位点融合表示（ALIGNN）,0,37,mp-aaacfgkq,PmPu3,2,114524,立方八面体,4 钷、8 钚,3.446
