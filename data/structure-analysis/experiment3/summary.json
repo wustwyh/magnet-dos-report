@@ -1,0 +1,116 @@
+{
+  "materials": 8523,
+  "clusters": 184,
+  "per_method": {
+    "alignn": 111,
+    "soap": 73
+  },
+  "membership_rows": 21315,
+  "bootstraps": 600,
+  "min_chemical_systems": 5,
+  "min_exposed_and_unexposed": 10,
+  "fdr": 0.05,
+  "adjusted_estimable": {
+    "fm_presence": {
+      "all": 95,
+      "test": 1,
+      "train": 77,
+      "validation": 0
+    },
+    "moment_fraction": {
+      "all": 51,
+      "test": 0,
+      "train": 42,
+      "validation": 0
+    },
+    "moment_presence": {
+      "all": 48,
+      "test": 0,
+      "train": 40,
+      "validation": 0
+    }
+  },
+  "discoveries": {
+    "fm_presence": 1
+  },
+  "replication": {
+    "insufficient_holdout_support": {
+      "fm_presence": 1
+    }
+  },
+  "unassigned_crystals": [
+    {
+      "method": "soap",
+      "center": "V",
+      "present_materials": 653,
+      "center_materials": 1282
+    },
+    {
+      "method": "alignn",
+      "center": "V",
+      "present_materials": 270,
+      "center_materials": 1282
+    },
+    {
+      "method": "soap",
+      "center": "Cr",
+      "present_materials": 368,
+      "center_materials": 1068
+    },
+    {
+      "method": "alignn",
+      "center": "Cr",
+      "present_materials": 346,
+      "center_materials": 1068
+    },
+    {
+      "method": "soap",
+      "center": "Mn",
+      "present_materials": 1267,
+      "center_materials": 1754
+    },
+    {
+      "method": "alignn",
+      "center": "Mn",
+      "present_materials": 640,
+      "center_materials": 1754
+    },
+    {
+      "method": "soap",
+      "center": "Fe",
+      "present_materials": 1443,
+      "center_materials": 2121
+    },
+    {
+      "method": "alignn",
+      "center": "Fe",
+      "present_materials": 771,
+      "center_materials": 2121
+    },
+    {
+      "method": "soap",
+      "center": "Co",
+      "present_materials": 760,
+      "center_materials": 1633
+    },
+    {
+      "method": "alignn",
+      "center": "Co",
+      "present_materials": 515,
+      "center_materials": 1633
+    },
+    {
+      "method": "soap",
+      "center": "Ni",
+      "present_materials": 1198,
+      "center_materials": 1650
+    },
+    {
+      "method": "alignn",
+      "center": "Ni",
+      "present_materials": 534,
+      "center_materials": 1650
+    }
+  ],
+  "design": "Fixed cluster membership; composition-system fixed effects, atomic fractions, log volume per atom; cluster robust estimators; exact reduced composition secondary; raw group bootstrap; train BH FDR per outcome; holdout direction and intervals"
+}
