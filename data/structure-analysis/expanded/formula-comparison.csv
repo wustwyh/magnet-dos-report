@@ -1,0 +1,9 @@
+category,formulas,pairs,fm_only_with,fm_only_without,same_fm_status
+ALIGNN Fe-C10,8,10,0,0,10
+ALIGNN Fe-C22,22,92,6,5,81
+SOAP Fe-C7,1,6,0,0,6
+ALIGNN Fe-C4,7,11,0,4,7
+ALIGNN Fe-C5,14,84,8,20,56
+ALIGNN F-C13,2,35,1,7,27
+ALIGNN O-C5,6,47,6,6,35
+ALIGNN Ru-C1,1,5,3,0,2

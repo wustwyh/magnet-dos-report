@@ -272,6 +272,22 @@
     ]
   },
   {
+    "id": "structure-analysis-expanded",
+    "title": "实验三扩展：87 种元素的局域环境",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/expanded-environments.html"
+    ]
+  },
+  {
+    "id": "structure-analysis-checks",
+    "title": "实验四至六：关键子图、结构验证与生成建议",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/structural-checks.html"
+    ]
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
