@@ -280,8 +280,32 @@
     ]
   },
   {
+    "id": "structure-analysis-layers",
+    "title": "实验四 · 逐层表示与磁性信息",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/network-layers.html"
+    ]
+  },
+  {
+    "id": "structure-analysis-interventions",
+    "title": "实验五 · 模型干预与配位概念",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/network-interventions.html"
+    ]
+  },
+  {
+    "id": "structure-analysis-ranking",
+    "title": "实验六 · 同组成候选排序",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/network-ranking.html"
+    ]
+  },
+  {
     "id": "structure-analysis-checks",
-    "title": "实验四至六：关键子图、结构验证与生成建议",
+    "title": "早期试验 · 联合遮蔽与晶格扰动（已复核）",
     "group": "晶体结构分析",
     "sections": [
       "content/structure-analysis/structural-checks.html"
