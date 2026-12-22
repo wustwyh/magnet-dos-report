@@ -2,6 +2,7 @@
 <p class="lead">同一种元素在不同晶体里可以有完全不同的邻居。实验一先确定每颗原子属于哪一种对称位置，实验二再跨晶体寻找相似的局域结构。我们希望知道哪些结构反复出现、两种方法是否认为同一批原子相似，以及这些类别能否帮助区分材料的磁性。</p>
 <div class="scroll"><table class="dataframe"><thead><tr><th>晶体</th><th>晶胞内原子总数</th><th>不等价位点</th><th>中心元素</th><th>每种方法实际编码</th></tr></thead><tbody><tr><td>33,758 条</td><td>582,826 个</td><td>221,648 个</td><td>87 种</td><td>221,648 个位点</td></tr></tbody></table></div>
 <nav class="section-nav" aria-label="报告内容"><a data-section="dataset">一颗铁原子的邻居</a><a data-section="encoding">两种编码</a><a data-section="result">87 种元素</a><a data-section="pca">主成分图</a><a data-section="agreement">类别对应</a><a data-section="stability">稳定性</a><a data-section="compare">方法比较</a><a data-section="conclusion">主要发现</a><a data-section="examples">附录 · 代表结构</a></nav>
+<p><strong>先看具体发现</strong>　<a href="#structure-analysis-element-environments">逐元素看结构与磁序</a> 将每个编号还原为真实近邻和形状，并列出对应晶体的四种磁序及铁磁体积磁矩。下文保留数据构建细节和主成分图，供复核。</p>
 <h2 id="dataset">实验一　从一个晶胞找出不等价位点</h2>
 <p><strong>先看四氧化三铁 Fe₃O₄。</strong>测试集中的 mp-aaaabcoo 属于第 227 号空间群，数据文件里的晶胞含 6 个铁和 8 个氧。选一颗铁做中心，记录周围有哪些元素、各有几个、距离是多少、朝哪些方向排列，这就得到这颗铁的局域配位环境。换一颗铁，答案可能不同。</p>
 <figure><img  decoding="async" width="1136" height="573" style="max-width:100%;height:auto" src="assets/structure-analysis/site-guide/example.png" alt="橙色球是中心铁，绿色球是相邻氧。灰线从铁指向氧，蓝线勾出配位多面体的外形。蓝线不代表氧与氧之间形成了化学键。"><figcaption>橙色球是中心铁，绿色球是相邻氧。灰线从铁指向氧，蓝线勾出配位多面体的外形。蓝线不代表氧与氧之间形成了化学键。</figcaption></figure>
@@ -45,7 +46,7 @@
 <h3>如何量化两种分法的一致程度</h3>
 <p>只取双方都有类别的位点。设想把它们两两配对，分别检查两种方法是否都让这一对同类，或都让它们分开。<strong>调整兰德指数（ARI）</strong>从实际一致率中扣除保持各类大小时随机分组的预期一致率，再除以 1 减去这个预期值。1 表示分组完全一致，接近 0 表示与随机分组相近，也可能为负。<strong>归一化互信息（NMI）</strong>衡量知道一边的类别后，对另一边能减少多少不确定性，用两边类别熵的均值归一化，越接近 1 对应越强。两者都没有物理单位。</p>
 <div class="scroll"><table class="dataframe"><thead><tr><th>中心元素</th><th>共同归类位点</th><th>调整兰德指数</th><th>归一化互信息</th></tr></thead><tbody><tr><td>钪</td><td>443</td><td>0.949</td><td>0.885</td></tr><tr><td>磷</td><td>3,474</td><td>0.838</td><td>0.777</td></tr><tr><td>铁</td><td>2,025</td><td>0.458</td><td>0.727</td></tr><tr><td>镍</td><td>1,021</td><td>0.389</td><td>0.612</td></tr><tr><td>氧</td><td>14,985</td><td>0.119</td><td>0.437</td></tr></tbody></table></div>
-<p>80 种可比较元素按元素等权计算，调整兰德指数中位数为 0.347。钪与磷的两种分法较一致，氧的分法差异很大。钪的高一致性只涵盖共同归类的 443 个位点，不能外推到全部 808 个钪位点。这个指标评价两种分法的相似程度，没有评价谁更接近真实磁序。</p>
+<p><strong>结论　两种表示的类别整体对应不强，不能直接互换。</strong>80 种可比较元素按元素等权计算，调整兰德指数中位数为 0.347。钪与磷的两种分法较一致，氧的分法差异很大。钪的高一致性只涵盖共同归类的 443 个位点，不能外推到全部 808 个钪位点。这个指标评价两种分法的相似程度，没有评价谁更接近真实磁序。</p>
 <h2 id="stability">稳定性　改动聚类尺度，原有的分组还能保留吗</h2>
 <p>上面比较同一批点的两种表示。这里固定一种表示，检查结论会不会因为“至少几个点才算一类”这个设定而改变。85 种有足够训练样本的元素各做两套对照。先核对默认分组与保存的训练标签，再固定训练位点、主成分、距离和密度层次树，只将最小类规模减半（取整且不低于 8）或加倍。铁的密度近邻数保持 5。</p>
 <p><strong>第一问，原来有类别的位点还有多少能归类？</strong>保留率等于两次都有类别的位点数除以默认已归类数。<strong>第二问，还能归类的点是否仍和原来的同伴在一起？</strong>只对共同归类的点计算调整兰德指数。两项必须合看，避免只剩少量容易归类的点却得到很高的一致性。</p>
