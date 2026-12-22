@@ -1,6 +1,95 @@
-<h1>实验三：局域结构与真实磁序、体积磁矩的关联分析</h1>
-<p class="lead">固定实验二得到的 73 个 SOAP 类别与 111 个 ALIGNN 类别，对 8,523 条独立晶体的真实磁序、铁磁材料体积磁矩进行统计，检验局域结构关联是否能在控制化学组成后保持。所有磁性结果来自 Materials Project 同磁态数据库中的计算标签。</p>
-<nav class="section-nav"><a data-section="design">实验设置</a><a data-section="ferromagnetism">铁磁倾向</a><a data-section="moment">磁矩倾向</a><a data-section="controls">组成控制</a><a data-section="replication">跨集合复核</a><a data-section="comparison">双方法对照</a><a data-section="all-categories">全部类别</a><a data-section="conclusion">结论</a></nav>
+<h1>实验三　从局域结构解释磁序与体积磁矩的差异</h1>
+<p class="lead">同一个聚类里的晶体，为什么有的铁磁、有的非磁？本实验从三个层面区分原因。先看中心元素可能有哪些未成对电子，再看相邻原子通过什么路径相互作用，最后检查局部磁矩能否在整个晶体中叠加，以及单位体积里有多少原子。</p>
+<nav class="section-nav"><a data-section="chem-pair">同配比反例</a><a data-section="chem-match">类别对照</a><a data-section="chem-valence">价态与电子</a><a data-section="chem-angle">氧桥连接</a><a data-section="chem-moment">磁矩来源</a><a data-section="chem-audit">标签核查</a><a data-section="conclusion">主要发现与后续研究</a><a data-section="chem-data">结果数据</a></nav>
+<p>全库包含 33,758 条晶体记录、87 种中心元素和 221,648 个不等价位点。铁磁 9,392 条、亚铁磁 2,206 条、反铁磁 15 条、非磁 22,145 条。本文的“铁磁率”专指数据库标为铁磁的晶体比例。体积磁矩为单位体积净磁矩的大小，单位为 μB/Å³。除明确说明外，磁矩只比较铁磁子集，不另设人为的高磁矩分界线。</p>
+<h2 id="chem-pair">一　两个类别都相同的晶体，为什么一个铁磁、一个非磁</h2>
+<p>从相同元素配比的晶体中找出一对 AlCuO₃。两条记录的每个铜都被六个氧围成八面体。按原子密度描述（SOAP），都属于铜第 2 类。按图网络与位点字段融合表示（ALIGNN），都属于铜第 15 类。只看第一层邻居或类别编号，无法区分这两条记录。</p>
+<figure><img width="1390" height="530" style="max-width:100%;height:auto" src="assets/structure-analysis/chemistry/pair.png" alt="从周期坐标提取的铜—氧—铜连接示意。图上只保留共用氧与两端铜，角度为实际测量值，线长不按比例。"><figcaption>从周期坐标提取的铜—氧—铜连接示意。图上只保留共用氧与两端铜，角度为实际测量值，线长不按比例。</figcaption></figure>
+<div class="scroll"><table class="dataframe"><thead><tr><th>晶体编号</th><th>空间群</th><th>平均铜氧距离</th><th>每原子体积</th><th>桥角</th><th>磁序</th><th>体积磁矩</th></tr></thead><tbody><tr><td>mp-aaadhpig</td><td>221</td><td>1.850 Å</td><td>10.124 Å³</td><td>180.00°</td><td>非磁</td><td>0.000012</td></tr><tr><td>mp-aaacpblz</td><td>148</td><td>2.025 Å</td><td>9.392 Å³</td><td>90.98°</td><td>铁磁</td><td>0.042695</td></tr></tbody></table></div>
+<p><strong>物理问题。</strong>金属离子可以通过共享的氧轨道发生间接交换。<a href="https://www.sciencedirect.com/science/article/pii/0022369759900617">Kanamori 关于轨道对称性与超交换的研究</a>指出，交换方向与参与的轨道有关。两个半占据轨道都与同一个氧轨道强重叠时，反平行排列常有利。接近直角时，若两端主要耦合到相互正交的氧轨道，某些铁磁交换过程可能相对增强。<a href="https://www.scholarpedia.org/article/Goodenough-Kanamori_rule">Goodenough 对这些适用条件的总结</a>也区分了轨道占据及对称性。</p>
+<p><strong>结论。</strong>两种聚类都把这对结构归在一起，丢失了直接按类号还原连接方式的能力。共顶点记录标为非磁，不能把它解释成反铁磁超交换的证明。两个结构同时改变了键长、空间群和体积，是否形成局部磁矩、体系是否适合局域电子图像也未知。这是两条训练集记录，用来提出假设。</p>
+<h2 id="chem-match">二　2,318 个类别中，哪些差异能经受成分对照</h2>
+<p><strong>类号如何产生。</strong>按中心元素单独聚类。SOAP 描述 6.5 Å 内原子的元素和空间密度。ALIGNN 使用模型 2 v8 的原子、键和键角信息，并融合近邻元素、几何和距离字段。两者分别在训练集拟合降维和密度聚类，测试位点只分配到已有类别。铁第 10 类和钴第 10 类没有编号上的联系。ALIGNN 曾用磁性标签训练，其类内磁序差异不能作为独立的物理验证。</p>
+<p>对每一类，先固定中心元素，比较“至少有一个该类位点”和“含这个元素但没有该类位点”的晶体。一条晶体每次只计一次。再把比较限制到同时存在两组的相同元素集合，最后要求约分后的元素配比完全相同。后两种比较先求每组内部差值，再对可比组等权平均。未归类位置仍保留在材料中。三种比较会改变可比较的样本范围。</p>
+<figure><img width="1644" height="819" style="max-width:100%;height:auto" src="assets/structure-analysis/chemistry/comparison.png" alt="同一类别的铁磁率差如何随比较条件改变。零线右侧为含类组铁磁率较高。图中八类用于解释不同现象，不按差异大小选优。"><figcaption>同一类别的铁磁率差如何随比较条件改变。零线右侧为含类组铁磁率较高。图中八类用于解释不同现象，不按差异大小选优。</figcaption></figure>
+<div class="scroll"><table class="dataframe"><thead><tr><th>表示与类别</th><th>含类铁磁率</th><th>不含类铁磁率</th><th>原始差</th><th>同体系数/差</th><th>同配比数/差</th></tr></thead><tbody><tr><td>位点融合 · V 第 12 类</td><td>248/317（78.2%）</td><td>370/965（38.3%）</td><td>+39.9</td><td>56 / +28.9</td><td>19 / +23.2</td></tr><tr><td>原子密度 · V 第 8 类</td><td>175/350（50.0%）</td><td>443/932（47.5%）</td><td>+2.5</td><td>39 / -13.0</td><td>1 / +0.0</td></tr><tr><td>位点融合 · Co 第 9 类</td><td>333/429（77.6%）</td><td>544/1204（45.2%）</td><td>+32.4</td><td>38 / -10.1</td><td>18 / -16.7</td></tr><tr><td>位点融合 · Ni 第 3 类</td><td>189/277（68.2%）</td><td>386/1373（28.1%）</td><td>+40.1</td><td>26 / -19.9</td><td>10 / -5.0</td></tr><tr><td>位点融合 · Fe 第 10 类</td><td>44/282（15.6%）</td><td>1326/1839（72.1%）</td><td>-56.5</td><td>63 / -6.3</td><td>8 / +0.0</td></tr><tr><td>位点融合 · Fe 第 22 类</td><td>403/467（86.3%）</td><td>967/1654（58.5%）</td><td>+27.8</td><td>58 / +8.0</td><td>28 / +9.1</td></tr><tr><td>位点融合 · Mn 第 15 类</td><td>32/35（91.4%）</td><td>1235/1719（71.8%）</td><td>+19.6</td><td>8 / +2.5</td><td>2 / +0.0</td></tr><tr><td>位点融合 · Mo 第 19 类</td><td>41/48（85.4%）</td><td>249/1274（19.5%）</td><td>+65.9</td><td>20 / +52.2</td><td>3 / +11.1</td></tr></tbody></table></div>
+<p>表中差值单位为百分点。2,318 类中，2,158 类能找到同元素集合的两组，1,457 类能找到同配比的两组。只比较铁磁晶体的磁矩时，数量分别降为 1,352 和 665。只有一组也记为可比，不能据此判定结果稳定。</p>
+<h3>四种结果，四种解释</h3>
+<ol>
+<li><strong>钒第 12 类保留了部分差异。</strong>位点融合的 499 个位置中有 498 个是钒氧八面体。固定配比后平均差仍为 +23.2 个百分点。但 19 个配比只有 5 个为正，其余 14 个持平。逐个移除一个配比，平均差为 +19.0 至 +24.5 个百分点。值得查那 5 个配比，不能说全部含钒晶体都受益。</li>
+<li><strong>钴和镍出现方向反转。</strong>位点融合的钴第 9 类以钴氧八面体为主，镍第 3 类以镍氧八面体为主。原始差分别为 +32.4、+40.1 个百分点，固定元素集合后变成 −10.1、−19.9。镍进一步固定配比后仅剩 10 组，4 组正向、4 组反向、2 组持平。全库正差不能代表改变几何的效果。</li>
+<li><strong>两种表示的编号不能互换。</strong>SOAP 的钒第 8 类混有 254 个钒氧八面体与 187 个钒氧四面体。它和位点融合钒第 12 类都覆盖钒氧八面体，但前者的同体系差为 −13.0，后者为 +28.9。两类包含的样本不同，不能把符号差异当成两个模型对同一物理命题给出的相反答案。</li>
+<li><strong>锰第 15 类的证据不足。</strong>38 个位点均为锰氟八面体。合并样本后只有 8 个体系能做同体系比较，逐一移除时差值从 −11.4 到 +17.1 个百分点。两个可比配比都持平。首轮训练中观察到的差异不适合直接用作生成约束。</li>
+</ol>
+<p><strong>结论。</strong>局域类号能帮助定位有差别的晶体族。要判断可能的来源，还要拆开元素配比、电子状态和相邻多面体的连接方式。</p>
+<h2 id="chem-valence">三　同一类氧多面体中，形式 d 电子数能否解释磁序差异</h2>
+<p>过渡金属的局部磁矩往往与未成对的 d 电子有关。若按离子近似得到 d⁰，中心金属的 d 壳层内没有未成对电子。即便有 d 电子，晶场分裂、电子配对、金属与氧的杂化以及电子离域都可能改变实际局部磁矩。<a href="https://www.nature.com/articles/s41563-019-0365-9">《Magnetism in d⁰ oxides》</a>也讨论了缺陷等导致的例外。</p>
+<h3>用电荷守恒构造一个可检查的化学假设</h3>
+<p>从 Ti、V、Cr、Mo 氧化物中选取只含一种上述金属，其他阳离子仅为 Li、Na、K、Rb、Cs（按 +1），Mg、Ca、Sr、Ba（按 +2）或 Al、Sc、Y、La（按 +3）的晶体。氧统一按 −2。用总电荷为零解出目标元素的平均形式价，只保留 +2 到 +6 之间、不超过相应族号的整数解。形式 d 电子数为族号减去平均形式价。含混合价、过氧键或氧空穴的体系可能违背这一近似，即使平均值恰为整数也如此。</p>
+<p>以 Li₂MoO₄ 为例，两个锂提供 +2，四个氧合计 −8，推出钼为 +6，形式上是 d⁰。LiMoO₂ 中钼为 +3，对应 d³。两者元素集合相同，配比不同，几何和形式电子数可以一起改变。</p>
+<div class="scroll"><table class="dataframe"><thead><tr><th>中心</th><th>形式d⁰铁磁率</th><th>形式d电子数大于0的铁磁率</th><th>可比元素体系</th><th>后一组更高</th><th>持平</th></tr></thead><tbody><tr><td>Ti</td><td>0/113</td><td>12/30（40.0%）</td><td>8</td><td>5</td><td>3</td></tr><tr><td>V</td><td>0/48</td><td>48/57（84.2%）</td><td>6</td><td>6</td><td>0</td></tr><tr><td>Cr</td><td>0/16</td><td>37/51（72.5%）</td><td>7</td><td>7</td><td>0</td></tr><tr><td>Mo</td><td>0/46</td><td>36/37（97.3%）</td><td>11</td><td>11</td><td>0</td></tr></tbody></table></div>
+<p>398 条晶体中，形式 d⁰ 组有 221 条非磁、2 条亚铁磁、0 条铁磁。形式 d 电子数大于零的 175 条中，133 条铁磁、20 条亚铁磁、22 条非磁。按相同元素集合分组后，32 组中 29 组的后一侧更高，3 组持平。测试集对应 0/25 与 16/19。相同配比在这套公式下必然给出同一形式价，因此该对照无法脱离配比单独识别价态作用。</p>
+<figure><img width="1522" height="659" style="max-width:100%;height:auto" src="assets/structure-analysis/chemistry/valence.png" alt="进一步固定 ALIGNN 类别。四个例子中，同一类别内部按形式 d 电子数分层，铁磁率仍有差别。数字按不同晶体计算。"><figcaption>进一步固定 ALIGNN 类别。四个例子中，同一类别内部按形式 d 电子数分层，铁磁率仍有差别。数字按不同晶体计算。</figcaption></figure>
+<p><strong>结论。</strong>钒第 12 类中，形式 d⁰ 的 8 个晶体都未标为铁磁，有形式 d 电子的 36 个晶体中有 33 个铁磁。钛第 12 类虽也是氧八面体，有形式 d 电子的一组只达到 9/21。说明第一层几何无法代替电子占据，后者同样不能单独决定铁磁性。</p>
+<p>按全部四种元素分别做晶体级双侧 Fisher 精确检验，再在这四项内做多重比较校正，最大校正值为 1.30×10⁻⁷。该计算假定晶体独立，近似结构重复会放大证据，因此同时列出同体系方向统计。两条形式 d⁰ 却标为亚铁磁的反例是 MoO₃ 与 K₂Mo₄O₁₃，净磁矩分别约为 7.91×10⁻⁷ 和 2.29×10⁻⁴ μB/Å³。需要核对逐原子磁矩与氧的化学状态，不能只用接近零的净值覆盖原标签。</p>
+<h3>为什么钼的畸变与磁性会一起变化</h3>
+<p>上一专题测得，钼第 16 类的典型键长极差为 0.469 Å，第 18 类只有 0.003 Å。<a href="https://pubs.acs.org/doi/abs/10.1021/cm049297g">Halasyamani 对 d⁰ 氧化物的研究</a>讨论了二阶 Jahn–Teller 畸变。金属偏离中心可改变占据的氧轨道与空金属轨道的混合，特定条件下能降低能量。由此可以提出一种解释，部分结构的畸变和低磁矩都与电子占据有关。</p>
+<p><strong>反证检查。</strong>在本次限制成分的子集，接近规则的钼第 18 类同样含有 9 个形式 d⁰ 晶体，全部非磁，另有 3 个有形式 d 电子的晶体，全部铁磁。第 16 类只剩 2 个可估价态的晶体。仅凭键长不均匀不能诊断 d⁰，也不能据此断言畸变抑制铁磁性。</p>
+<h2 id="chem-angle">四　把第一层邻居扩展为金属—氧—金属连接</h2>
+<p>选取钛、钒、铬、锰、铁、钴、镍、铜、钼和钌的氧四面体与氧八面体。从 3,659 个晶体重建 6,214 个不等价中心，按晶体对称重数展开为 12,805 个中心原子。逐个核对近邻数量、元素与距离，保留跨晶胞的平移编号。沿中心金属、氧、另一同种金属寻找路径，合并正反方向的重复记录。得到 22,765 对相邻多面体，其中 20,004 对的两端都是八面体。</p>
+<p>以下只比较同种金属的氧八面体。共享 1 个氧称为共顶点，2 个称为共边，3 个称为共面。共边时先平均两条氧桥的金属—氧—金属角，再对一条晶体的所有相邻对取中位数，最后在组内取晶体中位数。角的顶点在氧上，与上一篇测量畸变时顶点在金属上的氧—金属—氧角不同。</p>
+<p>按晶体和中心元素分别统计，963 条记录只有共顶点连接，787 条只有共边连接，459 条含共面或不同连接混合，1,227 条未找到同种金属八面体之间的氧桥。后两组保留在下载表里，不硬分到前两组。“只有”限定在所考察的同种金属八面体对中，晶体中仍可能存在其他交换路径。</p>
+<figure><img width="1482" height="805" style="max-width:100%;height:auto" src="assets/structure-analysis/chemistry/linkage.png" alt="蓝色圆点表示只共顶点，橙色菱形表示只共边。左图计算所有该组晶体的铁磁率，右图只取铁磁晶体。"><figcaption>蓝色圆点表示只共顶点，橙色菱形表示只共边。左图计算所有该组晶体的铁磁率，右图只取铁磁晶体。</figcaption></figure>
+<div class="scroll"><table class="dataframe"><thead><tr><th>中心</th><th>顶点/边桥角</th><th>共顶点铁磁率</th><th>共边铁磁率</th><th>共边减共顶点</th><th>同体系数/差</th><th>同配比数/差</th></tr></thead><tbody><tr><td>Ti</td><td>161.7° / 97.2°</td><td>53/228（23.2%）</td><td>32/76（42.1%）</td><td>+18.9</td><td>13 / +14.5</td><td>6 / +0.0</td></tr><tr><td>V</td><td>147.6° / 96.9°</td><td>51/78（65.4%）</td><td>61/76（80.3%）</td><td>+14.9</td><td>11 / +44.7</td><td>4 / +25.0</td></tr><tr><td>Cr</td><td>167.0° / 97.5°</td><td>36/49（73.5%）</td><td>38/54（70.4%）</td><td>-3.1</td><td>9 / +37.0</td><td>1 / +0.0</td></tr><tr><td>Mn</td><td>156.3° / 97.1°</td><td>132/148（89.2%）</td><td>117/146（80.1%）</td><td>-9.1</td><td>19 / +11.0</td><td>1 / +0.0</td></tr><tr><td>Fe</td><td>168.8° / 96.2°</td><td>117/129（90.7%）</td><td>114/137（83.2%）</td><td>-7.5</td><td>11 / -11.0</td><td>1 / +0.0</td></tr><tr><td>Co</td><td>174.0° / 96.4°</td><td>61/99（61.6%）</td><td>91/119（76.5%）</td><td>+14.9</td><td>11 / +17.7</td><td>4 / -25.0</td></tr><tr><td>Ni</td><td>174.3° / 95.5°</td><td>36/55（65.5%）</td><td>42/63（66.7%）</td><td>+1.2</td><td>5 / -13.3</td><td>0 / 无对照</td></tr><tr><td>Cu</td><td>180.0° / 95.1°</td><td>9/59（15.3%）</td><td>48/71（67.6%）</td><td>+52.4</td><td>5 / +100.0</td><td>1 / +100.0</td></tr><tr><td>Mo</td><td>152.6° / 97.0°</td><td>32/60（53.3%）</td><td>30/38（78.9%）</td><td>+25.6</td><td>6 / +1.8</td><td>0 / 无对照</td></tr><tr><td>Ru</td><td>150.0° / 95.1°</td><td>36/58（62.1%）</td><td>5/7（71.4%）</td><td>+9.4</td><td>2 / +50.0</td><td>0 / 无对照</td></tr></tbody></table></div>
+<p>差值以百分点表示，方向为共边减共顶点。最后两列是可比较的组数和组内平均差。缺少可比较组时不填零。下面进一步要求一条氧桥两端都属于同一 ALIGNN 类别。</p>
+<ul>
+<li><strong>铜第 15 类。</strong>只共顶点为 9/59，只有共边为 48/71。两个组的桥角中位数分别为 180.0° 和 95.1°。5 个可比元素体系都呈共边组较高，但固定配比后仅有开头那一对 AlCuO₃。测试集只有 1/4 和 4/7。这个方向值得补样本，还不能确定它来自交换角度。</li>
+<li><strong>锰第 13 类。</strong>共顶点组 132/148 为铁磁、16 个为亚铁磁，共边组 117/146 为铁磁、29 个为亚铁磁。后者铁磁子集的磁矩中位数反而从 0.0613 增至 0.0757 μB/Å³。这里差别集中在铁磁与亚铁磁的分配，不能概括为“共边使磁性消失”。</li>
+<li><strong>镍第 3 类。</strong>两组典型桥角相差近 79°，铁磁率却分别为 65.5% 和 66.7%。桥角明显不同，晶体的净磁序分布仍然相似。轨道占据、直接金属相互作用和其他连接都可能参与。</li>
+<li><strong>钴第 9 类。</strong>全库共边组的铁磁率高约 14.9 个百分点。同配比只剩 4 组，1 组反向、3 组持平。只看全库均值会高估这一几何偏好的可靠性。</li>
+</ul>
+<p><strong>结论。</strong>氧桥能区分第一层类别相同的结构。铜、锰和镍给出了三种不同结果，不能把接近 90° 当作跨元素通用的铁磁条件。当前没有计算交换常数，且全库反铁磁样本严重不足，不能借此验证铁磁与反铁磁交换的符号。</p>
+<h2 id="chem-moment">五　高铁磁率和高磁矩为何落在不同类别</h2>
+<p>先看类别内部有哪些真实位置。最常见形状与最常见邻居组合各自统计，分母均为位点数。若多个组合混在同一类，不能只用其中一个化学式给整类命名。</p>
+<div class="scroll"><table class="dataframe"><thead><tr><th>位点融合</th><th>位点数</th><th>常见形状</th><th>形状占比</th><th>常见近邻组合</th><th>组合占比</th><th>平均距离中位数（Å）</th></tr></thead><tbody><tr><td>Fe 第 10 类</td><td>522</td><td>立方八面体</td><td>97.7%</td><td>12 铁</td><td>3.4%</td><td>2.655</td></tr><tr><td>Fe 第 22 类</td><td>675</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>100.0%</td><td>2.038</td></tr><tr><td>Co 第 18 类</td><td>365</td><td>立方八面体</td><td>100.0%</td><td>12 钴</td><td>7.9%</td><td>2.632</td></tr><tr><td>Co 第 9 类</td><td>582</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>94.2%</td><td>2.022</td></tr><tr><td>Ni 第 11 类</td><td>263</td><td>10 配位</td><td>51.7%</td><td>8 镓</td><td>4.2%</td><td>2.662</td></tr><tr><td>Ni 第 3 类</td><td>399</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>98.2%</td><td>2.073</td></tr><tr><td>Mn 第 13 类</td><td>855</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>95.6%</td><td>2.039</td></tr><tr><td>Mn 第 7 类</td><td>127</td><td>三角双锥</td><td>100.0%</td><td>5 氧</td><td>100.0%</td><td>2.172</td></tr><tr><td>Mo 第 16 类</td><td>69</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>100.0%</td><td>1.992</td></tr><tr><td>Mo 第 19 类</td><td>54</td><td>八面体</td><td>100.0%</td><td>6 氧</td><td>100.0%</td><td>2.075</td></tr></tbody></table></div>
+<p>再回到这些位置所在的整座晶体。同一座晶体含有多个同类位置也只计一次，因此下表的晶体数通常少于上表的位点数。</p>
+<div class="scroll"><table class="dataframe"><thead><tr><th>位点融合</th><th>含类晶体</th><th>铁磁</th><th>亚铁磁</th><th>反铁磁</th><th>非磁</th><th>铁磁率</th><th>铁磁磁矩中位数</th></tr></thead><tbody><tr><td>Fe 第 10 类</td><td>282</td><td>44</td><td>233</td><td>0</td><td>5</td><td>15.6%</td><td>0.1286</td></tr><tr><td>Fe 第 22 类</td><td>467</td><td>403</td><td>62</td><td>1</td><td>1</td><td>86.3%</td><td>0.0645</td></tr><tr><td>Co 第 18 类</td><td>220</td><td>41</td><td>149</td><td>0</td><td>30</td><td>18.6%</td><td>0.0622</td></tr><tr><td>Co 第 9 类</td><td>429</td><td>333</td><td>38</td><td>0</td><td>58</td><td>77.6%</td><td>0.0302</td></tr><tr><td>Ni 第 11 类</td><td>209</td><td>31</td><td>10</td><td>0</td><td>168</td><td>14.8%</td><td>0.0670</td></tr><tr><td>Ni 第 3 类</td><td>277</td><td>189</td><td>77</td><td>1</td><td>10</td><td>68.2%</td><td>0.0245</td></tr><tr><td>Mn 第 13 类</td><td>541</td><td>445</td><td>94</td><td>0</td><td>2</td><td>82.3%</td><td>0.0573</td></tr><tr><td>Mn 第 7 类</td><td>51</td><td>48</td><td>3</td><td>0</td><td>0</td><td>94.1%</td><td>0.0736</td></tr><tr><td>Mo 第 16 类</td><td>55</td><td>14</td><td>2</td><td>0</td><td>39</td><td>25.5%</td><td>0.0076</td></tr><tr><td>Mo 第 19 类</td><td>48</td><td>41</td><td>5</td><td>0</td><td>2</td><td>85.4%</td><td>0.0335</td></tr></tbody></table></div>
+<p>这十类用于比较同一中心元素的两种典型环境，允许一座晶体含多个类别。每行按材料编号去重。高磁矩只比较条件分布，没有把某个数值以上直接定义为优秀材料。</p>
+<h3>先分清没有磁矩和相互抵消</h3>
+<p>铁第 10 类的 522 个位置里，510 个标为立方八面体，515 个至少有一个铁近邻，只有 18 个位置恰好是 12 个铁近邻。铁第 22 类的 675 个位置全部是铁氧八面体。前者铁磁率仅 15.6%，但其中 233/282 是亚铁磁，仅 5 个非磁。相反，镍第 11 类有 168/209 个非磁。两个低铁磁率类别的物理问题完全不同。</p>
+<p>亚铁磁材料可以有大小不同、方向相反的亚晶格磁矩，净值只保留没有抵消的部分。<a href="https://onlinelibrary.wiley.com/doi/10.1002/admi.202201622">稀土与过渡金属亚铁磁体系的综述</a>讨论了 4f、5d 和 3d 电子之间的耦合。这一机制适用于部分体系。稀土元素各自的电子状态不同，不能从材料含稀土直接推断存在特定耦合。</p>
+<div class="scroll"><table class="dataframe"><thead><tr><th>位点融合</th><th>分组</th><th>晶体数</th><th>铁磁</th><th>亚铁磁</th><th>非磁</th><th>铁磁磁矩中位数</th></tr></thead><tbody><tr><td>Fe 第 10 类</td><td>含稀土</td><td>192</td><td>5</td><td>187</td><td>0</td><td>0.0687</td></tr><tr><td>Fe 第 10 类</td><td>不含稀土</td><td>90</td><td>39</td><td>46</td><td>5</td><td>0.1309</td></tr><tr><td>Co 第 18 类</td><td>含稀土</td><td>133</td><td>6</td><td>118</td><td>9</td><td>0.0326</td></tr><tr><td>Co 第 18 类</td><td>不含稀土</td><td>87</td><td>35</td><td>31</td><td>21</td><td>0.0708</td></tr><tr><td>Ni 第 11 类</td><td>含稀土</td><td>105</td><td>2</td><td>2</td><td>101</td><td>0.0046</td></tr><tr><td>Ni 第 11 类</td><td>不含稀土</td><td>104</td><td>29</td><td>8</td><td>67</td><td>0.0675</td></tr></tbody></table></div>
+<p>含稀土在此包含钪、钇与镧至镥。铁第 10 类中含稀土组有 187/192 个亚铁磁。去掉稀土，仍有 46/90 个亚铁磁。钴第 18 类也从 118/133 降至 31/87。镍第 11 类的含稀土组则有 101/105 个非磁。应优先核对铁和钴体系的分元素磁矩方向，同时单独复核镍体系有无稳定局部磁矩。</p>
+<h3>再区分每原子净磁矩与原子堆积密度</h3>
+<p>对一座晶体，体积磁矩等于晶胞净磁矩绝对值除以晶胞体积，也等于每原子净磁矩除以每原子体积。这里的“每原子净磁矩”是整胞净值除以总原子数，不能解释为中心铁原子自己的磁矩。利用已有体积磁矩和每原子体积相乘，可以还原这个量。</p>
+<p>下面固定中心元素并只比较铁磁晶体。每一行的左值为含类组，右值为不含类组。净磁矩倍数是两组平均每原子净磁矩的比，密度倍数为对照组平均原子体积除以含类组平均原子体积。两者相乘得到<span>两组“平均每原子净磁矩 ÷ 平均每原子体积”的比值</span>。这个拆分单独使用均值之比，不能直接拿来分解上表的磁矩中位数。</p>
+<div class="scroll"><table class="dataframe"><thead><tr><th>类别</th><th>铁磁数</th><th>每原子净磁矩</th><th>每原子体积</th><th>净磁矩倍数</th><th>密度倍数</th><th>合计倍数</th></tr></thead><tbody><tr><td>位点融合 · Fe 第 10 类</td><td>44 / 1326</td><td>1.479 / 0.850</td><td>12.53 / 16.37</td><td>1.74</td><td>1.31</td><td>2.27</td></tr><tr><td>位点融合 · Fe 第 22 类</td><td>403 / 967</td><td>0.866 / 0.873</td><td>12.15 / 17.95</td><td>0.99</td><td>1.48</td><td>1.47</td></tr><tr><td>位点融合 · V 第 12 类</td><td>248 / 370</td><td>0.371 / 0.444</td><td>11.95 / 17.30</td><td>0.83</td><td>1.45</td><td>1.21</td></tr><tr><td>位点融合 · Ni 第 3 类</td><td>189 / 386</td><td>0.442 / 0.511</td><td>11.89 / 18.26</td><td>0.86</td><td>1.54</td><td>1.33</td></tr></tbody></table></div>
+<p>每原子净磁矩单位为 μB/原子，每原子体积单位为 Å³/原子。铁第 10 类两项同时增大，合计为对照组的 2.27 倍。铁第 22 类每原子净磁矩几乎没有增加，较高的体积磁矩主要对应更小的每原子体积。镍第 3 类的平均每原子净磁矩甚至更低，但较高的原子密度抵消了这一差别。</p>
+<p><strong>结论。</strong>铁第 10 类的强磁矩值得研究，但这只涵盖其中 44 个铁磁晶体。<a href="https://www.sciencedirect.com/science/article/abs/pii/S0927025619306433">体心立方铁合金的短程化学有序研究</a>发现局部铁磁矩与前两层近邻的成分有关。该结论不能直接套用到本库所有铁位点，后续应把近邻中铁、钴等的比例与分元素局部磁矩配对检查。</p>
+<h2 id="chem-audit">六　用已知材料检查数据库标签的物理含义</h2>
+<p><a href="https://github.com/materialsproject/public-docs/blob/main/methodology/magnetic-properties.md">Materials Project 磁性计算说明</a>指出，磁性计算的初态会影响最后收敛的磁序。材料摘要与电子态密度任务磁序一致只能说明两条记录相符，不保证所有可能的磁序都已比较，更不代表室温磁性。</p>
+<ul><li>实验一的 Fe₃O₄ 样本 mp-aaaabcoo 属于空间群 227，记录为铁磁，体积磁矩 0.1860 μB/Å³。<a href="https://www.nature.com/articles/ncomms6740">体相磁铁矿的结构与自旋研究</a>描述的室温磁铁矿为亚铁磁，四面体与八面体亚晶格磁矩反平行。这里不能把数据库的一次铁磁解当作实验磁序。</li>
+<li>库中两条 SrMoO₃ 的第 221 和 140 号空间群结构都标为铁磁，体积磁矩约为 0.0294 和 0.0297 μB/Å³。<a href="https://www.sciencedirect.com/science/article/abs/pii/S0022024806000388">锶钼氧化物单晶研究对已有体相结果的回顾</a>提到宽温区的泡利顺磁行为。不同温度、化学计量与结构条件都需要核对。非磁计算解与实验顺磁态也不是同一个概念。</li></ul>
+<p><strong>结论。</strong>本页评价的是计算数据中的磁序与净磁矩关联。对实际材料，优先对照多个初始磁序的能量、收敛后的逐原子磁矩及实验温度。本次没有重写原始磁序标签。</p>
+<h2 id="conclusion">主要发现与后续研究</h2>
+<h3>局域结构能够解释什么</h3>
+<ol><li><strong>第一层形状不足以唯一确定磁序。</strong>两个 AlCuO₃ 在两套聚类里都同类，但氧桥方式和计算磁序都不同。应为每个中心补充相邻多面体和周期连接记录。</li>
+<li><strong>同类中的电子状态值得优先核对。</strong>钒氧八面体里形式 d⁰ 与有 d 电子的样本差异很大。优先在 32 个同时存在两组的元素体系中检查金属及氧的投影态密度和局部磁矩，特别核对两条形式 d⁰ 的亚铁磁反例。</li>
+<li><strong>解释钼的畸变需要考虑电子占据。</strong>把结构按形式价态再分组，检查位移、长短键差和氧轨道杂化是否同时变化。第 16 类的限定样本目前不足。</li>
+<li><strong>氧桥有价值，但作用取决于中心元素。</strong>铜组值得补更多同配比结构，镍组可作桥角变化很大而铁磁率近似不变的对照。两者都需要先判断是否存在局部磁矩。</li>
+<li><strong>同元素不同表示可能混合不同形状。</strong>钒第 8 类和第 12 类不能仅凭常见邻居命名为同一个结构。后续按位点交集拆成共同归类与分歧样本，检查区别是否来自外层原子、几何字段或组成。</li></ol>
+<h3>怎样解释磁矩和成分效应</h3>
+<ol start="6"><li><strong>低铁磁率有不同原因。</strong>铁、钴金属近邻类别主要要回答亚晶格是否抵消，镍第 11 类则要检查局部磁矩是否形成。两条路线需要不同的逐原子证据。</li>
+<li><strong>含稀土与不含稀土要分别报告。</strong>铁第 10 类分层后铁磁率从含稀土组 2.6% 变为无稀土组 43.3%。应再按具体元素区分，避免稀土组内不同磁性行为相互掩盖。</li>
+<li><strong>高体积磁矩可能来自更紧密的堆积。</strong>同时保留单位体积、每原子两种净磁矩和每原子体积。优先对照铁第 10 类与第 22 类，检查控制成分和体积之后还剩多少差异。</li>
+<li><strong>同配比结果需要看有多少组真正出现变化。</strong>钒第 12 类 19 个配比中有 14 个持平。钴和镍的方向能随对照组改变。没有足够同配比样本时，类别只能作为选样线索。</li></ol>
+<h3>下一轮用什么证据验证</h3>
+<ol start="10"><li><strong>先核查标签。</strong>优先复核 Fe₃O₄、SrMoO₃ 和两个 AlCuO₃。固定成分与可比计算设置，比较非磁、铁磁及允许的反铁磁、亚铁磁初态，记录最终局域磁矩和相对能量。</li>
+<li><strong>再区分交换机制。</strong>对有稳定局部磁矩的结构，控制配比、键长和价态，逐步改变桥角，比较不同磁序能差。若不同角度下局部磁矩本身消失，就不能用固定自旋的交换模型解释全部变化。</li>
+<li><strong>最后验证预测价值。</strong>在没有参与选取假设的新晶体上，对比只用局域类别、再加入形式价态、再加入桥角与连接方式的结果。铁磁排序和铁磁净磁矩误差分开评价。现有测试集已用于探索，不再作为这些新假设的独立盲测。</li></ol>
+<h2 id="chem-data">数据与复核说明</h2>
+<p>以下十份表保留全部统计，包括不支持预期的类别。比例差在文件中以小数保存，乘以 100 为百分点。空白表示缺少可比样本。逐一移除的上下界表示对单一组的敏感性，并非置信区间。按类别筛选的对照均为探索性结果。</p>
+<ul><li><a href="data/structure-analysis/chemistry/matched.csv" download="matched.csv">2,318 类的同中心、同体系及同配比比较</a></li><li><a href="data/structure-analysis/chemistry/robust.csv" download="robust.csv">八个类别逐一移除对照组的结果</a></li><li><a href="data/structure-analysis/chemistry/ionic.csv" download="ionic.csv">六种中心的形式价态与配位分层</a></li><li><a href="data/structure-analysis/chemistry/class-charge.csv" download="class-charge.csv">对每种类别再按形式 d 电子数分层</a></li><li><a href="data/structure-analysis/chemistry/charge-test.csv" download="charge-test.csv">四种中心的晶体级精确检验</a></li><li><a href="data/structure-analysis/chemistry/ionic-match.csv" download="ionic-match.csv">形式 d 电子数的同体系检验</a></li><li><a href="data/structure-analysis/chemistry/links.csv" download="links.csv">全部连接类型及磁性，含混合与未找到氧桥的情况</a></li><li><a href="data/structure-analysis/chemistry/class-links.csv" download="class-links.csv">相邻两端同类时的共顶点与共边结果</a></li><li><a href="data/structure-analysis/chemistry/link-check.csv" download="link-check.csv">氧桥的成分对照与训练、验证、测试计数</a></li><li><a href="data/structure-analysis/chemistry/moment.csv" download="moment.csv">十个类别的稀土分层及体积磁矩拆分</a></li></ul><details><summary>附录 · 首轮六种元素的原始统计、调整模型与跨集合复核</summary><!-- archive-first-six --><nav class="section-nav"><a data-section="design">实验设置</a><a data-section="ferromagnetism">铁磁倾向</a><a data-section="moment">磁矩倾向</a><a data-section="controls">组成控制</a><a data-section="replication">跨集合复核</a><a data-section="comparison">双方法对照</a><a data-section="all-categories">全部类别</a><a data-section="original-findings">结论</a></nav>
 <h2 id="design">1. 实验设置与统计单位</h2><p>分类对应局域位点，磁性标签对应完整晶体。以材料 ID 去重后，每个晶体在某一类的有无对照中只统计一次。同一个晶体可以同时包含多个类别。利用对称等价原子重数，将某类别的原子数除以该晶体中对应中心元素的全部原子数（含未归类位点），得到类别占比 f<sub>C</sub>∈[0,1]。</p>
 <div class="report-flow"><div class="report-box">184 类固定局域结构<br>真实晶体与原子重数</div><div class="report-arrow">→</div><div class="report-box">晶体级类别有无与占比<br>聚合磁序、体积磁矩</div><div class="report-arrow">→</div><div class="report-box">原始统计<br>化学组成控制</div><div class="report-arrow">→</div><div class="report-box">训练集发现<br>验证集与测试集复核</div></div>
 <p>比较对象始终限定在包含该中心元素的晶体中。对严格 FM 与其他磁序的二分类，使用材料的真实计算磁序；磁矩关联在真实 FM 子集中计算。体积磁矩单位为 μB/Å³。未设定高磁矩的任意阈值，直接分析连续数值。各类别可以重叠，因此下表不同类别的晶体数量不能直接相加。</p>
@@ -4328,8 +4417,9 @@
   </tbody>
 </table></div>
 </details>
-<h2 id="conclusion">8. 哪些类别更常见铁磁，哪些铁磁晶体的磁矩更高？</h2>
+<h2 id="original-findings">8. 哪些类别更常见铁磁，哪些铁磁晶体的磁矩更高？</h2>
 <p>在含 Fe 的材料中，ALIGNN Fe-C10 类的 522 个不等价位点有 510 个为立方八面体配位。含这一类的 282 条晶体中，233 条是亚铁磁、44 条是铁磁、5 条无磁。Fe-C22 类的 675 个位点均为 Fe 周围有 6 个 O 的八面体，467 条晶体中 403 条铁磁、62 条亚铁磁、1 条反铁磁、1 条无磁。两组没有重复晶体。最大的区别出在铁磁与亚铁磁的比例。</p>
 <p>若只看已经是铁磁的晶体，Fe-C10 的 44 条体积磁矩中位数为 0.1286 μB/Å³，Fe-C22 的 403 条为 0.0645 μB/Å³。优先提高铁磁命中率会选后者，优先研究铁磁子集的强磁矩则值得保留前者。考虑化学体系、各元素比例与每原子体积后，两类的铁磁比例差相对各自同元素对照均缩小到 3 个百分点以内。仅凭配位形状还无法提出通用生成条件。</p>
-<p>扩展分析已覆盖 87 种中心元素，下一节列出磁序分布、同成分对照与跨数据集复核。</p>
+<p>扩展分析已覆盖 87 种中心元素，详见本页正文与全库统计章节。</p>
 <h3>结果文件</h3><ul><li><a href="data/structure-analysis/experiment3/class_magnetic_statistics.csv">各类别及各集合的磁序和磁矩统计</a></li><li><a href="data/structure-analysis/experiment3/association_effects.csv">全部控制设定的效应、区间、支持数量和校正结果</a></li><li><a href="data/structure-analysis/experiment3/discovery_replication.csv">训练发现与留出复核</a></li><li><a href="data/structure-analysis/experiment3/discovery_leave_one_system_out.csv">训练发现逐体系移除对照</a></li><li><a href="data/structure-analysis/experiment3/cross_method_associations.csv">双方法共同类别的关联</a></li></ul>
+</details>
