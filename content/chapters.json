@@ -256,6 +256,14 @@
     "legacy": true
   },
   {
+    "id": "structure-analysis-local-environments",
+    "title": "实验一、二：SOAP 与 ALIGNN 局域结构聚类",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/local-environments.html"
+    ]
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
