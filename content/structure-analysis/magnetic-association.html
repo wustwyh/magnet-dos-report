@@ -405,6 +405,43 @@
     </tr>
   </tbody>
 </table></div>
+<h3>训练集未见化学体系的复核</h3><p>从验证和测试样本中进一步筛选元素集合在完整数据库训练集从未出现的材料。对这一子集使用相同的类别与统计方法，不重新聚类。即使各有数百条晶体，绝大多数化学体系只包含一条晶体，缺乏同体系有无类别的成对比较。以下为实际支持数量；各类别的原始四磁序、磁矩、调整估计或缺失标志写入同一结果表（partition 为 validation_unseen_system 或 test_unseen_system）。</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>集合</th>
+      <th>目标元素晶体数</th>
+      <th>训练未见体系晶体数</th>
+      <th>未见化学体系数</th>
+      <th>至少两条晶体的体系数</th>
+      <th>可估计铁磁类别</th>
+      <th>可估计磁矩差类别</th>
+      <th>可估计占比关联类别</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>验证集</td>
+      <td>814</td>
+      <td>360</td>
+      <td>345</td>
+      <td>14</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>测试集</td>
+      <td>883</td>
+      <td>365</td>
+      <td>351</td>
+      <td>14</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
 <div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -434,6 +471,79 @@
   </tbody>
 </table></div>
 <p>唯一达到训练集完整调整 q&lt;0.05 的类别为 ALIGNN Mn-C15（代表结构 CaMnF₅，六配位 MnF₆）。训练集原始铁磁比例差为 +22.26 个百分点，完整调整为 +4.07 个百分点（95% 区间 +2.81 至 +5.34），比较支持仅 32 条晶体、6 个化学体系。仅控制元素比例时的估计约为 +0.92 个百分点且区间跨零，说明估计对控制步骤敏感。验证集含类晶体仅 3 条，测试集仅 1 条，无法执行组内复核。</p>
+<h3>为什么 Mn-C15 仍需独立验证</h3>
+<p>在训练集中，31 条含 Mn-C15 的晶体里有 29 条 FM。进一步限定为同一化学体系中同时存在含类和不含类的材料后，只剩下 14 条含类晶体和 18 条对照晶体。下表逐一列出实际参加调整比较的材料。</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>化学体系</th>
+      <th>含类晶体数</th>
+      <th>含类 FM 数</th>
+      <th>不含类晶体数</th>
+      <th>不含类 FM 数</th>
+      <th>亚铁磁数</th>
+      <th>非 FM 总数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ca-F-Mn</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Cs-F-Mn</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>F-K-Mn</td>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>F-K-Mn-Rb</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>F-Li-Mn</td>
+      <td>1</td>
+      <td>1</td>
+      <td>9</td>
+      <td>7</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>F-Mn</td>
+      <td>8</td>
+      <td>8</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>6 个体系中只有 F-Li-Mn 存在磁序差异。</strong>14 条含类材料全部为 FM，18 条对照里有 16 条 FM 和 2 条亚铁磁材料。这 2 条亚铁磁材料都来自 F-Li-Mn。一旦去掉该体系，余下 22 条晶体全部为 FM，失去了磁序对照。化学体系数量少，磁序差异又集中在一个体系，常规稳健区间和校正后的 q 值都可能高估证据强度。</p>
+<p>合并三份数据后，完整调整的铁磁比例差为 +1.74 个百分点，95% 区间为 −1.36 至 +4.85 个百分点，覆盖零。训练未见体系中，验证集只有 2 条含类晶体（1 条 FM），测试集只有 1 条（1 条 FM）。当前证据只能支持在含锰氟化物中继续检查这一类别。</p>
 <h3>逐个移除化学体系复核</h3>
 <div class="scroll"><table class="dataframe">
   <thead>
