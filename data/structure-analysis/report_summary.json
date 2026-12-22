@@ -1,0 +1,22 @@
+{
+  "methods": [
+    {
+      "method": "soap",
+      "clusters": 73,
+      "assigned": 8550,
+      "unassigned": 7734,
+      "coverage": 0.5250552689756817,
+      "weighted_geometry_purity": 0.64
+    },
+    {
+      "method": "alignn",
+      "clusters": 111,
+      "assigned": 12322,
+      "unassigned": 3962,
+      "coverage": 0.7566936870547777,
+      "weighted_geometry_purity": 0.9315857815289725
+    }
+  ],
+  "geometry_checks": 36,
+  "geometry_matches": 36
+}

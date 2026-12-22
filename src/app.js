@@ -51,7 +51,7 @@
       group = chapter.group;
       groupSection = document.createElement('details');
       groupSection.className = 'nav-module';
-      groupSection.open = ['整体框架', '模型 3 · WyFormer + DiffCSP++', '筛选与评分'].includes(group);
+      groupSection.open = ['整体框架', '晶体结构分析', '模型 3 · WyFormer + DiffCSP++', '筛选与评分'].includes(group);
       groupSection.setAttribute('aria-label', group);
       const heading = document.createElement('summary');
       heading.className = 'nav-group';
