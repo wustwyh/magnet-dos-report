@@ -256,6 +256,14 @@
     "legacy": true
   },
   {
+    "id": "structure-analysis-main-mp",
+    "title": "主体实验：128,396 座晶体的结构与磁性",
+    "group": "晶体结构分析",
+    "sections": [
+      "content/structure-analysis/main-mp.html"
+    ]
+  },
+  {
     "id": "structure-analysis-local-environments",
     "title": "实验一、二：SOAP 与 ALIGNN 局域结构聚类",
     "group": "晶体结构分析",
