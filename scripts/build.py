@@ -20,6 +20,7 @@ STAGES_BY_GROUP = {
     '历史方法': '阶段 1 · DOS 与磁性预测',
     'DOS 分析': '阶段 1 · DOS 与磁性预测',
     '晶体结构分析': '阶段 1 · DOS 与磁性预测',
+    '神经网络可解释性分析': '阶段 1 · DOS 与磁性预测',
     '模型 3 · WyFormer + DiffCSP++': '阶段 2 · 晶体生成',
     'MatterGen 晶体生成': '归档 · MatterGen 目标 DOS 路线',
     '目标 DOS 获取': '归档 · MatterGen 目标 DOS 路线',

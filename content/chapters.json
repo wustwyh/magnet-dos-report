@@ -336,6 +336,94 @@
     ]
   },
   {
+    "id": "alignn-comparison",
+    "title": "跨模型实验零 · ALIGNN 与 mCGCNN 的共同误判",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-comparison.html"
+    ]
+  },
+  {
+    "id": "alignn-layers",
+    "title": "跨模型实验一 · 逐层读出磁性和局域几何",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-layers.html"
+    ]
+  },
+  {
+    "id": "alignn-moment",
+    "title": "跨模型实验一专题 · 磁矩读出与同配比晶型排序",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-moment.html"
+    ]
+  },
+  {
+    "id": "alignn-paths",
+    "title": "跨模型实验二 · 哪些原子和连接改变判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-paths.html"
+    ]
+  },
+  {
+    "id": "alignn-geometry",
+    "title": "跨模型实验二 · 键角、键长与局域敏感位置",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-geometry.html"
+    ]
+  },
+  {
+    "id": "alignn-polymorphs",
+    "title": "跨模型实验三 · 同配比晶型与氧配位",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-polymorphs.html"
+    ]
+  },
+  {
+    "id": "alignn-supervision",
+    "title": "跨模型实验四 · DOS 监督改变了哪些磁序的判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-supervision.html"
+    ]
+  },
+  {
+    "id": "alignn-electronic",
+    "title": "跨模型实验四 · DOS 监督与内部表示",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-electronic.html"
+    ]
+  },
+  {
+    "id": "alignn-dos",
+    "title": "跨模型实验五 · 个体 DOS 能多判对多少",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-dos.html"
+    ]
+  },
+  {
+    "id": "alignn-energy",
+    "title": "跨模型实验六 · 近费米能区与判断收益",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-energy.html"
+    ]
+  },
+  {
+    "id": "alignn-coupled",
+    "title": "跨模型实验七 · DOS 如何影响结构判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-coupled.html"
+    ]
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
