@@ -1,0 +1,1529 @@
+<h1>mCGCNN 全部模型的磁性二分类评估 · 周期图修正后</h1><nav class="section-nav"><a data-section="nn-eval">测试集速览</a><a data-section="nn-details">训练方式</a><a data-section="nn-full">全结构数据</a><a data-section="nn-sub">配对数据</a><a data-section="nn-conclusion">结论</a></nav>
+<p><strong>结论</strong>　在同一批 3,188 条配对测试记录中，C0 对全部晶体使用训练集的平均 DOS，C1 输入每座晶体的实算 DOS。两组都冻结相同的结构编码器，并按各自的最低验证损失选权重。C1 相对 C0 改对 2 条、改错 0 条，正确数变化 +2 条。平衡准确率变化 +0.089 个百分点，配比组重采样的 95% 区间为 +0.000 至 +0.230 个百分点。平衡准确率差的区间包含零，无法确认差异方向。</p>
+<h2 id="nn-eval">测试集速览</h2>
+<p>结构全集测试 12,462 条。配对测试的 3,188 条均包含在其中。C0 即使推理时不需要个体 DOS，也只按预定的配对范围评估。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>权重</th>
+<th style="text-align: right;">最佳轮次</th>
+<th style="text-align: right;">全部结构测试准确率</th>
+<th style="text-align: right;">全部结构平衡准确率</th>
+<th style="text-align: right;">配对测试准确率</th>
+<th style="text-align: right;">配对测试平衡准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">91.33%</td>
+<td style="text-align: right;">91.36%</td>
+<td style="text-align: right;">93.79%</td>
+<td style="text-align: right;">92.97%</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.41%</td>
+<td style="text-align: right;">91.44%</td>
+<td style="text-align: right;">94.07%</td>
+<td style="text-align: right;">93.31%</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.45%</td>
+<td style="text-align: right;">91.48%</td>
+<td style="text-align: right;">94.10%</td>
+<td style="text-align: right;">93.34%</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.47%</td>
+<td style="text-align: right;">91.51%</td>
+<td style="text-align: right;">94.13%</td>
+<td style="text-align: right;">93.40%</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">93.79%</td>
+<td style="text-align: right;">93.34%</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">93.85%</td>
+<td style="text-align: right;">93.43%</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">94.20%</td>
+<td style="text-align: right;">93.71%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>读表方法</h2>
+<p>正类合并 FM 和 FiM，负类合并 AFM 和 NM。正类输出严格大于 0.50 判正。各列由逐材料概率重新计算。全部拆分沿用 mCGCNN 的最简元素配比分组，同配比的所有记录留在同一集合。表中磁序来自 MP 计算标签，未核实磁基态。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>权重</th>
+<th>来源与训练任务</th>
+<th>推理输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>双图分类，从头训练，第 33 轮结束，保留第 18 轮</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>A续</td>
+<td>从 A 第 18 轮续训 20 轮，隔离继续训练的影响</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>同起点，分类加原始每原子总 DOS 辅助监督</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>同起点，辅助目标换成带边对齐、归一化、平滑后的 DOS</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>C0</td>
+<td>结构编码器冻结，训练集逐点均值对所有材料相同，保留完整 DOS 编码与分类层</td>
+<td>结构，内置平均 DOS</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>从 A续 第 20 轮出发，结构分支冻结，新增 DOS 编码与融合分类</td>
+<td>结构＋实算 DOS</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>与 C1 相同起点，结构编码器也更新</td>
+<td>结构＋实算 DOS</td>
+</tr>
+</tbody>
+</table></div>
+<p>A续、B1、B2 的主干训练使用 102,919 条记录。B1、B2 仅对其中 25,706 条计算 DOS 辅助损失。C0、C1、C2 的训练只用这 25,706 条。仅成分模型用元素原子比例做逻辑回归。“有中心即判正”按元素名单判断，输出只有 0 或 1。它们用于检查成分捷径。</p>
+<p>准确率按全部记录算，平衡准确率为正、负两类召回率的均值。正类 F1 等于 2TP/(2TP+FP+FN)，宏 F1 对两类 F1 等权平均。AP 按召回率增量加权精确率。ROC AUC 为一正一负排序正确的比例，同分计半。Brier 为正类概率与 0/1 标签之差的平方均值，越低越好。各指标均无量纲。</p><h2 id="nn-details">七组模型的训练方式</h2><p>按最简配比分组划分。结构库中同一配比的各个晶型都在同一集合。配对材料沿用其结构所属集合，核验结构、磁序与能量范围。所有模型只按验证集选权重。</p><details class="nn-details"><summary>展开双图编码、监督目标、学习率和 C0 至 C2 的控制变量</summary><h3>第一阶段 A　只从结构学习磁序</h3>
+<p>使用作者的 mCGCNN 分类网络，从随机权重开始。保留双图卷积和读出网络，采用上述空子图适配。标签定义、样本、划分与作者 FM／AFM 任务不同，不能据此声称超过或复现论文成绩。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入、处理及保留的表征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全晶体图</td>
+<td>所有原子的 92 维元素特征，8 Å 内取最近 12 个并补全边界同距壳层，距离展开为 41 维。记录原子索引和邻边。</td>
+</tr>
+<tr>
+<td>磁性子图</td>
+<td>按元素选中心，92 维元素特征加 7 维元素描述。5 Å 内取最近 8 个中心并补全边界同距壳层。边编码中心距离、两段配体距离、桥角和配体元素，共 178 维。</td>
+</tr>
+<tr>
+<td>两图交互</td>
+<td>两路映射为 64 维，进行 3 轮更新。每轮先更新全晶体图，再按同一原子索引把中心特征映射到磁性图，随后更新磁性图。</td>
+</tr>
+<tr>
+<td>晶体与分类</td>
+<td>两图分别对原子取平均，各得 64 维。拼接为 128 维，经层归一化、256 维读出和两个残差块，输出正类（FM、FiM）与负类（AFM、NM）的对数概率。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>几何如何进入网络。</strong> 原子用晶胞内的位点编号和跨晶胞的平移量共同定位。排除同一原子与自身重叠的零长边，保留相邻晶胞内同位点的真实近邻。以第 12 或第 8 个邻居为距离边界，0.0001 Å 内并列的邻居同时保留。全图、中心图在本次全库的最大宽度分别为 32 和 24。它们是存储宽度，每个原子的真实邻居数可以不同。</p>
+<p><strong>桥角和补位。</strong> 对两个已定位的中心，寻找两段距离均在 6 Å 范围内的同一个配体镜像，用它计算两段距离和夹角。按两段长度和选代表路径，并标记并列。只有真实边进入消息计算、批归一化与求和。缺少邻居的接收点不更新邻居信息。训练前检验补位变化是否影响输出、梯度和归一化统计，训练后再对整套测试晶体做等价表示检验。</p>
+<p><strong>训练损失</strong>　每个晶体只使用实际磁序的负对数概率。对训练集类别 c，权重 w_c = N / (2N_c)，其中 N 是训练总数，N_c 是该类训练数。每批损失为</p>
+<blockquote>
+<p>L磁序 = −Σᵢ wᵧᵢ log pᵢ(yᵢ) / Σᵢ wᵧᵢ</p>
+</blockquote>
+<p>pᵢ(yᵢ) 是模型给真实类别的概率。权重按合并后的正负两类计算，不能保证少量 AFM 被识别。不单独过采样 AFM，必须单报该组。分数未经概率校准。</p>
+<p><strong>实际训练</strong>　单次固定种子 42，AdamW，学习率 0.001，权重衰减 0.0001，模型原设丢弃率 0.1，有效批量 128，梯度范数上限 5。A 在二号机 GPU 0、3、7 上三卡并行，完整批次分别分配 43、43、42 条，最后一批保留。每轮 805 批，按 42 加当前轮次的种子打乱训练记录。每轮计算验证集两类平均负对数损失，连续 5 轮无改善学习率减半，下限 0.000001。连续 15 轮未下降至少 0.0001 则早停，恢复最低验证损失权重。每轮保存最近断点和最佳权重。</p>
+<p><strong>第一阶段结束时</strong>　恢复 A 最佳权重，保存三集合的逐材料分类预测和分数。不得根据测试结果调参。A续 和 B 都独立加载同一份 A 最佳权重，各自重置优化器。A 使用三卡，完整批次共 128 条，第二阶段每卡独立处理 128 条，末批保留。A续 与 B 的对照控制批量及批归一化条件。</p>
+<h3>第二阶段　从同一份 A 权重继续训练</h3>
+<p><strong>三组都有 102,919 条分类训练记录。</strong> 各自从 A 第 18 轮验证最佳权重独立启动，重置优化器。A 在第 33 轮早停。B1 与 B2 只对其中 25,706 条计算辅助损失。每条路线训练 20 轮，每轮 805 批。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>训练时做什么</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td>继续优化磁序分类</td>
+<td>估计额外训练本身带来的变化</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>磁序分类加原始总 DOS 监督</td>
+<td>检验位置和绝对强度信息的辅助作用</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>磁序分类加预处理总 DOS 监督</td>
+<td>检验平滑、相对谱形等变化的整体影响</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么保留原始 DOS？</strong> 以前按带边移动能量轴、逐条缩放、平滑并重新缩放，适合强调相对形状。现在要解释原始峰位、峰高、峰宽、带隙和态数。两条曲线如果只差 3 倍强度，逐条除以最大值会让它们重合。平滑还会改变窄峰的高度和宽度。B1 的标签均不移动带边、不平滑、不做每条曲线的极值或面积归一化。旧曲线可作敏感性对照，不混入主标签。</p>
+<p><strong>全库原始曲线实测。</strong> 33,758 条均为 2,001 点，能量严格递增，合计总 DOS 有限且非负。各曲线的能量间隔中位数再取跨材料中位数为 0.0305 eV。相对费米能 [−5,+5] eV 内每条有 62 到 1,208 点，中位数 328 点。33,662 条覆盖整个区间，96 条覆盖不完整。相同下标不能直接相减。</p>
+<ol>
+<li><strong>留底。</strong> 原始能量、费米能、全部通道和计算晶胞单位不改。做跨材料比较时令 ε = E − E_F，带隙和各峰相对位置不变。双通道取上下自旋之和，单通道沿用原值。保存原始每计算晶胞 DOS，并按经核对的 DOS 计算晶胞原子数换算为 states/(eV·atom)。这是统一物理单位，同一结构重复成超胞后强度应可比。不能拿另一晶胞的原子数代替。</li>
+<li><strong>避免通道提示。</strong> 21,714 条单通道全是 NM。双通道包括 FM 9,392、FiM 2,206、AFM 15、NM 431。主模型不读取通道数、逐自旋差、计算设置或是否具有 DOS。分析单列双通道子集，特别检查其中的 NM。总 DOS 仍可能带有计算磁态信息，不能由此推出因果机制。</li>
+<li><strong>监督范围。</strong> 保留完整原始曲线供研究。B1 监督比较 [−5,+5] eV 内原始采样点，避免用不同材料的不同能量范围定义同一目标。覆盖不完整的 96 条暂不参加这项监督，保留其磁序训练及有效区间的描述性分析，不把缺失补成零。</li>
+<li><strong>DOS 预测头。</strong> 从两图拼接归一化后的 128 维向量映射到 256 维，使用 GELU 后输出固定相对能量轴上 1,001 个非负预测值（步长 0.01 eV，Softplus）。仅将预测值线性插值到该晶体的原始能量点，参考值不重采样。预测网格更密不会提高实算数据的物理分辨率。监督时才读取原始坐标。移除 DOS 头应不改变磁序预测。</li>
+<li><strong>损失。</strong> 对材料 i，令 eᵢⱼ 为预测和真实每原子 DOS 在同一原始能量处的差，wᵢⱼ 为相邻能量间距给出的梯形积分权重。先算每条的能量加权绝对误差，再对批内合格晶体等权平均。窄峰、峰位和强度另行评估。为与分类损失同量级，用训练集全部合格曲线的能量加权平均强度的中位数 S 统一换算，只用一个常数，不能按材料分别缩放。核验 S 有限且大于零。</li>
+</ol>
+<blockquote>
+<p>Dᵢ = Σⱼ wᵢⱼ |eᵢⱼ| / Σⱼ wᵢⱼ<br />
+L_DOS = 有效晶体的 Dᵢ 平均值 / S<br />
+L_A续 = L磁序<br />
+L_B1 或 B2 = L磁序 + λ L_DOS</p>
+</blockquote>
+<ul>
+<li>B1 和 B2 均取 λ = 1。记录两个损失及共享层梯度范数、方向相似度。无曲线批次跳过 DOS 项，按有效批次中实际有曲线的晶体数归一化。确认没有可用 DOS 时两路线单步更新一致，有 DOS 时两图均可收到梯度。</li>
+<li>重置优化器。共享网络和磁序头学习率 0.0001，新 DOS 头 0.001。预先固定 20 轮，相同批次顺序、共享层随机状态及更新次数。该阶段不用各自早停，以第 20 轮作等预算主比较。另报各自最低验证分类损失结果。保存第 1、5、10、15、20 轮。</li>
+<li>实际参与辅助监督的 AFM 仅 9 条。为区别真实配对与多一个训练任务，若后续需作机制主张，另做同磁序、相近成分内打乱 DOS 的训练对照。本轮不自动加跑，未做前只报告联合训练的净变化。</li>
+</ul>
+<h3>B1 和 B2 的标签怎样进入相同的损失</h3>
+<p>B1 在原始采样位置比较每原子总 DOS，训练尺度 S = 0.535122 states/(eV·atom)。B2 先把费米能移到零点，在 −5 至 +5 eV 取 201 点。若有带隙，负半轴相对价带顶取值，正半轴相对导带底取值，零点仍取费米能。用每条曲线的最小值与最大值缩放到 [0,1]，做 17 点一阶 Savitzky–Golay 平滑，负值截为零，再除以平滑后的最大值。</p>
+<p>B2 将这 201 点曲线插值到与 B1 一样的损失采样坐标，使用相同的 1,001 点预测头和梯形积分权重，训练尺度 S = 0.399076。两者对有效材料等权，分类损失都覆盖全批。B1、B2 在推理时均跳过 DOS 预测头。比较 B1 和 B2 只能判断整套预处理的效果。</p>
+<h3>联合输入对照 C0、C1、C2</h3>
+<p><strong>相同起点与结构。</strong> 载入 A续 第 20 轮的双图编码器，去掉原有分类头。DOS 编码器沿用旧模型 2 v8 的架构并随机初始化，不加载旧模型权重。三个模型初始参数相同，分类损失一致。每批同时处理同一批配对材料的结构和 DOS。</p>
+<ol>
+<li>晶体经过双图编码得到 128 维向量。C0 和 C1 固定整个结构分支，包括批归一化的统计量。预存每个结构的向量以加速训练，权重文件仍包含完整结构编码器。C2 每批重新建表示，结构分支参与更新。</li>
+<li>把 201 个点按低能段、近费米能区间 [−0.60,+1.16] eV 与高能段分开。各段从左到右每 8 点形成一个片段，尾部补齐并提供有效点掩码。共 26 个片段，加 1 个全局标记。将片段值、掩码与能量位置编码映射至 96 维。4 层 Transformer 每层 4 个注意力头，前馈层宽度为 256。读出全局标记和近费米能片段的平均向量，拼接后投影为 64 维。</li>
+<li>结构和电子向量拼为 192 维，依次经 128 维全连接层、GELU、层归一化得到联合表示。经过 0.1 的随机失活与 128 → 2 分类层给出两类分数。只优化加权分类交叉熵，不再预测 DOS 或磁矩。</li>
+</ol>
+<p><strong>C0 怎样消去个体 DOS 信息。</strong> 先按 B2 的规则逐条处理 25,706 条训练曲线，再逐能量点计算算术平均。第 j 点取所有训练材料该点值之和除以 25,706。不同磁序共用同一条均值曲线，均值不重新缩放。没有使用验证或测试数据，也不按标签、元素或晶系求均值。训练、验证、测试和载入权重后均使用该固定曲线，推理时无需为新晶体提供 DOS。电子分支照常训练，推理时全部晶体的电子向量相同，只有结构分支提供个体差异。</p>
+<p><strong>C1 和 C2。</strong> 使用与晶体编号一一对应的实算曲线，预处理与 B2 一致。C1 与 C0 只改变曲线是否随材料而变。C2 与 C1 只改变结构编码器能否更新，三组各用一张卡，结构分支更新时的随机失活也可能影响结果。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>C0</th>
+<th>C1</th>
+<th>C2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练、验证、测试</td>
+<td>25,706 / 3,253 / 3,188</td>
+<td>同左</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>结构分支学习率</td>
+<td>冻结</td>
+<td>冻结</td>
+<td>0.00003</td>
+</tr>
+<tr>
+<td>DOS 编码、融合和分类层学习率</td>
+<td>0.0003</td>
+<td>0.0003</td>
+<td>0.0003</td>
+</tr>
+<tr>
+<td>每轮批次</td>
+<td>201，最后一批 106 条</td>
+<td>同左</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>执行设备</td>
+<td>二号机 GPU 0</td>
+<td>二号机 GPU 3</td>
+<td>二号机 GPU 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用 AdamW，权重衰减 0.0001，梯度范数上限 5，总批量 128，种子 42，每轮按相同序列打乱。20 轮共 4,020 次参数更新，无早停。8,959 个正例权重 1.43465，16,747 个负例权重 0.76748。每批以加权损失和除以实际类别权重和。每轮分别计算验证集两类负对数概率均值，再对两类等权平均，最低值保存为 best.pt。另保留 e20.pt 作同轮比较，测试集不选权重。</p></details><h2 id="nn-full">一　全部结构样本</h2>
+<p>全库 128,396 条。C 组只在配对材料上按同一范围评估，故此处只列结构推理模型。</p>
+<h3>训练集 · 102,919 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">79.88%</td>
+<td style="text-align: right;">79.74%</td>
+<td style="text-align: right;">0.7804</td>
+<td style="text-align: right;">0.7974</td>
+<td style="text-align: right;">0.8576</td>
+<td style="text-align: right;">0.8657</td>
+<td style="text-align: right;">0.15061</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">61.40%</td>
+<td style="text-align: right;">62.12%</td>
+<td style="text-align: right;">0.7071</td>
+<td style="text-align: right;">0.5705</td>
+<td style="text-align: right;">0.5587</td>
+<td style="text-align: right;">0.6212</td>
+<td style="text-align: right;">0.38604</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">94.05%</td>
+<td style="text-align: right;">94.08%</td>
+<td style="text-align: right;">0.9401</td>
+<td style="text-align: right;">0.9405</td>
+<td style="text-align: right;">0.9820</td>
+<td style="text-align: right;">0.9846</td>
+<td style="text-align: right;">0.04470</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.81%</td>
+<td style="text-align: right;">94.83%</td>
+<td style="text-align: right;">0.9475</td>
+<td style="text-align: right;">0.9481</td>
+<td style="text-align: right;">0.9851</td>
+<td style="text-align: right;">0.9873</td>
+<td style="text-align: right;">0.03932</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.67%</td>
+<td style="text-align: right;">94.69%</td>
+<td style="text-align: right;">0.9460</td>
+<td style="text-align: right;">0.9467</td>
+<td style="text-align: right;">0.9842</td>
+<td style="text-align: right;">0.9866</td>
+<td style="text-align: right;">0.04038</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.70%</td>
+<td style="text-align: right;">94.72%</td>
+<td style="text-align: right;">0.9464</td>
+<td style="text-align: right;">0.9470</td>
+<td style="text-align: right;">0.9843</td>
+<td style="text-align: right;">0.9867</td>
+<td style="text-align: right;">0.04033</td>
+</tr>
+</tbody>
+</table></div>
+<h3>训练集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">96.39%</td>
+<td style="text-align: right;">96.40%</td>
+<td style="text-align: right;">0.9634</td>
+<td style="text-align: right;">0.9639</td>
+<td style="text-align: right;">0.9919</td>
+<td style="text-align: right;">0.9930</td>
+<td style="text-align: right;">0.02796</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">95.93%</td>
+<td style="text-align: right;">95.94%</td>
+<td style="text-align: right;">0.9588</td>
+<td style="text-align: right;">0.9593</td>
+<td style="text-align: right;">0.9902</td>
+<td style="text-align: right;">0.9916</td>
+<td style="text-align: right;">0.03108</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">95.92%</td>
+<td style="text-align: right;">95.94%</td>
+<td style="text-align: right;">0.9587</td>
+<td style="text-align: right;">0.9592</td>
+<td style="text-align: right;">0.9900</td>
+<td style="text-align: right;">0.9915</td>
+<td style="text-align: right;">0.03126</td>
+</tr>
+</tbody>
+</table></div>
+<h3>验证集 · 13,015 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">80.13%</td>
+<td style="text-align: right;">79.77%</td>
+<td style="text-align: right;">0.7757</td>
+<td style="text-align: right;">0.7987</td>
+<td style="text-align: right;">0.8581</td>
+<td style="text-align: right;">0.8675</td>
+<td style="text-align: right;">0.14924</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">62.35%</td>
+<td style="text-align: right;">63.83%</td>
+<td style="text-align: right;">0.7064</td>
+<td style="text-align: right;">0.5909</td>
+<td style="text-align: right;">0.5577</td>
+<td style="text-align: right;">0.6383</td>
+<td style="text-align: right;">0.37649</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">91.33%</td>
+<td style="text-align: right;">91.37%</td>
+<td style="text-align: right;">0.9101</td>
+<td style="text-align: right;">0.9132</td>
+<td style="text-align: right;">0.9559</td>
+<td style="text-align: right;">0.9643</td>
+<td style="text-align: right;">0.06728</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.39%</td>
+<td style="text-align: right;">91.40%</td>
+<td style="text-align: right;">0.9102</td>
+<td style="text-align: right;">0.9137</td>
+<td style="text-align: right;">0.9566</td>
+<td style="text-align: right;">0.9648</td>
+<td style="text-align: right;">0.06701</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.49%</td>
+<td style="text-align: right;">91.51%</td>
+<td style="text-align: right;">0.9114</td>
+<td style="text-align: right;">0.9147</td>
+<td style="text-align: right;">0.9566</td>
+<td style="text-align: right;">0.9651</td>
+<td style="text-align: right;">0.06650</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.51%</td>
+<td style="text-align: right;">91.53%</td>
+<td style="text-align: right;">0.9116</td>
+<td style="text-align: right;">0.9150</td>
+<td style="text-align: right;">0.9565</td>
+<td style="text-align: right;">0.9651</td>
+<td style="text-align: right;">0.06669</td>
+</tr>
+</tbody>
+</table></div>
+<h3>验证集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">90.96%</td>
+<td style="text-align: right;">90.97%</td>
+<td style="text-align: right;">0.9056</td>
+<td style="text-align: right;">0.9095</td>
+<td style="text-align: right;">0.9480</td>
+<td style="text-align: right;">0.9584</td>
+<td style="text-align: right;">0.07335</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">91.24%</td>
+<td style="text-align: right;">91.26%</td>
+<td style="text-align: right;">0.9088</td>
+<td style="text-align: right;">0.9123</td>
+<td style="text-align: right;">0.9511</td>
+<td style="text-align: right;">0.9611</td>
+<td style="text-align: right;">0.07136</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">91.00%</td>
+<td style="text-align: right;">91.02%</td>
+<td style="text-align: right;">0.9064</td>
+<td style="text-align: right;">0.9098</td>
+<td style="text-align: right;">0.9510</td>
+<td style="text-align: right;">0.9614</td>
+<td style="text-align: right;">0.07137</td>
+</tr>
+</tbody>
+</table></div>
+<h3>测试集 · 12,462 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">79.80%</td>
+<td style="text-align: right;">79.57%</td>
+<td style="text-align: right;">0.7762</td>
+<td style="text-align: right;">0.7961</td>
+<td style="text-align: right;">0.8538</td>
+<td style="text-align: right;">0.8631</td>
+<td style="text-align: right;">0.15206</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">61.41%</td>
+<td style="text-align: right;">62.48%</td>
+<td style="text-align: right;">0.7051</td>
+<td style="text-align: right;">0.5736</td>
+<td style="text-align: right;">0.5558</td>
+<td style="text-align: right;">0.6248</td>
+<td style="text-align: right;">0.38589</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">91.33%</td>
+<td style="text-align: right;">91.36%</td>
+<td style="text-align: right;">0.9115</td>
+<td style="text-align: right;">0.9132</td>
+<td style="text-align: right;">0.9589</td>
+<td style="text-align: right;">0.9663</td>
+<td style="text-align: right;">0.06603</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.41%</td>
+<td style="text-align: right;">91.44%</td>
+<td style="text-align: right;">0.9124</td>
+<td style="text-align: right;">0.9140</td>
+<td style="text-align: right;">0.9604</td>
+<td style="text-align: right;">0.9678</td>
+<td style="text-align: right;">0.06552</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.45%</td>
+<td style="text-align: right;">91.48%</td>
+<td style="text-align: right;">0.9129</td>
+<td style="text-align: right;">0.9144</td>
+<td style="text-align: right;">0.9600</td>
+<td style="text-align: right;">0.9678</td>
+<td style="text-align: right;">0.06530</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91.47%</td>
+<td style="text-align: right;">91.51%</td>
+<td style="text-align: right;">0.9131</td>
+<td style="text-align: right;">0.9147</td>
+<td style="text-align: right;">0.9607</td>
+<td style="text-align: right;">0.9681</td>
+<td style="text-align: right;">0.06512</td>
+</tr>
+</tbody>
+</table></div>
+<h3>测试集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">90.95%</td>
+<td style="text-align: right;">90.98%</td>
+<td style="text-align: right;">0.9075</td>
+<td style="text-align: right;">0.9094</td>
+<td style="text-align: right;">0.9522</td>
+<td style="text-align: right;">0.9622</td>
+<td style="text-align: right;">0.07098</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">91.13%</td>
+<td style="text-align: right;">91.16%</td>
+<td style="text-align: right;">0.9094</td>
+<td style="text-align: right;">0.9112</td>
+<td style="text-align: right;">0.9543</td>
+<td style="text-align: right;">0.9638</td>
+<td style="text-align: right;">0.06962</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">91.14%</td>
+<td style="text-align: right;">91.18%</td>
+<td style="text-align: right;">0.9097</td>
+<td style="text-align: right;">0.9114</td>
+<td style="text-align: right;">0.9549</td>
+<td style="text-align: right;">0.9644</td>
+<td style="text-align: right;">0.06894</td>
+</tr>
+</tbody>
+</table></div>
+<h3>原始磁序的二分类判对数 · 验证最佳权重，测试集</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">FM 判正</th>
+<th style="text-align: right;">FiM 判正</th>
+<th style="text-align: right;">AFM 判负</th>
+<th style="text-align: right;">NM 判负</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">漏报</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">3,503/5,021</td>
+<td style="text-align: right;">863/1,008</td>
+<td style="text-align: right;">45/334</td>
+<td style="text-align: right;">5,534/6,099</td>
+<td style="text-align: right;">854</td>
+<td style="text-align: right;">1,663</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">4,758/5,021</td>
+<td style="text-align: right;">990/1,008</td>
+<td style="text-align: right;">2/334</td>
+<td style="text-align: right;">1,903/6,099</td>
+<td style="text-align: right;">4,528</td>
+<td style="text-align: right;">281</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">4,597/5,021</td>
+<td style="text-align: right;">971/1,008</td>
+<td style="text-align: right;">62/334</td>
+<td style="text-align: right;">5,751/6,099</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">461</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">4,609/5,021</td>
+<td style="text-align: right;">968/1,008</td>
+<td style="text-align: right;">71/334</td>
+<td style="text-align: right;">5,743/6,099</td>
+<td style="text-align: right;">619</td>
+<td style="text-align: right;">452</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">4,616/5,021</td>
+<td style="text-align: right;">970/1,008</td>
+<td style="text-align: right;">67/334</td>
+<td style="text-align: right;">5,743/6,099</td>
+<td style="text-align: right;">623</td>
+<td style="text-align: right;">443</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">4,618/5,021</td>
+<td style="text-align: right;">969/1,008</td>
+<td style="text-align: right;">72/334</td>
+<td style="text-align: right;">5,740/6,099</td>
+<td style="text-align: right;">621</td>
+<td style="text-align: right;">442</td>
+</tr>
+</tbody>
+</table></div>
+<h3>同一测试集上的建图与权重对照</h3>
+<p>对同一座晶体只改变表示方式，模型应给出相同判断。对原子逆序、原点平移、扩胞与转原胞四项操作，按材料编号统计至少一次跨过 0.50 的晶体数，以及正类概率最大变化超过 1 个百分点的晶体数。每一座最多计一次。FM 与 FiM 应判正，AFM 与 NM 应判负。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">FM 判对</th>
+<th style="text-align: right;">FiM 判对</th>
+<th style="text-align: right;">AFM 判对</th>
+<th style="text-align: right;">NM 判对</th>
+<th style="text-align: right;">改写后翻转</th>
+<th style="text-align: right;">变化超过 1 个百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>此前的建图与权重</td>
+<td style="text-align: right;">90.96%</td>
+<td style="text-align: right;">4,628/5,021</td>
+<td style="text-align: right;">982/1,008</td>
+<td style="text-align: right;">11/334</td>
+<td style="text-align: right;">5,706/6,099</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">3,216</td>
+</tr>
+<tr>
+<td>周期图与新权重</td>
+<td style="text-align: right;">91.36%</td>
+<td style="text-align: right;">4,597/5,021</td>
+<td style="text-align: right;">971/1,008</td>
+<td style="text-align: right;">62/334</td>
+<td style="text-align: right;">5,751/6,099</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一测试集上，359 座从错误改为正确，305 座从正确变为错误。新模型多判对 51 座 AFM，仍有 272 座 AFM 被判成正类。FM 和 FiM 的判对数均下降。等价表示的一致性明显改善，但区分反铁磁仍有困难。两次训练使用的并行卡数不同，也只各训练一次，不能把分类变化全部归于建图。</p>
+<p>第 20 轮 A续、B1、B2 的全结构测试平衡准确率分别为 90.98%、91.16%、91.18%。在同时含正负标签的 294 个最简配比组内，正例得分高于负例的平均比例分别为 72.08%、72.02%、71.23%。组内遍历所有正负记录对，得分相同计一半，再让每个配比组等权。相同配比可能包括近似重复的晶体，这一结果本身无法确定影响判断的具体结构差异。</p>
+<h3>将原始 DOS 换为处理后的 DOS，分类是否改善？</h3>
+<p>对同一批测试材料比较平衡准确率。每次重抽最简配比组，将同组内所有材料一起带入计算，重复 2,000 次。正值表示 B2 较高。各组按相同轮数比较和按各自验证损失选择权重，回答的是两个不同问题。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较办法</th>
+<th>对照</th>
+<th style="text-align: right;">B2 减对照 / 百分点</th>
+<th style="text-align: right;">95% 区间 / 百分点</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 20 轮</td>
+<td>A续</td>
+<td style="text-align: right;">+0.200</td>
+<td style="text-align: right;">-0.067 至 +0.469</td>
+<td>包含零，方向未定</td>
+</tr>
+<tr>
+<td>第 20 轮</td>
+<td>B1</td>
+<td style="text-align: right;">+0.020</td>
+<td style="text-align: right;">-0.204 至 +0.247</td>
+<td>包含零，方向未定</td>
+</tr>
+<tr>
+<td>验证最佳</td>
+<td>A续</td>
+<td style="text-align: right;">+0.067</td>
+<td style="text-align: right;">-0.111 至 +0.243</td>
+<td>包含零，方向未定</td>
+</tr>
+<tr>
+<td>验证最佳</td>
+<td>B1</td>
+<td style="text-align: right;">+0.024</td>
+<td style="text-align: right;">-0.134 至 +0.184</td>
+<td>包含零，方向未定</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nn-sub">二　相同的结构与 DOS 配对样本</h2>
+<p>共 32,147 条。所有模型按同一材料编号取交集。结构模型在本节的训练集成绩指配对子集上的表现。</p>
+<h3>训练集 · 25,706 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">82.28%</td>
+<td style="text-align: right;">78.81%</td>
+<td style="text-align: right;">0.7260</td>
+<td style="text-align: right;">0.7975</td>
+<td style="text-align: right;">0.8089</td>
+<td style="text-align: right;">0.8721</td>
+<td style="text-align: right;">0.13617</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">50.61%</td>
+<td style="text-align: right;">60.79%</td>
+<td style="text-align: right;">0.5712</td>
+<td style="text-align: right;">0.4944</td>
+<td style="text-align: right;">0.4061</td>
+<td style="text-align: right;">0.6079</td>
+<td style="text-align: right;">0.49393</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">96.56%</td>
+<td style="text-align: right;">96.41%</td>
+<td style="text-align: right;">0.9510</td>
+<td style="text-align: right;">0.9622</td>
+<td style="text-align: right;">0.9894</td>
+<td style="text-align: right;">0.9943</td>
+<td style="text-align: right;">0.02698</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.34%</td>
+<td style="text-align: right;">97.13%</td>
+<td style="text-align: right;">0.9620</td>
+<td style="text-align: right;">0.9708</td>
+<td style="text-align: right;">0.9929</td>
+<td style="text-align: right;">0.9962</td>
+<td style="text-align: right;">0.02098</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.27%</td>
+<td style="text-align: right;">97.04%</td>
+<td style="text-align: right;">0.9609</td>
+<td style="text-align: right;">0.9700</td>
+<td style="text-align: right;">0.9919</td>
+<td style="text-align: right;">0.9958</td>
+<td style="text-align: right;">0.02194</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.22%</td>
+<td style="text-align: right;">97.01%</td>
+<td style="text-align: right;">0.9603</td>
+<td style="text-align: right;">0.9695</td>
+<td style="text-align: right;">0.9921</td>
+<td style="text-align: right;">0.9958</td>
+<td style="text-align: right;">0.02189</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.85%</td>
+<td style="text-align: right;">97.93%</td>
+<td style="text-align: right;">0.9695</td>
+<td style="text-align: right;">0.9765</td>
+<td style="text-align: right;">0.9936</td>
+<td style="text-align: right;">0.9968</td>
+<td style="text-align: right;">0.01859</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.87%</td>
+<td style="text-align: right;">97.95%</td>
+<td style="text-align: right;">0.9699</td>
+<td style="text-align: right;">0.9767</td>
+<td style="text-align: right;">0.9937</td>
+<td style="text-align: right;">0.9969</td>
+<td style="text-align: right;">0.01844</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">97.41%</td>
+<td style="text-align: right;">97.45%</td>
+<td style="text-align: right;">0.9634</td>
+<td style="text-align: right;">0.9717</td>
+<td style="text-align: right;">0.9923</td>
+<td style="text-align: right;">0.9961</td>
+<td style="text-align: right;">0.02138</td>
+</tr>
+</tbody>
+</table></div>
+<h3>训练集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">98.44%</td>
+<td style="text-align: right;">98.34%</td>
+<td style="text-align: right;">0.9777</td>
+<td style="text-align: right;">0.9829</td>
+<td style="text-align: right;">0.9974</td>
+<td style="text-align: right;">0.9987</td>
+<td style="text-align: right;">0.01238</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">98.10%</td>
+<td style="text-align: right;">97.99%</td>
+<td style="text-align: right;">0.9729</td>
+<td style="text-align: right;">0.9791</td>
+<td style="text-align: right;">0.9962</td>
+<td style="text-align: right;">0.9981</td>
+<td style="text-align: right;">0.01486</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">98.06%</td>
+<td style="text-align: right;">97.94%</td>
+<td style="text-align: right;">0.9722</td>
+<td style="text-align: right;">0.9787</td>
+<td style="text-align: right;">0.9960</td>
+<td style="text-align: right;">0.9979</td>
+<td style="text-align: right;">0.01512</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">99.30%</td>
+<td style="text-align: right;">99.40%</td>
+<td style="text-align: right;">0.9901</td>
+<td style="text-align: right;">0.9924</td>
+<td style="text-align: right;">0.9996</td>
+<td style="text-align: right;">0.9998</td>
+<td style="text-align: right;">0.00528</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">99.31%</td>
+<td style="text-align: right;">99.42%</td>
+<td style="text-align: right;">0.9902</td>
+<td style="text-align: right;">0.9924</td>
+<td style="text-align: right;">0.9997</td>
+<td style="text-align: right;">0.9998</td>
+<td style="text-align: right;">0.00497</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">99.20%</td>
+<td style="text-align: right;">99.33%</td>
+<td style="text-align: right;">0.9887</td>
+<td style="text-align: right;">0.9913</td>
+<td style="text-align: right;">0.9996</td>
+<td style="text-align: right;">0.9998</td>
+<td style="text-align: right;">0.00608</td>
+</tr>
+</tbody>
+</table></div>
+<h3>验证集 · 3,253 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">83.12%</td>
+<td style="text-align: right;">79.34%</td>
+<td style="text-align: right;">0.7321</td>
+<td style="text-align: right;">0.8044</td>
+<td style="text-align: right;">0.8140</td>
+<td style="text-align: right;">0.8732</td>
+<td style="text-align: right;">0.13248</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">51.61%</td>
+<td style="text-align: right;">62.26%</td>
+<td style="text-align: right;">0.5762</td>
+<td style="text-align: right;">0.5062</td>
+<td style="text-align: right;">0.4088</td>
+<td style="text-align: right;">0.6226</td>
+<td style="text-align: right;">0.48386</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">93.18%</td>
+<td style="text-align: right;">92.62%</td>
+<td style="text-align: right;">0.9012</td>
+<td style="text-align: right;">0.9245</td>
+<td style="text-align: right;">0.9598</td>
+<td style="text-align: right;">0.9759</td>
+<td style="text-align: right;">0.05188</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.61%</td>
+<td style="text-align: right;">92.88%</td>
+<td style="text-align: right;">0.9066</td>
+<td style="text-align: right;">0.9290</td>
+<td style="text-align: right;">0.9634</td>
+<td style="text-align: right;">0.9781</td>
+<td style="text-align: right;">0.04979</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.54%</td>
+<td style="text-align: right;">92.77%</td>
+<td style="text-align: right;">0.9055</td>
+<td style="text-align: right;">0.9282</td>
+<td style="text-align: right;">0.9620</td>
+<td style="text-align: right;">0.9776</td>
+<td style="text-align: right;">0.04986</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.64%</td>
+<td style="text-align: right;">92.92%</td>
+<td style="text-align: right;">0.9070</td>
+<td style="text-align: right;">0.9293</td>
+<td style="text-align: right;">0.9627</td>
+<td style="text-align: right;">0.9780</td>
+<td style="text-align: right;">0.04973</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.73%</td>
+<td style="text-align: right;">93.34%</td>
+<td style="text-align: right;">0.9096</td>
+<td style="text-align: right;">0.9308</td>
+<td style="text-align: right;">0.9637</td>
+<td style="text-align: right;">0.9774</td>
+<td style="text-align: right;">0.05100</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.76%</td>
+<td style="text-align: right;">93.38%</td>
+<td style="text-align: right;">0.9101</td>
+<td style="text-align: right;">0.9311</td>
+<td style="text-align: right;">0.9640</td>
+<td style="text-align: right;">0.9777</td>
+<td style="text-align: right;">0.05070</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.85%</td>
+<td style="text-align: right;">93.43%</td>
+<td style="text-align: right;">0.9112</td>
+<td style="text-align: right;">0.9321</td>
+<td style="text-align: right;">0.9652</td>
+<td style="text-align: right;">0.9795</td>
+<td style="text-align: right;">0.04890</td>
+</tr>
+</tbody>
+</table></div>
+<h3>验证集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">92.62%</td>
+<td style="text-align: right;">91.79%</td>
+<td style="text-align: right;">0.8922</td>
+<td style="text-align: right;">0.9181</td>
+<td style="text-align: right;">0.9498</td>
+<td style="text-align: right;">0.9695</td>
+<td style="text-align: right;">0.05879</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.05%</td>
+<td style="text-align: right;">92.37%</td>
+<td style="text-align: right;">0.8989</td>
+<td style="text-align: right;">0.9230</td>
+<td style="text-align: right;">0.9530</td>
+<td style="text-align: right;">0.9731</td>
+<td style="text-align: right;">0.05613</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.08%</td>
+<td style="text-align: right;">92.44%</td>
+<td style="text-align: right;">0.8995</td>
+<td style="text-align: right;">0.9234</td>
+<td style="text-align: right;">0.9546</td>
+<td style="text-align: right;">0.9737</td>
+<td style="text-align: right;">0.05655</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.30%</td>
+<td style="text-align: right;">92.86%</td>
+<td style="text-align: right;">0.9034</td>
+<td style="text-align: right;">0.9260</td>
+<td style="text-align: right;">0.9579</td>
+<td style="text-align: right;">0.9738</td>
+<td style="text-align: right;">0.05843</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.33%</td>
+<td style="text-align: right;">92.93%</td>
+<td style="text-align: right;">0.9039</td>
+<td style="text-align: right;">0.9264</td>
+<td style="text-align: right;">0.9607</td>
+<td style="text-align: right;">0.9759</td>
+<td style="text-align: right;">0.05680</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.54%</td>
+<td style="text-align: right;">93.33%</td>
+<td style="text-align: right;">0.9077</td>
+<td style="text-align: right;">0.9290</td>
+<td style="text-align: right;">0.9610</td>
+<td style="text-align: right;">0.9776</td>
+<td style="text-align: right;">0.05547</td>
+</tr>
+</tbody>
+</table></div>
+<h3>测试集 · 3,188 条，按最低验证损失选权重</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">逻辑回归</td>
+<td style="text-align: right;">82.34%</td>
+<td style="text-align: right;">78.53%</td>
+<td style="text-align: right;">0.7236</td>
+<td style="text-align: right;">0.7969</td>
+<td style="text-align: right;">0.8274</td>
+<td style="text-align: right;">0.8819</td>
+<td style="text-align: right;">0.13124</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">规则</td>
+<td style="text-align: right;">52.95%</td>
+<td style="text-align: right;">62.56%</td>
+<td style="text-align: right;">0.5875</td>
+<td style="text-align: right;">0.5200</td>
+<td style="text-align: right;">0.4214</td>
+<td style="text-align: right;">0.6256</td>
+<td style="text-align: right;">0.47051</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">93.79%</td>
+<td style="text-align: right;">92.97%</td>
+<td style="text-align: right;">0.9110</td>
+<td style="text-align: right;">0.9316</td>
+<td style="text-align: right;">0.9592</td>
+<td style="text-align: right;">0.9729</td>
+<td style="text-align: right;">0.04978</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.07%</td>
+<td style="text-align: right;">93.31%</td>
+<td style="text-align: right;">0.9151</td>
+<td style="text-align: right;">0.9348</td>
+<td style="text-align: right;">0.9616</td>
+<td style="text-align: right;">0.9759</td>
+<td style="text-align: right;">0.04698</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.10%</td>
+<td style="text-align: right;">93.34%</td>
+<td style="text-align: right;">0.9155</td>
+<td style="text-align: right;">0.9351</td>
+<td style="text-align: right;">0.9616</td>
+<td style="text-align: right;">0.9756</td>
+<td style="text-align: right;">0.04672</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.13%</td>
+<td style="text-align: right;">93.40%</td>
+<td style="text-align: right;">0.9161</td>
+<td style="text-align: right;">0.9355</td>
+<td style="text-align: right;">0.9628</td>
+<td style="text-align: right;">0.9760</td>
+<td style="text-align: right;">0.04628</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.79%</td>
+<td style="text-align: right;">93.34%</td>
+<td style="text-align: right;">0.9124</td>
+<td style="text-align: right;">0.9321</td>
+<td style="text-align: right;">0.9604</td>
+<td style="text-align: right;">0.9770</td>
+<td style="text-align: right;">0.04767</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93.85%</td>
+<td style="text-align: right;">93.43%</td>
+<td style="text-align: right;">0.9134</td>
+<td style="text-align: right;">0.9329</td>
+<td style="text-align: right;">0.9608</td>
+<td style="text-align: right;">0.9773</td>
+<td style="text-align: right;">0.04734</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">94.20%</td>
+<td style="text-align: right;">93.71%</td>
+<td style="text-align: right;">0.9179</td>
+<td style="text-align: right;">0.9365</td>
+<td style="text-align: right;">0.9634</td>
+<td style="text-align: right;">0.9783</td>
+<td style="text-align: right;">0.04597</td>
+</tr>
+</tbody>
+</table></div>
+<h3>测试集 · 第 20 轮</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">正类 F1</th>
+<th style="text-align: right;">宏 F1</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">ROC AUC</th>
+<th style="text-align: right;">Brier ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.29%</td>
+<td style="text-align: right;">92.52%</td>
+<td style="text-align: right;">0.9042</td>
+<td style="text-align: right;">0.9263</td>
+<td style="text-align: right;">0.9486</td>
+<td style="text-align: right;">0.9681</td>
+<td style="text-align: right;">0.05405</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.35%</td>
+<td style="text-align: right;">92.65%</td>
+<td style="text-align: right;">0.9054</td>
+<td style="text-align: right;">0.9270</td>
+<td style="text-align: right;">0.9517</td>
+<td style="text-align: right;">0.9706</td>
+<td style="text-align: right;">0.05332</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.29%</td>
+<td style="text-align: right;">92.54%</td>
+<td style="text-align: right;">0.9043</td>
+<td style="text-align: right;">0.9263</td>
+<td style="text-align: right;">0.9531</td>
+<td style="text-align: right;">0.9724</td>
+<td style="text-align: right;">0.05289</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">94.01%</td>
+<td style="text-align: right;">93.45%</td>
+<td style="text-align: right;">0.9150</td>
+<td style="text-align: right;">0.9344</td>
+<td style="text-align: right;">0.9500</td>
+<td style="text-align: right;">0.9707</td>
+<td style="text-align: right;">0.05289</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">94.29%</td>
+<td style="text-align: right;">93.72%</td>
+<td style="text-align: right;">0.9189</td>
+<td style="text-align: right;">0.9374</td>
+<td style="text-align: right;">0.9554</td>
+<td style="text-align: right;">0.9738</td>
+<td style="text-align: right;">0.05001</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">93.95%</td>
+<td style="text-align: right;">93.58%</td>
+<td style="text-align: right;">0.9149</td>
+<td style="text-align: right;">0.9339</td>
+<td style="text-align: right;">0.9543</td>
+<td style="text-align: right;">0.9753</td>
+<td style="text-align: right;">0.05088</td>
+</tr>
+</tbody>
+</table></div>
+<h3>原始磁序的二分类判对数 · 验证最佳权重，测试集</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">FM 判正</th>
+<th style="text-align: right;">FiM 判正</th>
+<th style="text-align: right;">AFM 判负</th>
+<th style="text-align: right;">NM 判负</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">漏报</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅成分</td>
+<td style="text-align: right;">554/906</td>
+<td style="text-align: right;">183/217</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">1,886/2,060</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">386</td>
+</tr>
+<tr>
+<td>有中心即判正</td>
+<td style="text-align: right;">857/906</td>
+<td style="text-align: right;">211/217</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">620/2,060</td>
+<td style="text-align: right;">1,445</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">803/906</td>
+<td style="text-align: right;">210/217</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1,976/2,060</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr>
+<td>A续</td>
+<td style="text-align: right;">809/906</td>
+<td style="text-align: right;">210/217</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1,979/2,060</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>B1</td>
+<td style="text-align: right;">809/906</td>
+<td style="text-align: right;">210/217</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1,980/2,060</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align: right;">811/906</td>
+<td style="text-align: right;">210/217</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1,979/2,060</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td>C0</td>
+<td style="text-align: right;">820/906</td>
+<td style="text-align: right;">211/217</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1,959/2,060</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr>
+<td>C1</td>
+<td style="text-align: right;">822/906</td>
+<td style="text-align: right;">211/217</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1,959/2,060</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right;">823/906</td>
+<td style="text-align: right;">211/217</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1,969/2,060</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">89</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nn-conclusion">三　如何解读这些结果</h2>
+<p><strong>个体 DOS 的作用。</strong> C0、C1、C2 的最低验证损失分别出现在第 1、1、1 轮。C0 和 C1 分别判对 1,031 和 1,033 条正例，误报分别为 106 和 106 条。正类概率误差 Brier 分别为 0.04767 和 0.04734，后者减前者为 -0.000338。按 2,716 个测试配比组重采样 2,000 次，95% 区间为 -0.000508 至 -0.000172。Brier 越低越好。Brier 差的区间全部低于零。这些对照只能检验输入整条实算 DOS 对本任务的作用，无法确定模型使用了哪些能区。</p>
+<p><strong>固定训练时长。</strong> 两组均取第 20 轮时，C1 相对 C0 改对 19 条、改错 10 条，正确数变化 +9 条。平衡准确率变化 +0.279 个百分点，配比组重采样的 95% 区间为 -0.066 至 +0.644 个百分点。该项用于排查训练时长影响，不根据测试成绩另选权重。</p>
+<p><strong>同时更新结构编码器。</strong> C2 相对 C1 改对 33 条、改错 22 条，正确数变化 +11 条。平衡准确率变化 +0.287 个百分点，配比组重采样的 95% 区间为 -0.189 至 +0.768 个百分点。平衡准确率差的区间包含零，无法确认差异方向。</p>
+<p><strong>适用范围。</strong> 配对测试集的 2,065 条负例中只有 5 条 AFM，不能把判别正类与 NM 的结果推广为识别反铁磁排列的能力。每组采用一个训练种子，重采样区间只反映配比组抽样波动。A续与 C 组的训练数据覆盖和分类层也有差异。</p><p><a href="#mcgcnn-readout">进入实验一 · 逐层检测结构与磁性信息</a></p>
