@@ -336,6 +336,197 @@
     ]
   },
   {
+    "id": "mcgcnn-periodic",
+    "title": "周期建图修复 · 同一晶体的等价性检验",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-periodic.html"
+    ]
+  },
+  {
+    "id": "mcgcnn-readout",
+    "title": "实验一 · 逐层读出晶体结构与磁性信息",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-readout.html"
+    ]
+  },
+  {
+    "id": "mcgcnn-interventions",
+    "title": "实验二 · 哪些原子和近邻连接会改变磁性判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-interventions.html"
+    ]
+  },
+  {
+    "id": "mcgcnn-motifs",
+    "title": "实验二专题 · 桥联、配位与磁性判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-motifs.html"
+    ]
+  },
+  {
+    "id": "mcgcnn-polymorphs",
+    "title": "实验三 · 固定成分，比较不同晶型的磁性判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-polymorphs.html"
+    ]
+  },
+  {
+    "id": "mcgcnn-models",
+    "title": "模型对照 · 七组权重的训练与评估",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/mcgcnn-models.html"
+    ]
+  },
+  {
+    "id": "alignn-comparison",
+    "title": "跨模型实验零 · ALIGNN 与 mCGCNN 的共同误判",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-comparison.html"
+    ]
+  },
+  {
+    "id": "alignn-layers",
+    "title": "跨模型实验一 · 逐层读出磁性和局域几何",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-layers.html"
+    ]
+  },
+  {
+    "id": "alignn-moment",
+    "title": "跨模型实验一专题 · 磁矩读出与同配比晶型排序",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-moment.html"
+    ]
+  },
+  {
+    "id": "alignn-paths",
+    "title": "跨模型实验二 · 哪些原子和连接改变判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-paths.html"
+    ]
+  },
+  {
+    "id": "alignn-geometry",
+    "title": "跨模型实验二 · 键角、键长与局域敏感位置",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-geometry.html"
+    ]
+  },
+  {
+    "id": "alignn-polymorphs",
+    "title": "跨模型实验三 · 同配比晶型与氧配位",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-polymorphs.html"
+    ]
+  },
+  {
+    "id": "alignn-supervision",
+    "title": "跨模型实验四 · DOS 监督改变了哪些磁序的判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-supervision.html"
+    ]
+  },
+  {
+    "id": "alignn-electronic",
+    "title": "跨模型实验四 · DOS 监督与内部表示",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-electronic.html"
+    ]
+  },
+  {
+    "id": "alignn-dos",
+    "title": "跨模型实验五 · 个体 DOS 能多判对多少",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-dos.html"
+    ]
+  },
+  {
+    "id": "alignn-energy",
+    "title": "跨模型实验六 · 近费米能区与判断收益",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-energy.html"
+    ]
+  },
+  {
+    "id": "alignn-coupled",
+    "title": "跨模型实验七 · DOS 如何影响结构判断",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-coupled.html"
+    ]
+  },
+  {
+    "id": "alignn-bridges",
+    "title": "跨模型专题 · 140 条同向桥与 8 条反向桥",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-bridges.html"
+    ]
+  },
+  {
+    "id": "alignn-fe-co",
+    "title": "元素专题 · 铁与钴的结构规律和经验公式",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/alignn-fe-co.html"
+    ]
+  },
+  {
+    "id": "fe-co-threshold",
+    "title": "阈值分析 · 铁与钴的正负类判对率",
+    "group": "神经网络可解释性分析",
+    "legacy": true,
+    "source": "content/structure-analysis/fe-co-threshold.html"
+  },
+  {
+    "id": "fe-co-moments",
+    "title": "体积磁矩 · FM 与 FiM 分组公式和拟合图",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/fe-co-moments.html"
+    ]
+  },
+  {
+    "id": "co-moment",
+    "title": "Co 磁矩 · 价态、配位与磁矩抵消",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/co-moment.html"
+    ]
+  },
+  {
+    "id": "fe-co-transfer",
+    "title": "Fe 与 Co 体积磁矩 · 公式推导与验证",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/fe-co-transfer.html"
+    ]
+  },
+  {
+    "id": "fe-co-coexistence",
+    "title": "Fe–Co 共存晶体 · 体积磁矩公式迁移",
+    "group": "神经网络可解释性分析",
+    "sections": [
+      "content/structure-analysis/fe-co-coexistence.html"
+    ]
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
