@@ -39,7 +39,6 @@
       if (stage) {
         stageSection = document.createElement('details');
         stageSection.className = 'nav-stage';
-        stageSection.open = !stage.startsWith('归档 · ');
         const heading = document.createElement('summary');
         heading.className = 'nav-stage-title';
         heading.textContent = stage;
@@ -51,7 +50,6 @@
       group = chapter.group;
       groupSection = document.createElement('details');
       groupSection.className = 'nav-module';
-      groupSection.open = ['整体框架', '模型 3 · WyFormer + DiffCSP++', '筛选与评分'].includes(group);
       groupSection.setAttribute('aria-label', group);
       const heading = document.createElement('summary');
       heading.className = 'nav-group';
