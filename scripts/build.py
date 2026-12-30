@@ -51,7 +51,11 @@ class Dependencies(HTMLParser):
         self.paths.extend(v for k, v in attrs if k in ('src', 'href') and v)
 
 
-def build():
+def build(studio=False):
+    if studio:
+        from studio_assets import check_studio, pack_study
+        if DIST == PROJECT.parent or DIST == PROJECT or DIST.is_relative_to(PROJECT / "data"):
+            raise ValueError("Choose a separate output directory for the Studio build")
     forbidden = [str(p.relative_to(DIST)) for p in DIST.rglob('*')
                  if p.is_file() and p.suffix.lower() in TRAINING_SUFFIXES]
     if forbidden:
@@ -83,9 +87,10 @@ def build():
             content = {'legacy': False, 'html': body}
         chapter_id = chapter['id']
         path = f'chapters/{chapter_id}.js'
+        payload = (pack_study(content, DIST) if studio and chapter_id == 'moment-laws-2-expanded'
+                   else json.dumps(content, ensure_ascii=False))
         version = write_script(
-            DIST / path, 'window.REPORT_CONTENT[' + json.dumps(chapter_id) + ']=' +
-            json.dumps(content, ensure_ascii=False) + ';\n')
+            DIST / path, 'window.REPORT_CONTENT[' + json.dumps(chapter_id) + ']=' + payload + ';\n')
         manifest.append(dict(id=chapter_id, title=chapter['title'], group=chapter['group'],
                              stage=STAGES_BY_GROUP.get(chapter['group']), script=f'{path}?v={version}'))
     manifest_version = write_script(DIST / 'manifest.js',
@@ -123,11 +128,15 @@ def build():
     if problems:
         raise ValueError(f'Unresolved local links: {problems}')
     # Publish exclusively inside DOS实验报告; do not recreate obsolete root entries.
+    if studio:
+        check_studio(DIST)
     print(f'Built {len(chapters)} chapters; all local references resolved. No archive created.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=DIST)
-    DIST = parser.parse_args().output.resolve()
-    build()
+    parser.add_argument('--studio', action='store_true', help='Pack large files for ModelScope')
+    args = parser.parse_args()
+    DIST = args.output.resolve()
+    build(studio=args.studio)

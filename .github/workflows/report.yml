@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: 构建并检查本地引用
-        run: python scripts/build.py --output dist
+        run: python scripts/build.py --output dist --studio
   publish:
     name: 发布到魔搭
     if: github.repository == 'wustwyh/magnet-dos-report' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.MODELSCOPE_PUBLISH_ENABLED == 'true'
@@ -39,7 +39,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: 构建正式报告
-        run: python scripts/build.py --output dist
+        run: python scripts/build.py --output dist --studio
       - name: 安装魔搭客户端
         run: python -m pip install modelscope-hub==0.7.1
       - name: 提交静态报告并触发部署
