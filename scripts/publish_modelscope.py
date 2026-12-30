@@ -121,6 +121,13 @@ def main():
         print('Static Studio and authenticated Git dry-run passed; no report files uploaded.')
         return
     remote_url='https://www.modelscope.cn/studios/'+REPO+'.git'
+    def clone_metadata(directory):
+        # Keep unrelated reports in the index without downloading the whole Studio.
+        git(['clone','--filter=blob:none','--no-checkout','--depth','1',remote_url,str(directory)])
+        git(['read-tree','HEAD'],directory)
+        config = git(['ls-tree','--name-only','HEAD','--','.gitattributes','.gitignore'],directory)
+        if config:
+            git(['checkout-index','--',*config.splitlines()],directory)
     cached=args.reuse_checkout
     if cached is None:
         for candidate in sorted(run.glob('publish-git-*'), reverse=True):
@@ -135,6 +142,8 @@ def main():
         try:
             status(status='uploading',files=len(manifest),attempt=attempt)
             clone=run/('publish-git-'+datetime.now().strftime('%Y%m%d-%H%M%S')+f'-{attempt}')
+            if cached and any((cached/'.git/objects/pack').glob('*.promisor')):
+                cached=None
             if cached:
                 cached_branch=git(['branch','--show-current'],cached)
                 if not cached_branch or git(['remote','get-url','origin'],cached)!=remote_url:
@@ -144,9 +153,9 @@ def main():
                     git(['clone','--local','--no-hardlinks','--branch',cached_branch,str(cached.resolve()),str(clone)])
                     git(['remote','set-url','origin',remote_url],clone)
                 else:
-                    git(['clone','--depth','1',remote_url,str(clone)])
+                    clone_metadata(clone)
             else:
-                git(['clone','--depth','1',remote_url,str(clone)])
+                clone_metadata(clone)
             branch=git(['branch','--show-current'],clone)
             for item in manifest:
                 destination=clone/item['path']
@@ -157,10 +166,15 @@ def main():
             git(['add','--',*[m['path'] for m in manifest]],clone)
             if retired:
                 git(['rm','--ignore-unmatch','--',*retired],clone)
-            if git(['diff','--cached','--name-only'],clone):
-                git(['-c','user.name=DOS report update','-c','user.email=reports@localhost',
-                     'commit','-m','Update experimental result visualizations'],clone)
-                git(['push','origin','HEAD:'+branch],clone)
+            if git(['diff','--cached','--no-renames','--name-only'],clone):
+                # Only unchanged entries may be missing locally. The fresh index
+                # contains HEAD and the whitelisted rendered files staged above.
+                parent=git(['rev-parse','HEAD'],clone)
+                tree=git(['write-tree','--missing-ok'],clone)
+                new_head=git(['-c','user.name=DOS report update','-c','user.email=reports@localhost',
+                              'commit-tree',tree,'-p',parent,'-m','Update experimental result visualizations'],clone)
+                git(['update-ref','HEAD',new_head,parent],clone)
+                git(['-c','http.postBuffer=67108864','push','--no-thin','origin','HEAD:'+branch],clone)
             commit=git(['rev-parse','HEAD'],clone)
             remote_commit=git(['ls-remote','origin','refs/heads/'+branch],clone).split()[0]
             if commit!=remote_commit:
