@@ -1,0 +1,76 @@
+<style>
+.magd { max-width: 1030px; margin-inline:auto; line-height:1.85; font-variant-numeric:tabular-nums; color:#1b303a; }
+.magd ::selection {background:#d4ede8;color:#142d31}
+.magd h1 {font-size:clamp(26px,3vw,36px);margin-bottom:15px;line-height:1.38;text-wrap:balance}
+.magd h2 {border:0;padding:0;margin:2.1em 0 .65em;line-height:1.45;text-wrap:pretty}
+.magd h3 {margin-top:1.7em;font-size:18px}
+.magd p,.magd li {max-width:56em;margin-block: .75em; text-wrap:pretty}
+.magd code {font: .92em Consolas, monospace; color:#184664; overflow-wrap:anywhere; background:#f2f6f7; padding:1px 3px}
+.magd .lead {font-size:clamp(16px,1.35vw,18px);line-height:1.85}
+.magd a {color:#075e96;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#8bafc5}
+.magd a:hover,.magd summary:hover {color:#07543f;text-decoration-color:currentColor}
+.magd :focus-visible {outline:2px solid #087759;outline-offset:3px}
+.magd .readline {display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:16px 0 24px; padding:11px 0;border-block:1px solid #d5e0e5;font-size:15px}
+.magd .readline a:last-child {margin-inline-start:auto}
+.magd .readline + h2 {margin-top:1.2em}
+.magd figure {margin:20px auto 26px}
+.magd .plots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,36px);margin:0 auto 12px;max-width:914px}
+.magd .plots img {width:100%;height:auto;display:block}
+.magd figcaption {max-width:63em; font-size:14px;line-height:1.8}
+.magd .eq {font:clamp(17px,1.55vw,20px)/1.85 "Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif;letter-spacing:0.008em;padding:13px 20px;margin:14px 0;background:#f3f7fa;border:0;color:#12364d;overflow-wrap:anywhere;word-break:normal;font-variant-numeric:tabular-nums}
+.magd .eq span {display:inline-block;max-width:100%;vertical-align:baseline}
+.magd .eq sub,.magd .eq sup {line-height:0;font-size:.73em}
+.magd .eq .carry {display:block;margin-left:1.85em}
+.magd .eq+.eq {margin-top:-14px;border-top:1px solid #d8e2e7}
+.magd .scroll{margin:14px 0;scrollbar-color:#95b6c8 #f0f5f7;scrollbar-width:thin}
+.magd table{font-variant-numeric:tabular-nums;font-size:15px;line-height:1.6}
+.magd th,.magd td{padding:10px 12px;white-space:normal;vertical-align:top}
+.magd .stats th:not(:first-child),.magd .stats td:not(:first-child){text-align:right}
+.magd .stats td,.magd .stats th:first-child{white-space:nowrap}
+.magd tr:last-child td{border-bottom-color:#b9ccd5}
+.magd tr.emph td{font-weight:600;background:#eff8f5;color:#095b46}
+.magd tr:hover td{background-color:#edf4f7}
+.magd .step th:first-child,.magd .step td:first-child {white-space:nowrap}
+.magd .step td:nth-child(2) {min-width:9em}
+.magd details {border-block:1px solid var(--line);margin:18px 0;padding:0 0 1px}
+.magd details+details {margin-top:-19px}
+.magd details[open] {padding-bottom:12px}
+.magd summary {cursor:pointer;font-size:15px;font-weight:650;color:#0c5d8f;padding:11px 0}
+.magd .terms {max-width:64em;font-size:15px}
+.magd .terms p{max-width:61em}
+.magd summary::marker {color:#1269a8}
+.magd .endref {margin:26px 0 0;padding:16px 0;border-top:1px solid #d5e0e5;font-size:14px;color:#49616d}
+.magd .notelist {padding-left:1.35em}
+.magd .caption {font-size:14px;color:#485e6b;line-height:1.75}
+@media(max-width:960px){.magd .stats td,.magd .stats th{font-size:14px;padding:8px}.magd .eq{padding:12px}}
+@media(max-width:640px){.magd .plots {grid-template-columns:1fr;gap:22px}.magd .readline a:last-child{margin-inline-start:0}.magd .eq .carry{margin-left:0}.magd table{font-size:14px}.magd h2{margin-top:1.8em}.magd .stats th{white-space:nowrap}.magd .scroll {overflow:auto}.magd .eq {font-size:16px}.magd td,.magd th {padding:8px}}
+@media print{.magd .readline {display:none}.magd .eq{break-inside:avoid}.magd .scroll{overflow:visible}.magd td,.magd th{font-size:11px;padding:5px}}
+.magd .mxrank {padding:10px 0 7px;max-width:890px;line-height:1.55;border-block:1px solid #d5e0e5;margin:20px 0 11px}
+.magd .mxrank>div{display:grid;grid-template-columns:minmax(14em,32%) 1fr 4.7em; align-items:center;gap:12px;padding:7px 0;font-size:15px}
+.magd .mxrank i{height:11px;background:#edf2f5;border-radius:2px;overflow:hidden}
+.magd .mxrank b{display:block;height:100%}
+.magd .mxrank strong{text-align:right;font-size:16px}
+.magd .mxrank small{color:#536b79;margin-left:.65em;font-size:12px}
+.magd .mxfig {max-width:810px;margin:12px auto 26px}
+.magd .mxfig img{width:100%;height:auto;max-width:760px;display:block;margin:auto}
+.magd .mxfig figcaption{color:#21495d;font-size:15px}
+.magd .scroll{overflow-x:auto;max-width:100%}
+.magd .mxwide td,.magd .mxwide th{white-space:nowrap}
+.magd .mxcode{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;line-height:1.85;background:#f4f7f8;color:#1b303a;font:14px/1.85 Consolas,monospace;padding:14px}
+.magd.mxT .stats,.magd.mxP .stats{max-width:880px}
+@media(max-width:680px){.magd .mxrank>div{grid-template-columns:45% 1fr 3.8em;gap:8px;font-size:14px}.magd .mxrank small{display:none}.magd .mxrank strong{font-size:14px}.magd .mxfig figcaption{font-size:14px}}
+@media print{.magd .mxrank b{print-color-adjust:exact}.magd .mxrank,.magd .mxfig{break-inside:avoid}}
+@media(max-width:620px){
+.magd h1 span{display:block;font-size:.88em;margin-top:3px}
+.magd :is(.mxcompare,.mxpublic,.mxerror) :is(td,th){font-size:13px;padding:8px 4px;line-height:1.55}
+.magd :is(.mxcompare,.mxpublic,.mxerror) th{white-space:normal!important}
+.magd :is(.mxcompare,.mxpublic) tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.magd .mxpublic tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.magd :is(.mxcompare,.mxpublic) :is(thead,tbody){display:block}
+.magd :is(.mxcompare,.mxpublic){display:block;width:100%}
+.magd :is(.mxcompare,.mxpublic) :is(th,td):first-child{grid-column:1/-1;white-space:normal;text-align:left;border-bottom:none;font-weight:bold;padding:10px 0 0 5px}
+.magd :is(.mxcompare,.mxpublic) th:first-child{display:none}
+.magd :is(.mxcompare,.mxpublic) :is(th,td):nth-child(2){text-align:left}
+.magd .mxerror :is(td,th):first-child{white-space:normal}
+}
+</style>

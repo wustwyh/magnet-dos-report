@@ -527,6 +527,63 @@
     ]
   },
   {
+    "id": "moment-laws",
+    "title": "研究总览 · 从 Fe 磁矩到晶体选择",
+    "group": "磁矩规律与晶体设计",
+    "sections": [
+      "content/moment-design/moment-laws.html"
+    ],
+    "reading_name": "磁矩规律与晶体设计_研究总览"
+  },
+  {
+    "id": "moment-c72",
+    "title": "方案一 · 纯结构公式 C72",
+    "group": "磁矩规律与晶体设计",
+    "sections": [
+      "content/moment-design/style.html",
+      "content/moment-design/c72.html"
+    ],
+    "reading_name": "磁矩预测_方案一纯结构公式C72"
+  },
+  {
+    "id": "moment-total",
+    "title": "方案二 · 结构与整晶总 DOS",
+    "group": "磁矩规律与晶体设计",
+    "sections": [
+      "content/moment-design/style.html",
+      "content/moment-design/total.html"
+    ],
+    "reading_name": "磁矩预测_方案二整晶总DOS"
+  },
+  {
+    "id": "moment-projected",
+    "title": "方案三 · 结构与逐 Fe 投影 DOS",
+    "group": "磁矩规律与晶体设计",
+    "sections": [
+      "content/moment-design/style.html",
+      "content/moment-design/projected.html"
+    ],
+    "reading_name": "磁矩预测_方案三逐Fe投影DOS"
+  },
+  {
+    "id": "moment-laws-2-expanded",
+    "title": "实验二 · 七类磁性对象的 14,079 项比较",
+    "group": "磁矩规律与晶体设计",
+    "legacy": true,
+    "allow_downloads": true,
+    "source": "content/moment-design/moment-laws-2-expanded.html",
+    "reading_name": "磁矩规律与晶体设计_实验二_2020项双向检验"
+  },
+  {
+    "id": "moment-laws-3-review",
+    "title": "实验三 · 磁性规律的复现与适用边界",
+    "group": "磁矩规律与晶体设计",
+    "legacy": true,
+    "allow_downloads": true,
+    "source": "content/moment-design/moment-laws-3-review.html",
+    "reading_name": "磁矩规律与晶体设计_实验三_规律归并与条件复核"
+  },
+  {
     "id": "symmetry-diffcsp-rl",
     "title": "DiffCSP++ · 磁性强化学习（历史对照）",
     "group": "模型 3 · WyFormer + DiffCSP++",
